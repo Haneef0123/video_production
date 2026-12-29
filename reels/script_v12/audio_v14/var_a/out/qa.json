@@ -1,0 +1,2503 @@
+{
+ "summary": "QA WARN: clicks warn, harshness warn (not run: loudness). No master: levels below are at stem scale.",
+ "status": "warn",
+ "note": null,
+ "sections": {
+  "clicks": {
+   "status": "warn",
+   "summary": "0 click(s) in the master, 5 in the stems; 1 at a placement edge (a cut: fix the trim / fade), the rest inside a recording (its own crisp transient or a defect in the source)",
+   "counts": {
+    "sfx": {
+     "clicks": 5,
+     "attacks": 1
+    },
+    "amb": {
+     "clicks": 0,
+     "attacks": 0
+    },
+    "music": {
+     "clicks": 0,
+     "attacks": 38
+    }
+   },
+   "items": [
+    {
+     "in": "sfx",
+     "t": 9.902,
+     "ch": 0,
+     "level_db": -31.3,
+     "conc": 1.0,
+     "kind": "click",
+     "owners": [
+      {
+       "bus": "sfx",
+       "what": "pop.3",
+       "rule": "reel.pop",
+       "where": "body",
+       "from_start_ms": 2.0,
+       "level_db": -31.3
+      }
+     ],
+     "at_edge": false
+    },
+    {
+     "in": "sfx",
+     "t": 10.0812,
+     "ch": 0,
+     "level_db": -37.0,
+     "conc": 0.99,
+     "kind": "click",
+     "owners": [
+      {
+       "bus": "sfx",
+       "what": "pop.0",
+       "rule": "reel.pop",
+       "where": "body",
+       "from_start_ms": 2.2,
+       "level_db": -37.0
+      }
+     ],
+     "at_edge": false
+    },
+    {
+     "in": "sfx",
+     "t": 11.5013,
+     "ch": 0,
+     "level_db": -21.5,
+     "conc": 0.91,
+     "kind": "click",
+     "owners": [
+      {
+       "bus": "sfx",
+       "what": "click",
+       "rule": "ui.click",
+       "where": "body",
+       "from_start_ms": 2.3,
+       "level_db": -19.8
+      }
+     ],
+     "at_edge": false
+    },
+    {
+     "in": "sfx",
+     "t": 23.108,
+     "ch": 0,
+     "level_db": -31.8,
+     "conc": 1.0,
+     "kind": "click",
+     "owners": [
+      {
+       "bus": "sfx",
+       "what": "pop.3",
+       "rule": "reel.pop",
+       "where": "start",
+       "from_start_ms": 2.0,
+       "level_db": -31.3
+      }
+     ],
+     "at_edge": true
+    },
+    {
+     "in": "sfx",
+     "t": 49.5263,
+     "ch": 0,
+     "level_db": -21.5,
+     "conc": 0.91,
+     "kind": "click",
+     "owners": [
+      {
+       "bus": "sfx",
+       "what": "click",
+       "rule": "ui.click",
+       "where": "body",
+       "from_start_ms": 2.3,
+       "level_db": -19.8
+      }
+     ],
+     "at_edge": false
+    }
+   ]
+  },
+  "loudness": {
+   "status": "skipped",
+   "summary": "no master WAV (pass --master)"
+  },
+  "coverage": {
+   "status": "ok",
+   "partial": [],
+   "unsounded_classes": [],
+   "placed_but_silent": [],
+   "summary": "0 of 62 cue events have no sound; 0 class(es) of action sounded only in part"
+  },
+  "edges": {
+   "status": "ok",
+   "summary": "0 defect(s) (abrupt entries, chopped decays, chopped music), 5 with craft notes only (used samples, slices, music splices); 0 placement(s) run past the film ends",
+   "items": [
+    {
+     "what": "sample",
+     "name": "bell.5",
+     "file": "bell_5.wav",
+     "start": 0,
+     "end": null,
+     "head_db": -15.7,
+     "tail_db": -93.0,
+     "pre20_db": -240.0,
+     "post20_db": -240.0,
+     "attack_ms": 0.0,
+     "late_onset": null,
+     "fade_in": 0.002,
+     "fade_out": 0.05,
+     "issues": [],
+     "notes": [
+      "the attack starts in the first ms (head -15.7 dB): the 2 ms fade-in dulls it; start the trim 3-5 ms earlier"
+     ]
+    },
+    {
+     "what": "sample",
+     "name": "kick",
+     "file": "kick.wav",
+     "start": 0,
+     "end": null,
+     "head_db": -13.9,
+     "tail_db": -133.1,
+     "pre20_db": -240.0,
+     "post20_db": -240.0,
+     "attack_ms": 0.0,
+     "late_onset": null,
+     "fade_in": 0.002,
+     "fade_out": 0.06,
+     "issues": [],
+     "notes": [
+      "the attack starts in the first ms (head -13.9 dB): the 2 ms fade-in dulls it; start the trim 3-5 ms earlier"
+     ]
+    },
+    {
+     "what": "sample",
+     "name": "punch",
+     "file": "punch.wav",
+     "start": 0,
+     "end": null,
+     "head_db": -19.5,
+     "tail_db": -89.1,
+     "pre20_db": -240.0,
+     "post20_db": -240.0,
+     "attack_ms": 0.0,
+     "late_onset": null,
+     "fade_in": 0.002,
+     "fade_out": 0.06,
+     "issues": [],
+     "notes": [
+      "the attack starts in the first ms (head -19.5 dB): the 2 ms fade-in dulls it; start the trim 3-5 ms earlier"
+     ]
+    },
+    {
+     "what": "sample",
+     "name": "run",
+     "file": "typerun.wav",
+     "start": 0,
+     "end": null,
+     "head_db": -78.4,
+     "tail_db": -79.8,
+     "pre20_db": -240.0,
+     "post20_db": -240.0,
+     "attack_ms": 6.0,
+     "late_onset": 1.075,
+     "fade_in": 0.002,
+     "fade_out": 0.05,
+     "issues": [],
+     "notes": [
+      "a second hit inside the sample at 1.075 s (fine for a rattle, wrong for a single hit)"
+     ]
+    },
+    {
+     "what": "sample",
+     "name": "sub",
+     "file": "sub.wav",
+     "start": 0,
+     "end": null,
+     "head_db": -21.2,
+     "tail_db": -117.7,
+     "pre20_db": -240.0,
+     "post20_db": -240.0,
+     "attack_ms": 0.0,
+     "late_onset": null,
+     "fade_in": 0.002,
+     "fade_out": 0.08,
+     "issues": [],
+     "notes": [
+      "the attack starts in the first ms (head -21.2 dB): the 2 ms fade-in dulls it; start the trim 3-5 ms earlier"
+     ]
+    }
+   ],
+   "splices": [],
+   "cut_by_film_ends": []
+  },
+  "audibility": {
+   "status": "ok",
+   "counts": {
+    "clear": 61,
+    "ok": 1
+   },
+   "summary": "62 events: clear 61, ok 1, barely 0, masked 0; 0 layer(s) in multi-layer events add nothing measurable (read < 0 dB)",
+   "items": [
+    {
+     "t": 4.558,
+     "label": "study:reel3",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.2,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 3.4,
+     "first20_db": 1.0,
+     "first20_hz": 158,
+     "read_db": 3.4,
+     "verdict": "ok",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.879,
+     "label": "step2:paste0",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.6,
+     "vs_bed_db": 11.5,
+     "vs_bed_hz": 6310,
+     "vs_all_db": -1.0,
+     "first20_db": 10.1,
+     "first20_hz": 6310,
+     "read_db": 10.1,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 15.036,
+     "label": "step2:paste3",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.0,
+     "vs_bed_db": 11.0,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 11.0,
+     "first20_db": 11.4,
+     "first20_hz": 7943,
+     "read_db": 11.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 4.558,
+     "label": "study:card",
+     "kind": "card",
+     "n_layers": 1,
+     "rules": [
+      "card.pop"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 12.1,
+     "first20_db": 3.9,
+     "first20_hz": 251,
+     "read_db": 12.1,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 23.107,
+     "label": "step3:batch3",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 11.1,
+     "vs_bed_hz": 126,
+     "vs_all_db": 11.1,
+     "first20_db": 14.8,
+     "first20_hz": 100,
+     "read_db": 14.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 46.797,
+     "label": "cta:swell",
+     "kind": "cta_swell",
+     "n_layers": 1,
+     "rules": [
+      "cta.swell"
+     ],
+     "peak_db": -7.0,
+     "vs_bed_db": 15.5,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 15.5,
+     "first20_db": -3.2,
+     "first20_hz": 5012,
+     "read_db": 15.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 12.398,
+     "label": "step2:urlfocus",
+     "kind": "swell",
+     "n_layers": 1,
+     "rules": [
+      "ui.swell"
+     ],
+     "peak_db": -11.0,
+     "vs_bed_db": 20.4,
+     "vs_bed_hz": 3981,
+     "vs_all_db": 20.4,
+     "first20_db": 15.7,
+     "first20_hz": 3162,
+     "read_db": 20.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 24.507,
+     "label": "count:transcripts:1",
+     "kind": "tick",
+     "n_layers": 1,
+     "rules": [
+      "count.tick"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 18.8,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 12.6,
+     "first20_db": 20.4,
+     "first20_hz": 3162,
+     "read_db": 20.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.001,
+     "label": "step2:type0",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.5,
+     "vs_bed_db": 16.9,
+     "vs_bed_hz": 7943,
+     "vs_all_db": 16.9,
+     "first20_db": 20.7,
+     "first20_hz": 7943,
+     "read_db": 20.7,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 11.501,
+     "label": "step1:copy",
+     "kind": "click",
+     "n_layers": 1,
+     "rules": [
+      "ui.click"
+     ],
+     "peak_db": -5.0,
+     "vs_bed_db": 16.1,
+     "vs_bed_hz": 631,
+     "vs_all_db": 16.1,
+     "first20_db": 20.8,
+     "first20_hz": 794,
+     "read_db": 20.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 9.901,
+     "label": "step1:reel",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.8,
+     "vs_bed_db": 22.0,
+     "vs_bed_hz": 100,
+     "vs_all_db": 22.0,
+     "first20_db": 12.0,
+     "first20_hz": 100,
+     "read_db": 22.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.306,
+     "label": "cta:type4",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.7,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 12.1,
+     "first20_db": 22.6,
+     "first20_hz": 10000,
+     "read_db": 22.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 16.187,
+     "label": "step1:copied",
+     "kind": "chip",
+     "n_layers": 1,
+     "rules": [
+      "ui.chip"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 26.0,
+     "vs_bed_hz": 1259,
+     "vs_all_db": 22.3,
+     "first20_db": 23.5,
+     "first20_hz": 1259,
+     "read_db": 23.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.931,
+     "label": "step2:paste1",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.5,
+     "vs_bed_db": 20.3,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 20.1,
+     "first20_db": 24.2,
+     "first20_hz": 6310,
+     "read_db": 24.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 35.608,
+     "label": "step4:engaging",
+     "kind": "engaging",
+     "n_layers": 1,
+     "rules": [
+      "four.engaging"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 20.7,
+     "vs_bed_hz": 794,
+     "vs_all_db": 20.7,
+     "first20_db": 24.7,
+     "first20_hz": 794,
+     "read_db": 24.7,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.207,
+     "label": "step2:type3",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 24.4,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 24.4,
+     "first20_db": 25.3,
+     "first20_hz": 7943,
+     "read_db": 25.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 43.827,
+     "label": "step6:guessing",
+     "kind": "nope",
+     "n_layers": 1,
+     "rules": [
+      "six.nope"
+     ],
+     "peak_db": -5.0,
+     "vs_bed_db": 27.0,
+     "vs_bed_hz": 1995,
+     "vs_all_db": 27.0,
+     "first20_db": 26.8,
+     "first20_hz": 1000,
+     "read_db": 27.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.07,
+     "label": "step2:type1",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -8.4,
+     "vs_bed_db": 22.3,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 22.3,
+     "first20_db": 27.2,
+     "first20_hz": 6310,
+     "read_db": 27.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 31.038,
+     "label": "step4:hook_formula",
+     "kind": "formula",
+     "n_layers": 1,
+     "rules": [
+      "four.formula"
+     ],
+     "peak_db": -6.8,
+     "vs_bed_db": 23.4,
+     "vs_bed_hz": 2512,
+     "vs_all_db": 23.4,
+     "first20_db": 27.4,
+     "first20_hz": 2512,
+     "read_db": 27.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 10.081,
+     "label": "step1:reel2",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 27.6,
+     "vs_bed_hz": 200,
+     "vs_all_db": 27.6,
+     "first20_db": 24.3,
+     "first20_hz": 100,
+     "read_db": 27.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 44.567,
+     "label": "step6:proven",
+     "kind": "proven",
+     "n_layers": 1,
+     "rules": [
+      "six.proven"
+     ],
+     "peak_db": -6.0,
+     "vs_bed_db": 27.6,
+     "vs_bed_hz": 631,
+     "vs_all_db": 27.6,
+     "first20_db": 22.5,
+     "first20_hz": 631,
+     "read_db": 27.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.879,
+     "label": "step2:paste",
+     "kind": "click",
+     "n_layers": 1,
+     "rules": [
+      "ui.click"
+     ],
+     "peak_db": -5.0,
+     "vs_bed_db": 25.5,
+     "vs_bed_hz": 631,
+     "vs_all_db": 25.5,
+     "first20_db": 27.8,
+     "first20_hz": 631,
+     "read_db": 27.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 24.507,
+     "label": "step3:batch4",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -9.8,
+     "vs_bed_db": 29.5,
+     "vs_bed_hz": 158,
+     "vs_all_db": 29.5,
+     "first20_db": 23.1,
+     "first20_hz": 200,
+     "read_db": 29.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 32.338,
+     "label": "step4:curiosity_gap",
+     "kind": "formula",
+     "n_layers": 1,
+     "rules": [
+      "four.formula"
+     ],
+     "peak_db": -6.7,
+     "vs_bed_db": 28.2,
+     "vs_bed_hz": 794,
+     "vs_all_db": 28.2,
+     "first20_db": 29.5,
+     "first20_hz": 794,
+     "read_db": 29.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 39.043,
+     "label": "step5:rewritten",
+     "kind": "rewritten",
+     "n_layers": 1,
+     "rules": [
+      "five.rewritten"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 29.6,
+     "vs_bed_hz": 794,
+     "vs_all_db": 29.6,
+     "first20_db": 27.9,
+     "first20_hz": 794,
+     "read_db": 29.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 26.227,
+     "label": "count:transcripts:5",
+     "kind": "tick",
+     "n_layers": 1,
+     "rules": [
+      "count.tick"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 21.8,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 21.8,
+     "first20_db": 29.8,
+     "first20_hz": 12589,
+     "read_db": 29.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 4.458,
+     "label": "study:ding",
+     "kind": "ai_ding",
+     "n_layers": 1,
+     "rules": [
+      "card.ding"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 29.7,
+     "first20_db": 30.2,
+     "first20_hz": 631,
+     "read_db": 30.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 33.498,
+     "label": "step4:story",
+     "kind": "formula",
+     "n_layers": 1,
+     "rules": [
+      "four.formula"
+     ],
+     "peak_db": -7.2,
+     "vs_bed_db": 30.8,
+     "vs_bed_hz": 1000,
+     "vs_all_db": 30.8,
+     "first20_db": 30.6,
+     "first20_hz": 1000,
+     "read_db": 30.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 22.667,
+     "label": "step3:batch2",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -10.0,
+     "vs_bed_db": 33.3,
+     "vs_bed_hz": 158,
+     "vs_all_db": 33.3,
+     "first20_db": 26.8,
+     "first20_hz": 158,
+     "read_db": 33.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.983,
+     "label": "step2:paste2",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.0,
+     "vs_bed_db": 24.4,
+     "vs_bed_hz": 7943,
+     "vs_all_db": 9.7,
+     "first20_db": 34.4,
+     "first20_hz": 3162,
+     "read_db": 34.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 16.067,
+     "label": "step2:boom",
+     "kind": "boom",
+     "n_layers": 2,
+     "rules": [
+      "hit.boom.kick",
+      "hit.boom.punch"
+     ],
+     "peak_db": -1.5,
+     "vs_bed_db": 34.4,
+     "vs_bed_hz": 631,
+     "vs_all_db": 34.4,
+     "first20_db": 35.0,
+     "first20_hz": 398,
+     "read_db": 35.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 29.978,
+     "label": "step4:card",
+     "kind": "card",
+     "n_layers": 1,
+     "rules": [
+      "card.pop"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 33.4,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 33.4,
+     "first20_db": 35.3,
+     "first20_hz": 10000,
+     "read_db": 35.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 40.423,
+     "label": "step4:payoff",
+     "kind": "formula",
+     "n_layers": 1,
+     "rules": [
+      "four.formula"
+     ],
+     "peak_db": -7.3,
+     "vs_bed_db": 35.4,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 35.4,
+     "first20_db": 36.5,
+     "first20_hz": 5012,
+     "read_db": 36.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 27.017,
+     "label": "step4:riser",
+     "kind": "riser",
+     "n_layers": 1,
+     "rules": [
+      "four.riser"
+     ],
+     "peak_db": -8.2,
+     "vs_bed_db": 37.8,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 37.8,
+     "first20_db": 32.8,
+     "first20_hz": 6310,
+     "read_db": 37.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.139,
+     "label": "step2:type2",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -8.6,
+     "vs_bed_db": 25.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 25.0,
+     "first20_db": 37.9,
+     "first20_hz": 3162,
+     "read_db": 37.9,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 18.847,
+     "label": "step2:transcript",
+     "kind": "transcript",
+     "n_layers": 1,
+     "rules": [
+      "transcript.up"
+     ],
+     "peak_db": -7.0,
+     "vs_bed_db": 38.5,
+     "vs_bed_hz": 1000,
+     "vs_all_db": 38.5,
+     "first20_db": 38.8,
+     "first20_hz": 1000,
+     "read_db": 38.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 25.797,
+     "label": "count:transcripts:4",
+     "kind": "tick",
+     "n_layers": 1,
+     "rules": [
+      "count.tick"
+     ],
+     "peak_db": -8.8,
+     "vs_bed_db": 35.5,
+     "vs_bed_hz": 3981,
+     "vs_all_db": 35.5,
+     "first20_db": 40.9,
+     "first20_hz": 3981,
+     "read_db": 40.9,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 41.043,
+     "label": "step5:idea2",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.7,
+     "vs_bed_db": 36.5,
+     "vs_bed_hz": 126,
+     "vs_all_db": 36.5,
+     "first20_db": 43.8,
+     "first20_hz": 158,
+     "read_db": 43.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.256,
+     "label": "cta:type3",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.7,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 21.0,
+     "first20_db": 43.8,
+     "first20_hz": 10000,
+     "read_db": 43.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.206,
+     "label": "cta:type2",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -10.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 2.9,
+     "first20_db": 44.2,
+     "first20_hz": 3162,
+     "read_db": 44.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    }
+   ],
+   "events": [
+    {
+     "t": 0.56,
+     "label": "hook:instagram",
+     "kind": "hook",
+     "n_layers": 1,
+     "rules": [
+      "hook.pop"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 5012,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 1.38,
+     "label": "hook:content",
+     "kind": "hook",
+     "n_layers": 1,
+     "rules": [
+      "hook.pop"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 10000,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 1.956,
+     "label": "hook:scratch",
+     "kind": "paper",
+     "n_layers": 1,
+     "rules": [
+      "hook.paper"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 3981,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 3.638,
+     "label": "study:reel1",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.5,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 5012,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 4.458,
+     "label": "study:ding",
+     "kind": "ai_ding",
+     "n_layers": 1,
+     "rules": [
+      "card.ding"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 29.7,
+     "first20_db": 30.2,
+     "first20_hz": 631,
+     "read_db": 30.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 4.458,
+     "label": "study:reel2",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -9.5,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 57.6,
+     "first20_db": 57.5,
+     "first20_hz": 6310,
+     "read_db": 57.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 4.558,
+     "label": "study:card",
+     "kind": "card",
+     "n_layers": 1,
+     "rules": [
+      "card.pop"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 12.1,
+     "first20_db": 3.9,
+     "first20_hz": 251,
+     "read_db": 12.1,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 4.558,
+     "label": "study:reel3",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.2,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 3.4,
+     "first20_db": 1.0,
+     "first20_hz": 158,
+     "read_db": 3.4,
+     "verdict": "ok",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 8.756,
+     "label": "turn:swell",
+     "kind": "drop_swell",
+     "n_layers": 1,
+     "rules": [
+      "turn.swell"
+     ],
+     "peak_db": -11.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 3162,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 9.901,
+     "label": "step1:reel",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.8,
+     "vs_bed_db": 22.0,
+     "vs_bed_hz": 100,
+     "vs_all_db": 22.0,
+     "first20_db": 12.0,
+     "first20_hz": 100,
+     "read_db": 22.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 10.081,
+     "label": "step1:reel2",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 27.6,
+     "vs_bed_hz": 200,
+     "vs_all_db": 27.6,
+     "first20_db": 24.3,
+     "first20_hz": 100,
+     "read_db": 27.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 11.501,
+     "label": "step1:copy",
+     "kind": "click",
+     "n_layers": 1,
+     "rules": [
+      "ui.click"
+     ],
+     "peak_db": -5.0,
+     "vs_bed_db": 16.1,
+     "vs_bed_hz": 631,
+     "vs_all_db": 16.1,
+     "first20_db": 20.8,
+     "first20_hz": 794,
+     "read_db": 20.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 12.398,
+     "label": "step2:urlfocus",
+     "kind": "swell",
+     "n_layers": 1,
+     "rules": [
+      "ui.swell"
+     ],
+     "peak_db": -11.0,
+     "vs_bed_db": 20.4,
+     "vs_bed_hz": 3981,
+     "vs_all_db": 20.4,
+     "first20_db": 15.7,
+     "first20_hz": 3162,
+     "read_db": 20.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.001,
+     "label": "step2:type0",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.5,
+     "vs_bed_db": 16.9,
+     "vs_bed_hz": 7943,
+     "vs_all_db": 16.9,
+     "first20_db": 20.7,
+     "first20_hz": 7943,
+     "read_db": 20.7,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.07,
+     "label": "step2:type1",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -8.4,
+     "vs_bed_db": 22.3,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 22.3,
+     "first20_db": 27.2,
+     "first20_hz": 6310,
+     "read_db": 27.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.139,
+     "label": "step2:type2",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -8.6,
+     "vs_bed_db": 25.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 25.0,
+     "first20_db": 37.9,
+     "first20_hz": 3162,
+     "read_db": 37.9,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.207,
+     "label": "step2:type3",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 24.4,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 24.4,
+     "first20_db": 25.3,
+     "first20_hz": 7943,
+     "read_db": 25.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 13.276,
+     "label": "step2:type4",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.1,
+     "vs_bed_db": 41.2,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 41.2,
+     "first20_db": 56.7,
+     "first20_hz": 12589,
+     "read_db": 56.7,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.879,
+     "label": "step2:paste",
+     "kind": "click",
+     "n_layers": 1,
+     "rules": [
+      "ui.click"
+     ],
+     "peak_db": -5.0,
+     "vs_bed_db": 25.5,
+     "vs_bed_hz": 631,
+     "vs_all_db": 25.5,
+     "first20_db": 27.8,
+     "first20_hz": 631,
+     "read_db": 27.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.879,
+     "label": "step2:paste0",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.6,
+     "vs_bed_db": 11.5,
+     "vs_bed_hz": 6310,
+     "vs_all_db": -1.0,
+     "first20_db": 10.1,
+     "first20_hz": 6310,
+     "read_db": 10.1,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.931,
+     "label": "step2:paste1",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.5,
+     "vs_bed_db": 20.3,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 20.1,
+     "first20_db": 24.2,
+     "first20_hz": 6310,
+     "read_db": 24.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.983,
+     "label": "step2:paste2",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.0,
+     "vs_bed_db": 24.4,
+     "vs_bed_hz": 7943,
+     "vs_all_db": 9.7,
+     "first20_db": 34.4,
+     "first20_hz": 3162,
+     "read_db": 34.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 15.036,
+     "label": "step2:paste3",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.0,
+     "vs_bed_db": 11.0,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 11.0,
+     "first20_db": 11.4,
+     "first20_hz": 7943,
+     "read_db": 11.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 16.067,
+     "label": "step2:boom",
+     "kind": "boom",
+     "n_layers": 2,
+     "rules": [
+      "hit.boom.kick",
+      "hit.boom.punch"
+     ],
+     "peak_db": -1.5,
+     "vs_bed_db": 34.4,
+     "vs_bed_hz": 631,
+     "vs_all_db": 34.4,
+     "first20_db": 35.0,
+     "first20_hz": 398,
+     "read_db": 35.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 16.187,
+     "label": "step1:copied",
+     "kind": "chip",
+     "n_layers": 1,
+     "rules": [
+      "ui.chip"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 26.0,
+     "vs_bed_hz": 1259,
+     "vs_all_db": 22.3,
+     "first20_db": 23.5,
+     "first20_hz": 1259,
+     "read_db": 23.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 18.847,
+     "label": "step2:transcript",
+     "kind": "transcript",
+     "n_layers": 1,
+     "rules": [
+      "transcript.up"
+     ],
+     "peak_db": -7.0,
+     "vs_bed_db": 38.5,
+     "vs_bed_hz": 1000,
+     "vs_all_db": 38.5,
+     "first20_db": 38.8,
+     "first20_hz": 1000,
+     "read_db": 38.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 20.457,
+     "label": "step3:latch",
+     "kind": "secret",
+     "n_layers": 2,
+     "rules": [
+      "secret.snap",
+      "secret.swell"
+     ],
+     "peak_db": -3.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 1995,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 3981,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 22.367,
+     "label": "step3:batch1",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.3,
+     "vs_bed_db": 51.4,
+     "vs_bed_hz": 126,
+     "vs_all_db": 51.4,
+     "first20_db": 48.9,
+     "first20_hz": 100,
+     "read_db": 51.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 22.667,
+     "label": "step3:batch2",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -10.0,
+     "vs_bed_db": 33.3,
+     "vs_bed_hz": 158,
+     "vs_all_db": 33.3,
+     "first20_db": 26.8,
+     "first20_hz": 158,
+     "read_db": 33.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 23.107,
+     "label": "step3:batch3",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 11.1,
+     "vs_bed_hz": 126,
+     "vs_all_db": 11.1,
+     "first20_db": 14.8,
+     "first20_hz": 100,
+     "read_db": 14.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 24.507,
+     "label": "step3:batch4",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -9.8,
+     "vs_bed_db": 29.5,
+     "vs_bed_hz": 158,
+     "vs_all_db": 29.5,
+     "first20_db": 23.1,
+     "first20_hz": 200,
+     "read_db": 29.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 24.507,
+     "label": "count:transcripts:1",
+     "kind": "tick",
+     "n_layers": 1,
+     "rules": [
+      "count.tick"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 18.8,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 12.6,
+     "first20_db": 20.4,
+     "first20_hz": 3162,
+     "read_db": 20.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 24.937,
+     "label": "count:transcripts:2",
+     "kind": "tick",
+     "n_layers": 1,
+     "rules": [
+      "count.tick"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 16.6,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 16.6,
+     "first20_db": 48.6,
+     "first20_hz": 7943,
+     "read_db": 48.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 25.367,
+     "label": "count:transcripts:3",
+     "kind": "tick",
+     "n_layers": 1,
+     "rules": [
+      "count.tick"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 41.4,
+     "vs_bed_hz": 3981,
+     "vs_all_db": 41.4,
+     "first20_db": 60.0,
+     "first20_hz": 7943,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 25.797,
+     "label": "count:transcripts:4",
+     "kind": "tick",
+     "n_layers": 1,
+     "rules": [
+      "count.tick"
+     ],
+     "peak_db": -8.8,
+     "vs_bed_db": 35.5,
+     "vs_bed_hz": 3981,
+     "vs_all_db": 35.5,
+     "first20_db": 40.9,
+     "first20_hz": 3981,
+     "read_db": 40.9,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 26.227,
+     "label": "count:transcripts:5",
+     "kind": "tick",
+     "n_layers": 1,
+     "rules": [
+      "count.tick"
+     ],
+     "peak_db": -9.0,
+     "vs_bed_db": 21.8,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 21.8,
+     "first20_db": 29.8,
+     "first20_hz": 12589,
+     "read_db": 29.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 26.287,
+     "label": "step3:lock",
+     "kind": "lock",
+     "n_layers": 2,
+     "rules": [
+      "lock.bell",
+      "lock.sub"
+     ],
+     "peak_db": -0.5,
+     "vs_bed_db": 44.8,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 44.7,
+     "first20_db": 47.5,
+     "first20_hz": 5012,
+     "read_db": 47.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 27.017,
+     "label": "step4:riser",
+     "kind": "riser",
+     "n_layers": 1,
+     "rules": [
+      "four.riser"
+     ],
+     "peak_db": -8.2,
+     "vs_bed_db": 37.8,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 37.8,
+     "first20_db": 32.8,
+     "first20_hz": 6310,
+     "read_db": 37.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 29.978,
+     "label": "step4:card",
+     "kind": "card",
+     "n_layers": 1,
+     "rules": [
+      "card.pop"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 33.4,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 33.4,
+     "first20_db": 35.3,
+     "first20_hz": 10000,
+     "read_db": 35.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 31.038,
+     "label": "step4:hook_formula",
+     "kind": "formula",
+     "n_layers": 1,
+     "rules": [
+      "four.formula"
+     ],
+     "peak_db": -6.8,
+     "vs_bed_db": 23.4,
+     "vs_bed_hz": 2512,
+     "vs_all_db": 23.4,
+     "first20_db": 27.4,
+     "first20_hz": 2512,
+     "read_db": 27.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 32.338,
+     "label": "step4:curiosity_gap",
+     "kind": "formula",
+     "n_layers": 1,
+     "rules": [
+      "four.formula"
+     ],
+     "peak_db": -6.7,
+     "vs_bed_db": 28.2,
+     "vs_bed_hz": 794,
+     "vs_all_db": 28.2,
+     "first20_db": 29.5,
+     "first20_hz": 794,
+     "read_db": 29.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 33.498,
+     "label": "step4:story",
+     "kind": "formula",
+     "n_layers": 1,
+     "rules": [
+      "four.formula"
+     ],
+     "peak_db": -7.2,
+     "vs_bed_db": 30.8,
+     "vs_bed_hz": 1000,
+     "vs_all_db": 30.8,
+     "first20_db": 30.6,
+     "first20_hz": 1000,
+     "read_db": 30.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 35.608,
+     "label": "step4:engaging",
+     "kind": "engaging",
+     "n_layers": 1,
+     "rules": [
+      "four.engaging"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 20.7,
+     "vs_bed_hz": 794,
+     "vs_all_db": 20.7,
+     "first20_db": 24.7,
+     "first20_hz": 794,
+     "read_db": 24.7,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 37.063,
+     "label": "step5:typing",
+     "kind": "typerun",
+     "n_layers": 1,
+     "rules": [
+      "five.run"
+     ],
+     "peak_db": -10.0,
+     "vs_bed_db": 48.0,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 48.0,
+     "first20_db": 23.7,
+     "first20_hz": 3162,
+     "read_db": 48.0,
+     "verdict": "clear",
+     "covered_by": "other effects",
+     "qa_ok": "typing run: the peak sits mid-run by design, the run starts on the cue"
+    },
+    {
+     "t": 39.043,
+     "label": "step5:rewritten",
+     "kind": "rewritten",
+     "n_layers": 1,
+     "rules": [
+      "five.rewritten"
+     ],
+     "peak_db": -8.0,
+     "vs_bed_db": 29.6,
+     "vs_bed_hz": 794,
+     "vs_all_db": 29.6,
+     "first20_db": 27.9,
+     "first20_hz": 794,
+     "read_db": 29.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 40.423,
+     "label": "step4:payoff",
+     "kind": "formula",
+     "n_layers": 1,
+     "rules": [
+      "four.formula"
+     ],
+     "peak_db": -7.3,
+     "vs_bed_db": 35.4,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 35.4,
+     "first20_db": 36.5,
+     "first20_hz": 5012,
+     "read_db": 36.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 40.683,
+     "label": "step5:idea1",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.3,
+     "vs_bed_db": 56.2,
+     "vs_bed_hz": 158,
+     "vs_all_db": 56.2,
+     "first20_db": 58.0,
+     "first20_hz": 158,
+     "read_db": 58.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 41.043,
+     "label": "step5:idea2",
+     "kind": "reel",
+     "n_layers": 1,
+     "rules": [
+      "reel.pop"
+     ],
+     "peak_db": -8.7,
+     "vs_bed_db": 36.5,
+     "vs_bed_hz": 126,
+     "vs_all_db": 36.5,
+     "first20_db": 43.8,
+     "first20_hz": 158,
+     "read_db": 43.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 43.827,
+     "label": "step6:guessing",
+     "kind": "nope",
+     "n_layers": 1,
+     "rules": [
+      "six.nope"
+     ],
+     "peak_db": -5.0,
+     "vs_bed_db": 27.0,
+     "vs_bed_hz": 1995,
+     "vs_all_db": 27.0,
+     "first20_db": 26.8,
+     "first20_hz": 1000,
+     "read_db": 27.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 44.567,
+     "label": "step6:proven",
+     "kind": "proven",
+     "n_layers": 1,
+     "rules": [
+      "six.proven"
+     ],
+     "peak_db": -6.0,
+     "vs_bed_db": 27.6,
+     "vs_bed_hz": 631,
+     "vs_all_db": 27.6,
+     "first20_db": 22.5,
+     "first20_hz": 631,
+     "read_db": 27.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 46.797,
+     "label": "cta:swell",
+     "kind": "cta_swell",
+     "n_layers": 1,
+     "rules": [
+      "cta.swell"
+     ],
+     "peak_db": -7.0,
+     "vs_bed_db": 15.5,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 15.5,
+     "first20_db": -3.2,
+     "first20_hz": 5012,
+     "read_db": 15.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 48.86,
+     "label": "cta:comment",
+     "kind": "comment",
+     "n_layers": 1,
+     "rules": [
+      "cta.comment"
+     ],
+     "peak_db": -1.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 60.0,
+     "first20_db": 45.5,
+     "first20_hz": 2512,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.106,
+     "label": "cta:type0",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.8,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 0.4,
+     "first20_db": 53.9,
+     "first20_hz": 12589,
+     "read_db": 53.9,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.156,
+     "label": "cta:type1",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -7.8,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 31.5,
+     "first20_db": 52.4,
+     "first20_hz": 10000,
+     "read_db": 52.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.206,
+     "label": "cta:type2",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -10.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 2.9,
+     "first20_db": 44.2,
+     "first20_hz": 3162,
+     "read_db": 44.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.256,
+     "label": "cta:type3",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.7,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 21.0,
+     "first20_db": 43.8,
+     "first20_hz": 10000,
+     "read_db": 43.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.306,
+     "label": "cta:slam",
+     "kind": "slam",
+     "n_layers": 1,
+     "rules": [
+      "cta.slam"
+     ],
+     "peak_db": -5.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 3162,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.306,
+     "label": "cta:type4",
+     "kind": "key",
+     "n_layers": 1,
+     "rules": [
+      "key.type"
+     ],
+     "peak_db": -9.7,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 12.1,
+     "first20_db": 22.6,
+     "first20_hz": 10000,
+     "read_db": 22.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.526,
+     "label": "cta:click",
+     "kind": "click",
+     "n_layers": 1,
+     "rules": [
+      "ui.click"
+     ],
+     "peak_db": -5.0,
+     "vs_bed_db": 34.2,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 34.1,
+     "first20_db": 54.3,
+     "first20_hz": 6310,
+     "read_db": 54.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.726,
+     "label": "cta:send",
+     "kind": "send",
+     "n_layers": 1,
+     "rules": [
+      "cta.send"
+     ],
+     "peak_db": -4.0,
+     "vs_bed_db": 51.7,
+     "vs_bed_hz": 1259,
+     "vs_all_db": 51.7,
+     "first20_db": 52.9,
+     "first20_hz": 1259,
+     "read_db": 52.9,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 49.906,
+     "label": "cta:dm",
+     "kind": "dm",
+     "n_layers": 1,
+     "rules": [
+      "cta.dm"
+     ],
+     "peak_db": -6.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 5012,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 5012,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 52.3,
+     "label": "end:resolve",
+     "kind": "final",
+     "n_layers": 1,
+     "rules": [
+      "end.resolve"
+     ],
+     "peak_db": -3.0,
+     "vs_bed_db": 60.0,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 60.0,
+     "first20_db": 60.0,
+     "first20_hz": 3162,
+     "read_db": 60.0,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    }
+   ],
+   "dead_layers": []
+  },
+  "harshness": {
+   "status": "warn",
+   "music_max_db": -21.1,
+   "summary": "2 event(s) more than 6 dB over the music's loudest 2-6 kHz peak (-21.1 dBFS): 43.83 step6:guessing, 49.31 cta:slam; note: 15 bright event(s) (centroid > 6.5 kHz, above launch-film effects)",
+   "items": [
+    {
+     "t": 43.827,
+     "label": "step6:guessing",
+     "rules": [
+      "six.nope"
+     ],
+     "pres_db": -9.8,
+     "pres_minus_low_db": 31.2,
+     "centroid_hz": 2478,
+     "music_pres_db": -41.4,
+     "over_music_max_db": 11.3,
+     "issues": [
+      "2-6 kHz peak -9.8 dBFS, +11.3 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 49.306,
+     "label": "cta:slam",
+     "rules": [
+      "cta.slam"
+     ],
+     "pres_db": -13.5,
+     "pres_minus_low_db": 24.2,
+     "centroid_hz": 2429,
+     "music_pres_db": -74.9,
+     "over_music_max_db": 7.7,
+     "issues": [
+      "2-6 kHz peak -13.5 dBFS, +7.7 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 27.017,
+     "label": "step4:riser",
+     "rules": [
+      "four.riser"
+     ],
+     "pres_db": -19.4,
+     "pres_minus_low_db": 6.1,
+     "centroid_hz": 1557,
+     "music_pres_db": -40.8,
+     "over_music_max_db": 1.7,
+     "issues": [],
+     "bright": false
+    },
+    {
+     "t": 24.507,
+     "label": "count:transcripts:1",
+     "rules": [
+      "count.tick"
+     ],
+     "pres_db": -20.5,
+     "pres_minus_low_db": 48.8,
+     "centroid_hz": 3947,
+     "music_pres_db": -51.7,
+     "over_music_max_db": 0.6,
+     "issues": [],
+     "bright": false
+    },
+    {
+     "t": 24.937,
+     "label": "count:transcripts:2",
+     "rules": [
+      "count.tick"
+     ],
+     "pres_db": -20.6,
+     "pres_minus_low_db": 49.0,
+     "centroid_hz": 4058,
+     "music_pres_db": -55.2,
+     "over_music_max_db": 0.5,
+     "issues": [],
+     "bright": false
+    },
+    {
+     "t": 25.367,
+     "label": "count:transcripts:3",
+     "rules": [
+      "count.tick"
+     ],
+     "pres_db": -20.8,
+     "pres_minus_low_db": 49.3,
+     "centroid_hz": 4174,
+     "music_pres_db": -57.3,
+     "over_music_max_db": 0.3,
+     "issues": [],
+     "bright": false
+    },
+    {
+     "t": 25.797,
+     "label": "count:transcripts:4",
+     "rules": [
+      "count.tick"
+     ],
+     "pres_db": -20.9,
+     "pres_minus_low_db": 49.5,
+     "centroid_hz": 4292,
+     "music_pres_db": -43.0,
+     "over_music_max_db": 0.2,
+     "issues": [],
+     "bright": false
+    },
+    {
+     "t": 31.038,
+     "label": "step4:hook_formula",
+     "rules": [
+      "four.formula"
+     ],
+     "pres_db": -21.0,
+     "pres_minus_low_db": 14.0,
+     "centroid_hz": 952,
+     "music_pres_db": -41.6,
+     "over_music_max_db": 0.1,
+     "issues": [],
+     "bright": false
+    },
+    {
+     "t": 26.227,
+     "label": "count:transcripts:5",
+     "rules": [
+      "count.tick"
+     ],
+     "pres_db": -21.1,
+     "pres_minus_low_db": 49.7,
+     "centroid_hz": 4416,
+     "music_pres_db": -46.2,
+     "over_music_max_db": 0.0,
+     "issues": [],
+     "bright": false
+    },
+    {
+     "t": 11.501,
+     "label": "step1:copy",
+     "rules": [
+      "ui.click"
+     ],
+     "pres_db": -22.7,
+     "pres_minus_low_db": 6.8,
+     "centroid_hz": 647,
+     "music_pres_db": -44.6,
+     "over_music_max_db": -1.6,
+     "issues": [],
+     "bright": false
+    }
+   ],
+   "bright": [
+    {
+     "t": 14.931,
+     "label": "step2:paste1",
+     "centroid_hz": 7262
+    },
+    {
+     "t": 49.156,
+     "label": "cta:type1",
+     "centroid_hz": 7381
+    },
+    {
+     "t": 13.139,
+     "label": "step2:type2",
+     "centroid_hz": 7158
+    },
+    {
+     "t": 15.036,
+     "label": "step2:paste3",
+     "centroid_hz": 8511
+    },
+    {
+     "t": 14.983,
+     "label": "step2:paste2",
+     "centroid_hz": 8853
+    },
+    {
+     "t": 13.001,
+     "label": "step2:type0",
+     "centroid_hz": 8980
+    },
+    {
+     "t": 49.256,
+     "label": "cta:type3",
+     "centroid_hz": 8501
+    },
+    {
+     "t": 13.07,
+     "label": "step2:type1",
+     "centroid_hz": 7496
+    },
+    {
+     "t": 13.276,
+     "label": "step2:type4",
+     "centroid_hz": 8710
+    },
+    {
+     "t": 13.207,
+     "label": "step2:type3",
+     "centroid_hz": 8987
+    },
+    {
+     "t": 49.206,
+     "label": "cta:type2",
+     "centroid_hz": 8858
+    },
+    {
+     "t": 49.106,
+     "label": "cta:type0",
+     "centroid_hz": 7291
+    },
+    {
+     "t": 49.306,
+     "label": "cta:type4",
+     "centroid_hz": 7367
+    },
+    {
+     "t": 37.063,
+     "label": "step5:typing",
+     "centroid_hz": 8042
+    },
+    {
+     "t": 14.879,
+     "label": "step2:paste0",
+     "centroid_hz": 7631
+    }
+   ]
+  },
+  "sync": {
+   "status": "ok",
+   "checked": 60,
+   "items": [],
+   "deliberate": [
+    {
+     "t_cue": 37.063,
+     "label": "step5:typing",
+     "kind": "typerun",
+     "test": "impact",
+     "align": "attack",
+     "attack_ms": 0,
+     "peak_ms": 521,
+     "apex_ms": 541,
+     "long": false,
+     "issue": "peak +521 ms (lands late)",
+     "qa_ok": "typing run: the peak sits mid-run by design, the run starts on the cue"
+    }
+   ],
+   "summary": "60 events checked, 0 off their cue; 1 more sit off the cue by exactly a rule offset or carry a qa_ok note (check those on the frames)"
+  },
+  "density": {
+   "status": "ok",
+   "events_per_s": [
+    1,
+    2,
+    0,
+    1,
+    4,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    5,
+    4,
+    1,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    3,
+    2,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    9,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "busiest_s": [
+    [
+     49,
+     9
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     14,
+     4
+    ],
+    [
+     24,
+     3
+    ]
+   ],
+   "most_used_samples": [
+    [
+     "pop.2",
+     6
+    ],
+    [
+     "tick",
+     5
+    ],
+    [
+     "pop.1",
+     4
+    ],
+    [
+     "revswell",
+     4
+    ],
+    [
+     "key.0",
+     4
+    ],
+    [
+     "key.1",
+     4
+    ],
+    [
+     "pop.0",
+     3
+    ],
+    [
+     "click",
+     3
+    ]
+   ],
+   "rules": [
+    {
+     "rule": "reel.pop",
+     "n": 11,
+     "distinct_samples": 4,
+     "ioi_s": 3.74,
+     "ioi_cv": 1.47,
+     "gain_sd_db": 0.64,
+     "pitch_sd_st": 0.78
+    },
+    {
+     "rule": "key.type",
+     "n": 14,
+     "distinct_samples": 4,
+     "ioi_s": 2.793,
+     "ioi_cv": 3.24,
+     "gain_sd_db": 0.89,
+     "pitch_sd_st": 0.3
+    },
+    {
+     "rule": "count.tick",
+     "n": 5,
+     "distinct_samples": 1,
+     "ioi_s": 0.43,
+     "ioi_cv": 0.0,
+     "gain_sd_db": 0.0,
+     "pitch_sd_st": 0.71
+    },
+    {
+     "rule": "four.formula",
+     "n": 4,
+     "distinct_samples": 4,
+     "ioi_s": 3.128,
+     "ioi_cv": 0.86,
+     "gain_sd_db": 0.25,
+     "pitch_sd_st": 0.0
+    }
+   ],
+   "machine_gun": [],
+   "summary": "62 effect events in 54 s (11.4 per 10 s); busiest seconds 49s:9, 13s:5, 4s:4, 14s:4, 24s:3; 0 machine-gun rule(s)"
+  }
+ },
+ "inputs": {
+  "design": "audio_v14/var_a/design.json",
+  "report": "audio_v14/var_a/out/mix_report.json",
+  "trace": "audio_v14/var_a/out/adds.json",
+  "stems": "audio_v14/var_a/out/stems",
+  "master": "out/audio/soundtrack.wav",
+  "only": null
+ }
+}

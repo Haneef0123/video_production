@@ -1,0 +1,13 @@
+{
+ "colours": [
+  "#d2e5f6",
+  "#cde5f5",
+  "#d0e6f6",
+  "#cee1f3",
+  "#d0e5f5",
+  "#cfe5f5"
+ ],
+ "background": "#d2e5f6",
+ "look": "light paper",
+ "frames_sampled": 12
+}

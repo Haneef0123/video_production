@@ -1,0 +1,101 @@
+{
+ "label": "digital glitch",
+ "bank": {
+  "pop_0": {
+   "id": "pro_pop/tink"
+  },
+  "pop_1": {
+   "id": "pro_pop/boop"
+  },
+  "pop_2": {
+   "id": "pro_pop/chirp"
+  },
+  "pop_3": {
+   "id": "pro_pop/bloop"
+  },
+  "tock": {
+   "id": "knock/snap"
+  },
+  "tick": {
+   "id": "pro_hover_tick/glass"
+  },
+  "tick_hi": {
+   "id": "pro_hover_tick/ping"
+  },
+  "click": {
+   "id": "pro_click/glass"
+  },
+  "click_soft": {
+   "id": "pro_click/tink"
+  },
+  "snap": {
+   "id": "fit/snap/switch_flip"
+  },
+  "revswell": {
+   "id": "reverse_swell/ring"
+  },
+  "whoosh": {
+   "id": "pro_zip/up"
+  },
+  "riser": {
+   "id": "pro_riser/nblips"
+  },
+  "zip": {
+   "id": "pro_zip/down"
+  },
+  "swish": {
+   "id": "swish/zing"
+  },
+  "key_0": {
+   "id": "pro_typing_key/blip"
+  },
+  "key_1": {
+   "id": "pro_typing_key/tick"
+  },
+  "key_2": {
+   "id": "pro_typing_key/glass"
+  },
+  "key_3": {
+   "id": "pro_typing_key/crackle"
+  },
+  "bell_0": {
+   "id": "pro_notify/ding_1822"
+  },
+  "bell_1": {
+   "id": "mallet/glock",
+   "pitch": "G6"
+  },
+  "bell_2": {
+   "id": "mallet/glock",
+   "pitch": "B6"
+  },
+  "bell_3": {
+   "id": "mallet/celesta",
+   "pitch": "D6"
+  },
+  "bell_4": {
+   "id": "mallet/celesta",
+   "pitch": "E6"
+  },
+  "bell_5": {
+   "id": "pro_shimmer/m3"
+  },
+  "kick": {
+   "id": "pro_sub_drop/quick",
+   "pitch": "E1"
+  },
+  "punch": {
+   "id": "glitch/hit"
+  },
+  "sub": {
+   "id": "pro_sub_drop/low",
+   "pitch": "E1"
+  },
+  "notify": {
+   "id": "pro_notify/ding_2045"
+  },
+  "final": {
+   "id": "pro_logo_sting/taps_tone"
+  }
+ }
+}

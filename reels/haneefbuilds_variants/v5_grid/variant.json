@@ -1,0 +1,6 @@
+{
+  "id": "v5_grid",
+  "name": "('{ y: 820, clipPath: "inset(0 0 100% 0)" }', '{ y: 0, clipPath: "inset(0% 0 0% 0)", duration: 0.6, ease: "power3.inOut" }')",
+  "anim": "('{ y: 820, clipPath: "inset(0 0 100% 0)" }', '{ y: 0, clipPath: "inset(0% 0 0% 0)", duration: 0.6, ease: "power3.inOut" }')",
+  "audio": "score-v5_grid.wav"
+}

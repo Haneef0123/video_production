@@ -1,0 +1,316 @@
+{
+"fps": 30,
+"total": 1633,
+"events": [
+{
+"f": 16.8,
+"kind": "hook",
+"id": "hook:instagram"
+},
+{
+"f": 41.4,
+"kind": "hook",
+"id": "hook:content"
+},
+{
+"f": 61.2,
+"kind": "paper",
+"id": "hook:scratch"
+},
+{
+"f": 109.14,
+"kind": "reel",
+"id": "study:reel1"
+},
+{
+"f": 133.74,
+"kind": "ai_ding",
+"id": "study:ding"
+},
+{
+"f": 133.74,
+"kind": "reel",
+"id": "study:reel2"
+},
+{
+"f": 136.74,
+"kind": "card",
+"id": "study:card"
+},
+{
+"f": 136.74,
+"kind": "reel",
+"id": "study:reel3"
+},
+{
+"f": 278.07,
+"kind": "drop_swell",
+"id": "turn:swell"
+},
+{
+"f": 297.03,
+"kind": "reel",
+"id": "step1:reel"
+},
+{
+"f": 302.43,
+"kind": "reel",
+"id": "step1:reel2"
+},
+{
+"f": 345.03,
+"kind": "click",
+"id": "step1:copy"
+},
+{
+"f": 387.03,
+"kind": "swell",
+"id": "step2:urlfocus"
+},
+{
+"f": 390.03,
+"kind": "key",
+"id": "step2:type0"
+},
+{
+"f": 392.1,
+"kind": "key",
+"id": "step2:type1"
+},
+{
+"f": 394.17,
+"kind": "key",
+"id": "step2:type2"
+},
+{
+"f": 396.21,
+"kind": "key",
+"id": "step2:type3"
+},
+{
+"f": 398.28,
+"kind": "key",
+"id": "step2:type4"
+},
+{
+"f": 446.37,
+"kind": "click",
+"id": "step2:paste"
+},
+{
+"f": 446.37,
+"kind": "key",
+"id": "step2:paste0"
+},
+{
+"f": 447.93,
+"kind": "key",
+"id": "step2:paste1"
+},
+{
+"f": 449.49,
+"kind": "key",
+"id": "step2:paste2"
+},
+{
+"f": 451.08,
+"kind": "key",
+"id": "step2:paste3"
+},
+{
+"f": 482.01,
+"kind": "boom",
+"id": "step2:boom"
+},
+{
+"f": 485.61,
+"kind": "chip",
+"id": "step1:copied"
+},
+{
+"f": 565.41,
+"kind": "transcript",
+"id": "step2:transcript"
+},
+{
+"f": 628.8,
+"kind": "secret",
+"id": "step3:latch"
+},
+{
+"f": 671.01,
+"kind": "reel",
+"id": "step3:batch1"
+},
+{
+"f": 680.01,
+"kind": "reel",
+"id": "step3:batch2"
+},
+{
+"f": 693.21,
+"kind": "reel",
+"id": "step3:batch3"
+},
+{
+"f": 735.21,
+"kind": "reel",
+"id": "step3:batch4"
+},
+{
+"f": 735.21,
+"kind": "tick",
+"id": "count:transcripts:1"
+},
+{
+"f": 748.11,
+"kind": "tick",
+"id": "count:transcripts:2"
+},
+{
+"f": 761.01,
+"kind": "tick",
+"id": "count:transcripts:3"
+},
+{
+"f": 773.91,
+"kind": "tick",
+"id": "count:transcripts:4"
+},
+{
+"f": 786.81,
+"kind": "tick",
+"id": "count:transcripts:5"
+},
+{
+"f": 788.61,
+"kind": "lock",
+"id": "step3:lock"
+},
+{
+"f": 843.54,
+"kind": "riser",
+"id": "step4:riser"
+},
+{
+"f": 899.34,
+"kind": "card",
+"id": "step4:card"
+},
+{
+"f": 931.14,
+"kind": "formula",
+"id": "step4:hook_formula"
+},
+{
+"f": 970.14,
+"kind": "formula",
+"id": "step4:curiosity_gap"
+},
+{
+"f": 1004.94,
+"kind": "formula",
+"id": "step4:story"
+},
+{
+"f": 1068.24,
+"kind": "engaging",
+"id": "step4:engaging"
+},
+{
+"f": 1111.89,
+"kind": "typerun",
+"id": "step5:typing"
+},
+{
+"f": 1171.29,
+"kind": "rewritten",
+"id": "step5:rewritten"
+},
+{
+"f": 1212.69,
+"kind": "formula",
+"id": "step4:payoff"
+},
+{
+"f": 1220.49,
+"kind": "reel",
+"id": "step5:idea1"
+},
+{
+"f": 1231.29,
+"kind": "reel",
+"id": "step5:idea2"
+},
+{
+"f": 1314.81,
+"kind": "nope",
+"id": "step6:guessing"
+},
+{
+"f": 1337.01,
+"kind": "proven",
+"id": "step6:proven"
+},
+{
+"f": 1419.3,
+"kind": "cta_swell",
+"id": "cta:swell"
+},
+{
+"f": 1465.8,
+"kind": "comment",
+"id": "cta:comment"
+},
+{
+"f": 1473.18,
+"kind": "key",
+"id": "cta:type0"
+},
+{
+"f": 1474.68,
+"kind": "key",
+"id": "cta:type1"
+},
+{
+"f": 1476.18,
+"kind": "key",
+"id": "cta:type2"
+},
+{
+"f": 1477.68,
+"kind": "key",
+"id": "cta:type3"
+},
+{
+"f": 1479.18,
+"kind": "key",
+"id": "cta:type4"
+},
+{
+"f": 1482.18,
+"kind": "slam",
+"id": "cta:slam"
+},
+{
+"f": 1485.78,
+"kind": "click",
+"id": "cta:click"
+},
+{
+"f": 1491.78,
+"kind": "send",
+"id": "cta:send"
+},
+{
+"f": 1497.18,
+"kind": "dm",
+"id": "cta:dm"
+},
+{
+"f": 1569.0,
+"kind": "final",
+"id": "end:resolve"
+}
+]
+}

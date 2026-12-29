@@ -1,0 +1,27 @@
+<template>
+  <style>
+    /*FONTS*/
+    /*BASE*/
+    #br-bg{background:var(--paper);}
+    #br-c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+    #br-wm{font-size:128px;}
+  </style>
+  <div id="root" data-composition-id="brand" data-width="1080" data-height="1920">
+    <div class="tr"><i></i><i></i><i></i></div>
+    <div id="br-bg" class="fill"></div>
+    <div id="br-c"><!--WM:br-wm--></div>
+    <!--IG:br-ig:tr light-->
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set(".tr i", { yPercent: 0 }, 0);
+      tl.to(".tr i", { yPercent: 105, duration: 0.16, ease: "power2.in", stagger: 0.02 }, 0);
+      tl.set(".tr", { display: "none" }, 0.45);
+      tl.fromTo("#br-wm", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power3.out" }, 0);
+      tl.fromTo("#br-ig", { opacity: 0.6 }, { opacity: 0.6, duration: 0.01 }, 0);
+      tl.to("#br-wm", { scale: 0.32, duration: 0.42, ease: "power3.inOut" }, 0.42);
+      window.__timelines["brand"] = tl;
+    })();
+  </script>
+</template>

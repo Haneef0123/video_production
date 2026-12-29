@@ -1,0 +1,31 @@
+27 checks I run before anything goes live. Save this.
+
+1. Real auth, not a localStorage flag
+2. API keys server-side only
+3. Database locked to each user's rows
+4. HTTPS everywhere
+5. Passwords hashed (bcrypt/argon2)
+6. Validate on the server
+7. Escape output (XSS)
+8. Log suspicious activity
+9. Lock admin routes
+10. Parameterized queries only
+11. Check every env var
+12. Rate limit logins + writes
+13. Restrict CORS
+14. Set security headers
+15. Session cookies: HttpOnly + SameSite
+16. CSRF protection
+17. Expiring reset links
+18. Upload type + size limits
+19. Verify prices server-side
+20. Debug off in production
+21. Patch vulnerable deps
+22. Remove unused packages
+23. Check for exposed files
+24. Scan git history for secrets
+25. Rotate anything leaked
+26. Run a security review
+27. Test it and write down findings
+
+Baseline, not a pentest.

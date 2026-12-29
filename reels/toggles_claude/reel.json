@@ -1,0 +1,21 @@
+{
+ "name": "toggles_claude",
+ "keyword": "TOGGLE",
+ "renderer": "remotion",
+ "compositions": {"bed": "TglBed", "tickticboom": "TglTTB", "clean": "TglClean"},
+ "format": "9:16",
+ "size": "1080x1920",
+ "fps": 30,
+ "duration_s": 48.6,
+ "theme": "our paper/UI theme: cream grid paper, white window card, tinted toggle panel, mono labels, peach highlights",
+ "reference": "/private/var/folders/4r/clhnbykj3vl0xmj0r4shf1y40000gp/T/opencode/uploads/4c39fc5a-3335-474c-b0e1-1e1157fbb965/23efcf68-2ce8-49ae-b8d3-80323079a031.mp4",
+ "reference_breakdown": "720x1280, 30 fps, 49.9 s, 11 toggles at ~4.5 s each, no narration, CTA at 45 s",
+ "structure": "11 toggles x 4.0 s + 4.6 s CTA; each toggle flips on a click; name + NN / 11 under the card",
+ "versions": {
+   "v1_bed": "Mixkit library track (Cat Walk, 129 BPM), cut to 48.6 s",
+   "v2_tickticboom": "owner-supplied Tick Tick Boom instrumental, 48.6 s from a downbeat at 76.2 s",
+   "v3_clean": "no music, SFX only (for Instagram's licensed library)"
+ },
+ "audio": "no voice by design (the reference is silent-label); music + a click on each flip + whoosh on each segment change",
+ "toggles": ["Symbiote", "Snow Globe", "Mercury", "Dot Matrix", "Boulder Run", "Tide", "Neon Sign", "Arc Reactor", "Origami", "Eclipse", "Sleepy Blob"]
+}

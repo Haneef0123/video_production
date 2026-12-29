@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,943
+These are the 24 best Claude plugins on GitHub right now.
+
+2
+00:00:03,099 --> 00:00:06,689
+I've sorted them by the job they do, so you only have to look at your roe.
+
+3
+00:00:06,993 --> 00:00:09,226
+If you write code, take this first roe.
+
+4
+00:00:09,383 --> 00:00:11,386
+It makes Claude work like a senior dev.
+
+5
+00:00:11,690 --> 00:00:19,141
+So you've got Superpowers, Matt Pocock skills, E, C, C, Karpathy skills, Ponytail and Agent skills.
+
+6
+00:00:19,445 --> 00:00:28,983
+If you research or need to understand something big, there's Graphify, Agent Reach, Understand Anything, Last 30 Days, Career Ops and R, E, A.
+
+7
+00:00:29,287 --> 00:00:37,405
+For design and visuals, there's U I, U X Pro Max, Taste, Archify, Impeccable, PPT Master and Diagram Design.
+
+8
+00:00:37,710 --> 00:00:44,826
+And for writing and video, there's Skills By Anthropic, OpenMontage, HyperFrames, Humanizer, I Have ADHD and Marketing Skills.
+
+9
+00:00:45,130 --> 00:00:49,367
+Now don't go installing all 24, because that just fills Claude with noise.
+
+10
+00:00:49,671 --> 00:00:53,282
+So pick the one roe that matches your week, add one plugin from it.
+
+11
+00:00:53,438 --> 00:00:57,570
+And before you do, open the repo and see what it's allowed to run on your computer.
+
+12
+00:00:57,875 --> 00:01:00,734
+Comment plugins and I'll send you all 24 links.

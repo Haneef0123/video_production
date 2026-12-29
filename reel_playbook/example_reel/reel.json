@@ -1,0 +1,5 @@
+{
+ "keyword": "DEMO",
+ "hold": 2.4,
+ "counters": {"stars": {"before": 10000, "to": 12000, "steps": 12, "start": "12,000", "end": "stars"}}
+}

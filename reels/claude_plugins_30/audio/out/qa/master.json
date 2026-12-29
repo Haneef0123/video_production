@@ -1,0 +1,15 @@
+{
+ "lufs": -14.0,
+ "true_peak_db": -2.27,
+ "sample_peak_db": -2.28,
+ "lra": 5.01,
+ "momentary_max": -10.47,
+ "momentary_max_t": 45.2,
+ "tail_50ms_db": -72.8,
+ "last_480_zero": true,
+ "seconds": 62.4,
+ "limiter_max_gr_db": 0.02,
+ "output": "/Users/haneefshaikh/Documents/Video_production/reels/claude_plugins_30/audio/out/soundtrack.wav",
+ "pass": true,
+ "fails": []
+}

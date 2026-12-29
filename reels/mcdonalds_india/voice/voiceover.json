@@ -1,0 +1,11 @@
+{
+ "audio": "reels/mcdonalds_india/public/voiceover.mp3",
+ "srt": "reels/mcdonalds_india/public/voiceover.srt",
+ "duration": 23.288,
+ "cues": 8,
+ "segments": 8,
+ "cached_segments": 7,
+ "voice": "ICL_en_male_captain",
+ "pace": "punchy",
+ "pauses": "tight"
+}

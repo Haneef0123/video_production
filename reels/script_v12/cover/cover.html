@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Reel cover, same light style as the video (Hypit posted cover = "100 Reels. Free.").
+   Render: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --force-color-profile=srgb
+     --hide-scrollbars --window-size=1080,1920 --virtual-time-budget=3000 --screenshot=cover.png "file://$PWD/cover.html"
+   Rules: 2-4 headline words (a number + the payoff), one sub line, one visual card. Keep everything important between
+   y 330 and 1590 (the profile grid crops to 4:5). No $, no logos, no faces. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:"Plus Jakarta Sans",sans-serif;color:#1A1A1E;
+background:radial-gradient(ellipse 70% 40% at 50% 62%,rgba(244,168,132,.28),transparent 70%),
+linear-gradient(rgba(26,26,30,.06) 1px,transparent 1px) 0 0/64px 64px,
+linear-gradient(90deg,rgba(26,26,30,.06) 1px,transparent 1px) 0 0/64px 64px,
+linear-gradient(#E9E7E3,#D9D6D0);position:relative}
+.hdr{position:absolute;top:330px;width:100%;text-align:center;font-family:Inter,sans-serif;font-weight:400;font-size:26px;letter-spacing:.45em;color:#8A8780}
+.hl{position:absolute;top:400px;left:60px;right:60px;text-align:center;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.key{position:relative;display:inline-block;padding:0 18px;border:4px solid #F4A884;margin:6px 0}
+.key i{position:absolute;width:14px;height:14px;background:#F4A884}
+.key i:nth-child(1){left:-9px;top:-9px}.key i:nth-child(2){right:-9px;top:-9px}.key i:nth-child(3){left:-9px;bottom:-9px}.key i:nth-child(4){right:-9px;bottom:-9px}
+.pill{display:inline-block;background:#F4A884;border-radius:28px;padding:0 26px}
+.sub{font-weight:600;color:#6E6B64;font-size:52px;letter-spacing:-.01em;margin-top:18px}
+.card{position:absolute;background:#fff;border:2px solid #E2DFDA;border-radius:28px;box-shadow:0 30px 60px rgba(60,40,20,.14),0 4px 12px rgba(0,0,0,.05)}
+.dots{display:flex;gap:10px;padding:22px 26px;border-bottom:2px solid #EEEBE6;align-items:center}
+.dots b{width:16px;height:16px;border-radius:50%;background:#E8A08A}.dots b:nth-child(2){background:#EBCB8B}.dots b:nth-child(3){background:#CFCAC2}
+.dots span{margin-left:auto;margin-right:auto;font-size:26px;color:#6E6B64;font-weight:600;transform:translateX(-30px)}
+.mono{font-family:"Geist Mono",monospace}
+.ok{color:#3FB950}
+.search{display:flex;align-items:center;gap:22px;margin:34px 40px 10px;height:104px;border-radius:52px;background:#F4F2EE;border:3px solid #E8956E;padding:0 34px;box-shadow:0 0 0 8px rgba(244,168,132,.18)}
+.q{font-size:42px;font-weight:700;white-space:nowrap}
+.cur{display:inline-block;width:4px;height:46px;background:#E0875F;vertical-align:middle;margin-left:4px}
+.sg{display:flex;align-items:center;gap:22px;margin:0 52px;padding:22px 0;border-bottom:2px solid #EFECE7;font-size:36px;font-weight:600;white-space:nowrap}
+.sg:last-child{border-bottom:none}
+</style></head><body>
+<div id="v"></div>
+<script>
+const K = t => `<span class="key"><i></i><i></i><i></i><i></i>${t}</span>`;   // keyword box
+const PILL = t => `<span class="pill">${t}</span>`;                              // peach pill
+// ---- edit per reel ----
+const MAG = c => `<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>`;
+document.getElementById('v').innerHTML = `
+<div class="hl" style="top:330px"><div style="font-size:132px">What to post</div><div style="font-size:132px;margin-top:6px">${PILL('to go viral?')}</div>
+ <div class="sub" style="font-size:48px">learn it from reels that already worked</div></div>
+<div class="card" style="left:90px;top:880px;width:900px;padding-bottom:14px">
+ <div class="search">${MAG('#C9714F')}<span class="q">what to post to go viral<span class="cur"></span></span></div>
+ <div class="sg">${MAG('#A9A59E')}<span>how to write a hook that stops the scroll</span></div>
+ <div class="sg">${MAG('#A9A59E')}<span>reel ideas for my niche</span></div>
+ <div class="sg">${MAG('#A9A59E')}<span>why do my reels get no views</span></div>
+ <div class="sg">${MAG('#A9A59E')}<span>how to get more views on reels</span></div>
+</div>`;
+</script></body></html>

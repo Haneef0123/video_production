@@ -1,0 +1,13 @@
+Comment "AGENCY" and I'll send you the link to Content Skills.
+
+It's a free, open-source set of 55 Claude skills that work like a content team: a strategist that finds what's trending in your niche, a hook writer, a reel scripter, a reel builder that plans every beat, and a comment responder that DMs your leads.
+
+Here's how you'd run it. Add it to Claude Code with /plugin marketplace add Ootto-AI/claude-content-skills, install it, and ask Claude for your next reel.
+
+Two quick heads-ups. The skills are free (MIT), but hands-off auto-posting needs Ootto, a paid add-on, or Composio with an Instagram Business/Creator account, and nothing posts without your OK. They're prompts that run inside Claude, not separate apps.
+
+520 GitHub stars as of Nov 20, 2026. Repo: Ootto-AI/claude-content-skills.
+
+Follow @haneefbuilds.ai for more AI tools.
+
+#claudecode #aitools #instagramgrowth #contentcreation

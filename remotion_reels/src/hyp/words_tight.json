@@ -1,0 +1,536 @@
+[
+{
+"w": "This",
+"start": 0.0,
+"end": 0.18,
+"phrase": 0
+},
+{
+"w": "GitHub",
+"start": 0.18,
+"end": 0.44,
+"phrase": 0
+},
+{
+"w": "repo",
+"start": 0.44,
+"end": 0.8,
+"phrase": 0
+},
+{
+"w": "just",
+"start": 0.8,
+"end": 1.04,
+"phrase": 0
+},
+{
+"w": "hit",
+"start": 1.04,
+"end": 1.26,
+"phrase": 0
+},
+{
+"w": "31,000",
+"start": 1.26,
+"end": 2.14,
+"phrase": 0
+},
+{
+"w": "stars.",
+"start": 2.14,
+"end": 2.4,
+"phrase": 0
+},
+{
+"w": "It",
+"start": 2.92,
+"end": 3.02,
+"phrase": 1
+},
+{
+"w": "clones",
+"start": 3.02,
+"end": 3.3,
+"phrase": 1
+},
+{
+"w": "viral",
+"start": 3.3,
+"end": 3.66,
+"phrase": 1
+},
+{
+"w": "videos",
+"start": 3.66,
+"end": 4.04,
+"phrase": 1
+},
+{
+"w": "with",
+"start": 4.04,
+"end": 4.32,
+"phrase": 1
+},
+{
+"w": "AI",
+"start": 4.32,
+"end": 4.64,
+"phrase": 1
+},
+{
+"w": "agents.",
+"start": 4.64,
+"end": 5.0,
+"phrase": 1
+},
+{
+"w": "It's",
+"start": 5.4,
+"end": 5.56,
+"phrase": 2
+},
+{
+"w": "called",
+"start": 5.56,
+"end": 5.82,
+"phrase": 2
+},
+{
+"w": "Hypit.",
+"start": 5.82,
+"end": 6.32,
+"phrase": 2
+},
+{
+"w": "Step",
+"start": 6.78,
+"end": 6.86,
+"phrase": 3
+},
+{
+"w": "one:",
+"start": 6.86,
+"end": 7.18,
+"phrase": 3
+},
+{
+"w": "find",
+"start": 7.52,
+"end": 7.62,
+"phrase": 3
+},
+{
+"w": "a",
+"start": 7.62,
+"end": 7.8,
+"phrase": 3
+},
+{
+"w": "reel",
+"start": 7.8,
+"end": 7.96,
+"phrase": 3
+},
+{
+"w": "that's",
+"start": 7.96,
+"end": 8.22,
+"phrase": 3
+},
+{
+"w": "working.",
+"start": 8.22,
+"end": 8.52,
+"phrase": 3
+},
+{
+"w": "Step",
+"start": 8.86,
+"end": 9.06,
+"phrase": 4
+},
+{
+"w": "two:",
+"start": 9.06,
+"end": 9.4,
+"phrase": 4
+},
+{
+"w": "hand",
+"start": 9.68,
+"end": 9.8,
+"phrase": 4
+},
+{
+"w": "it",
+"start": 9.8,
+"end": 9.92,
+"phrase": 4
+},
+{
+"w": "to",
+"start": 9.92,
+"end": 10.12,
+"phrase": 4
+},
+{
+"w": "Claude",
+"start": 10.12,
+"end": 10.28,
+"phrase": 4
+},
+{
+"w": "Code.",
+"start": 10.28,
+"end": 10.54,
+"phrase": 4
+},
+{
+"w": "It",
+"start": 10.88,
+"end": 11.0,
+"phrase": 5
+},
+{
+"w": "rebuilds",
+"start": 11.0,
+"end": 11.56,
+"phrase": 5
+},
+{
+"w": "the",
+"start": 11.56,
+"end": 11.64,
+"phrase": 5
+},
+{
+"w": "whole",
+"start": 11.64,
+"end": 11.82,
+"phrase": 5
+},
+{
+"w": "format,",
+"start": 11.82,
+"end": 12.24,
+"phrase": 5
+},
+{
+"w": "not",
+"start": 12.24,
+"end": 12.52,
+"phrase": 5
+},
+{
+"w": "just",
+"start": 12.52,
+"end": 12.72,
+"phrase": 5
+},
+{
+"w": "the",
+"start": 12.72,
+"end": 12.9,
+"phrase": 5
+},
+{
+"w": "script.",
+"start": 12.9,
+"end": 13.14,
+"phrase": 5
+},
+{
+"w": "Captions,",
+"start": 13.56,
+"end": 13.88,
+"phrase": 6
+},
+{
+"w": "B-roll,",
+"start": 13.88,
+"end": 14.84,
+"phrase": 6
+},
+{
+"w": "effects,",
+"start": 14.84,
+"end": 15.04,
+"phrase": 6
+},
+{
+"w": "all",
+"start": 15.46,
+"end": 15.62,
+"phrase": 6
+},
+{
+"w": "timed",
+"start": 15.62,
+"end": 15.84,
+"phrase": 6
+},
+{
+"w": "to",
+"start": 15.84,
+"end": 16.04,
+"phrase": 6
+},
+{
+"w": "the",
+"start": 16.04,
+"end": 16.14,
+"phrase": 6
+},
+{
+"w": "words.",
+"start": 16.14,
+"end": 16.36,
+"phrase": 6
+},
+{
+"w": "Step",
+"start": 16.92,
+"end": 16.98,
+"phrase": 7
+},
+{
+"w": "three:",
+"start": 16.98,
+"end": 17.34,
+"phrase": 7
+},
+{
+"w": "swap",
+"start": 17.92,
+"end": 17.92,
+"phrase": 7
+},
+{
+"w": "the",
+"start": 17.92,
+"end": 18.1,
+"phrase": 7
+},
+{
+"w": "host,",
+"start": 18.1,
+"end": 18.32,
+"phrase": 7
+},
+{
+"w": "hook",
+"start": 18.62,
+"end": 18.7,
+"phrase": 7
+},
+{
+"w": "and",
+"start": 18.7,
+"end": 18.84,
+"phrase": 7
+},
+{
+"w": "product.",
+"start": 18.84,
+"end": 19.18,
+"phrase": 7
+},
+{
+"w": "Ship",
+"start": 19.58,
+"end": 19.68,
+"phrase": 8
+},
+{
+"w": "100",
+"start": 19.68,
+"end": 20.0,
+"phrase": 8
+},
+{
+"w": "variants",
+"start": 20.0,
+"end": 20.42,
+"phrase": 8
+},
+{
+"w": "from",
+"start": 20.42,
+"end": 20.64,
+"phrase": 8
+},
+{
+"w": "one",
+"start": 20.64,
+"end": 20.84,
+"phrase": 8
+},
+{
+"w": "workflow.",
+"start": 20.84,
+"end": 21.22,
+"phrase": 8
+},
+{
+"w": "Free,",
+"start": 21.66,
+"end": 21.7,
+"phrase": 9
+},
+{
+"w": "no",
+"start": 21.94,
+"end": 22.04,
+"phrase": 9
+},
+{
+"w": "seat",
+"start": 22.04,
+"end": 22.24,
+"phrase": 9
+},
+{
+"w": "pricing,",
+"start": 22.24,
+"end": 22.58,
+"phrase": 9
+},
+{
+"w": "no",
+"start": 22.84,
+"end": 22.94,
+"phrase": 9
+},
+{
+"w": "watermark.",
+"start": 22.94,
+"end": 23.38,
+"phrase": 9
+},
+{
+"w": "You",
+"start": 23.62,
+"end": 23.7,
+"phrase": 10
+},
+{
+"w": "only",
+"start": 23.7,
+"end": 23.94,
+"phrase": 10
+},
+{
+"w": "pay",
+"start": 23.94,
+"end": 24.12,
+"phrase": 10
+},
+{
+"w": "for",
+"start": 24.12,
+"end": 24.28,
+"phrase": 10
+},
+{
+"w": "the",
+"start": 24.28,
+"end": 24.38,
+"phrase": 10
+},
+{
+"w": "models",
+"start": 24.38,
+"end": 24.6,
+"phrase": 10
+},
+{
+"w": "you",
+"start": 24.6,
+"end": 24.78,
+"phrase": 10
+},
+{
+"w": "choose.",
+"start": 24.78,
+"end": 25.06,
+"phrase": 10
+},
+{
+"w": "Install",
+"start": 25.46,
+"end": 25.74,
+"phrase": 11
+},
+{
+"w": "it",
+"start": 25.74,
+"end": 25.9,
+"phrase": 11
+},
+{
+"w": "in",
+"start": 25.9,
+"end": 26.04,
+"phrase": 11
+},
+{
+"w": "one",
+"start": 26.04,
+"end": 26.2,
+"phrase": 11
+},
+{
+"w": "command.",
+"start": 26.2,
+"end": 26.54,
+"phrase": 11
+},
+{
+"w": "Comment",
+"start": 26.96,
+"end": 27.06,
+"phrase": 12
+},
+{
+"w": "HYPIT",
+"start": 27.06,
+"end": 27.38,
+"phrase": 12
+},
+{
+"w": "and",
+"start": 27.38,
+"end": 27.6,
+"phrase": 12
+},
+{
+"w": "I'll",
+"start": 27.6,
+"end": 27.78,
+"phrase": 12
+},
+{
+"w": "send",
+"start": 27.78,
+"end": 27.94,
+"phrase": 12
+},
+{
+"w": "you",
+"start": 27.94,
+"end": 28.1,
+"phrase": 12
+},
+{
+"w": "the",
+"start": 28.1,
+"end": 28.2,
+"phrase": 12
+},
+{
+"w": "link.",
+"start": 28.2,
+"end": 28.36,
+"phrase": 12
+}
+]

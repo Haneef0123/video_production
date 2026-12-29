@@ -1,0 +1,105 @@
+{
+ "label": "glass and air",
+ "bank": {
+  "pop_0": {
+   "id": "drip/plink"
+  },
+  "pop_1": {
+   "id": "drip/bubble"
+  },
+  "pop_2": {
+   "id": "drip/drop"
+  },
+  "pop_3": {
+   "id": "drip/tiny"
+  },
+  "tock": {
+   "id": "fit/land.light/fingertip_book"
+  },
+  "tick": {
+   "id": "pro_hover_tick/soft"
+  },
+  "tick_hi": {
+   "id": "hover_tick/ping"
+  },
+  "click": {
+   "id": "pro_click/glass"
+  },
+  "click_soft": {
+   "id": "pro_click/soft"
+  },
+  "snap": {
+   "id": "fit/snap/switch_flip"
+  },
+  "revswell": {
+   "id": "reverse_swell/breath"
+  },
+  "whoosh": {
+   "id": "swipe/velvet"
+  },
+  "riser": {
+   "id": "pro_shimmer/m1"
+  },
+  "zip": {
+   "id": "downlifter/air_fall"
+  },
+  "swish": {
+   "id": "swish/soft"
+  },
+  "key_0": {
+   "id": "pro_typing_key/glass"
+  },
+  "key_1": {
+   "id": "pro_typing_key/soft"
+  },
+  "key_2": {
+   "id": "fit/land.light/finger_phone"
+  },
+  "key_3": {
+   "id": "pro_typing_key/tick"
+  },
+  "bell_0": {
+   "id": "mallet/glock",
+   "pitch": "E6"
+  },
+  "bell_1": {
+   "id": "mallet/glock",
+   "pitch": "G6"
+  },
+  "bell_2": {
+   "id": "mallet/glock",
+   "pitch": "B6"
+  },
+  "bell_3": {
+   "id": "mallet/celesta",
+   "pitch": "D6"
+  },
+  "bell_4": {
+   "id": "mallet/celesta",
+   "pitch": "E6"
+  },
+  "bell_5": {
+   "id": "mallet/flourish",
+   "pitch": "E6"
+  },
+  "kick": {
+   "id": "cut_hit/air",
+   "pitch": "E1"
+  },
+  "punch": {
+   "id": "cut_hit/punch",
+   "pitch": "E1"
+  },
+  "sub": {
+   "id": "cut_hit/sub",
+   "pitch": "E1"
+  },
+  "notify": {
+   "id": "pro_notify/ding_2045"
+  },
+  "final": {
+   "id": "pluck/kalimba_soft",
+   "pitch": "E5"
+  }
+ }
+}

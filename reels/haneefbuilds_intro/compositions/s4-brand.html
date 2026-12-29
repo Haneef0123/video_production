@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-300-normal.woff2") format("woff2");font-weight:300;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;}
+@font-face{font-family:"HB Mono";src:url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;}
+@font-face{font-family:"HB Mono";src:url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+@font-face{font-family:"HB Cond";src:url("assets/fonts/oswald-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+    
+#root{position:absolute;inset:0;overflow:hidden;font-family:"HB Sans",sans-serif;
+  --paper:#E4E0DE;--ink:#141519;--cobalt:#0B5FA3;--navy:#0B2A5C;--orange:#F09458;--night:#0B0C10;--sand:#F3D3A5;}
+#root *{box-sizing:border-box;}
+.fill{position:absolute;left:0;top:0;width:1080px;height:1920px;}
+.ch{display:none;}
+.cur{display:inline-block;width:0.045em;height:0.78em;background:var(--orange);margin-left:0.04em;vertical-align:-0.04em;}
+.lt{font-weight:400;} .bd{font-weight:700;}
+.mono{font-family:"HB Mono",monospace;font-weight:500;text-transform:uppercase;}
+.wm{font-family:"HB Sans";white-space:nowrap;letter-spacing:-0.035em;line-height:1;}
+.wm .a{font-weight:400;} .wm .b{font-weight:700;} .wm .d{color:var(--orange);font-weight:700;}
+/* instagram tag */
+.ig{position:absolute;display:flex;flex-direction:column;gap:14px;}
+.ig.tr{right:62px;top:484px;align-items:flex-end;}
+.ig.tl{left:62px;top:1060px;align-items:flex-start;}
+.ig svg{width:58px;height:58px;overflow:visible;}
+.ig svg .st{fill:none;stroke:currentColor;stroke-width:2;}
+.ig svg .dt{fill:currentColor;}
+.ig .hd{font-family:"HB Cond";font-weight:500;font-size:25px;letter-spacing:0.02em;line-height:1;}
+.ig.tr svg{margin-right:22px;}
+.ig.light{color:#fff;} .ig.dark{color:var(--ink);}
+
+    #br-bg{background:var(--paper);}
+    #br-c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+    #br-wm{font-size:128px;}
+  </style>
+  <div id="root" data-composition-id="brand" data-width="1080" data-height="1920">
+    <div id="br-bg" class="fill"></div>
+    <div id="br-c"><div class="wm" id="br-wm" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div>
+    <div class="ig tr light" id="br-ig">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#br-wm", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power3.out" }, 0);
+      tl.fromTo("#br-ig", { opacity: 0.6 }, { opacity: 0.6, duration: 0.01 }, 0);
+      tl.to("#br-wm", { scale: 0.32, duration: 0.42, ease: "power3.inOut" }, 0.42);
+      window.__timelines["brand"] = tl;
+    })();
+  </script>
+</template>

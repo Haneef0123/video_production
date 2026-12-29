@@ -1,0 +1,11 @@
+{
+ "audio": "reels/script/public/voiceover.mp3",
+ "srt": "reels/script/public/voiceover.srt",
+ "duration": 53.312,
+ "cues": 12,
+ "segments": 12,
+ "cached_segments": 12,
+ "voice": "ICL_en_male_310M_CoreyK",
+ "pace": "punchy",
+ "pauses": "tight"
+}

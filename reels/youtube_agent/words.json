@@ -1,0 +1,650 @@
+[
+{
+"w": "Claude",
+"start": 0.0,
+"end": 0.26,
+"phrase": 0
+},
+{
+"w": "can",
+"start": 0.26,
+"end": 0.5,
+"phrase": 0
+},
+{
+"w": "now",
+"start": 0.5,
+"end": 0.68,
+"phrase": 0
+},
+{
+"w": "run",
+"start": 0.68,
+"end": 0.84,
+"phrase": 0
+},
+{
+"w": "your",
+"start": 0.84,
+"end": 1.06,
+"phrase": 0
+},
+{
+"w": "entire",
+"start": 1.06,
+"end": 1.58,
+"phrase": 0
+},
+{
+"w": "YouTube",
+"start": 1.58,
+"end": 2.06,
+"phrase": 0
+},
+{
+"w": "channel",
+"start": 2.06,
+"end": 2.46,
+"phrase": 0
+},
+{
+"w": "and",
+"start": 2.7,
+"end": 2.78,
+"phrase": 0
+},
+{
+"w": "it's",
+"start": 2.78,
+"end": 2.96,
+"phrase": 0
+},
+{
+"w": "completely",
+"start": 2.96,
+"end": 3.34,
+"phrase": 0
+},
+{
+"w": "free.",
+"start": 3.34,
+"end": 3.8,
+"phrase": 0
+},
+{
+"w": "It's",
+"start": 4.36,
+"end": 4.52,
+"phrase": 1
+},
+{
+"w": "called",
+"start": 4.52,
+"end": 4.7,
+"phrase": 1
+},
+{
+"w": "the",
+"start": 4.7,
+"end": 4.86,
+"phrase": 1
+},
+{
+"w": "YouTube",
+"start": 4.86,
+"end": 5.32,
+"phrase": 1
+},
+{
+"w": "Agent",
+"start": 5.32,
+"end": 5.74,
+"phrase": 1
+},
+{
+"w": "Skill",
+"start": 5.74,
+"end": 6.08,
+"phrase": 1
+},
+{
+"w": "and",
+"start": 6.44,
+"end": 6.52,
+"phrase": 1
+},
+{
+"w": "it's",
+"start": 6.52,
+"end": 6.68,
+"phrase": 1
+},
+{
+"w": "not",
+"start": 6.68,
+"end": 6.8,
+"phrase": 1
+},
+{
+"w": "one",
+"start": 6.8,
+"end": 7.1,
+"phrase": 1
+},
+{
+"w": "skill,",
+"start": 7.1,
+"end": 7.44,
+"phrase": 1
+},
+{
+"w": "it's",
+"start": 7.7,
+"end": 8.04,
+"phrase": 1
+},
+{
+"w": "11.",
+"start": 8.04,
+"end": 8.46,
+"phrase": 1
+},
+{
+"w": "One",
+"start": 9.14,
+"end": 9.36,
+"phrase": 2
+},
+{
+"w": "writes",
+"start": 9.36,
+"end": 9.58,
+"phrase": 2
+},
+{
+"w": "your",
+"start": 9.58,
+"end": 9.72,
+"phrase": 2
+},
+{
+"w": "scripts",
+"start": 9.72,
+"end": 10.02,
+"phrase": 2
+},
+{
+"w": "with",
+"start": 10.02,
+"end": 10.28,
+"phrase": 2
+},
+{
+"w": "21",
+"start": 10.28,
+"end": 10.88,
+"phrase": 2
+},
+{
+"w": "proven",
+"start": 10.88,
+"end": 11.34,
+"phrase": 2
+},
+{
+"w": "hook",
+"start": 11.34,
+"end": 11.6,
+"phrase": 2
+},
+{
+"w": "formulas,",
+"start": 11.6,
+"end": 12.04,
+"phrase": 2
+},
+{
+"w": "one",
+"start": 12.48,
+"end": 12.7,
+"phrase": 2
+},
+{
+"w": "creates",
+"start": 12.7,
+"end": 13.0,
+"phrase": 2
+},
+{
+"w": "your",
+"start": 13.0,
+"end": 13.2,
+"phrase": 2
+},
+{
+"w": "titles",
+"start": 13.2,
+"end": 13.52,
+"phrase": 2
+},
+{
+"w": "and",
+"start": 13.52,
+"end": 13.76,
+"phrase": 2
+},
+{
+"w": "thumbnails,",
+"start": 13.76,
+"end": 14.14,
+"phrase": 2
+},
+{
+"w": "one",
+"start": 14.62,
+"end": 14.86,
+"phrase": 2
+},
+{
+"w": "edits",
+"start": 14.86,
+"end": 15.22,
+"phrase": 2
+},
+{
+"w": "your",
+"start": 15.22,
+"end": 15.42,
+"phrase": 2
+},
+{
+"w": "videos,",
+"start": 15.42,
+"end": 15.76,
+"phrase": 2
+},
+{
+"w": "one",
+"start": 16.22,
+"end": 16.4,
+"phrase": 2
+},
+{
+"w": "handles",
+"start": 16.4,
+"end": 16.68,
+"phrase": 2
+},
+{
+"w": "your",
+"start": 16.68,
+"end": 16.9,
+"phrase": 2
+},
+{
+"w": "comments",
+"start": 16.9,
+"end": 17.22,
+"phrase": 2
+},
+{
+"w": "and",
+"start": 17.54,
+"end": 17.74,
+"phrase": 2
+},
+{
+"w": "one",
+"start": 17.74,
+"end": 18.0,
+"phrase": 2
+},
+{
+"w": "plans",
+"start": 18.0,
+"end": 18.34,
+"phrase": 2
+},
+{
+"w": "your",
+"start": 18.34,
+"end": 18.52,
+"phrase": 2
+},
+{
+"w": "whole",
+"start": 18.52,
+"end": 18.9,
+"phrase": 2
+},
+{
+"w": "strategy.",
+"start": 18.9,
+"end": 19.42,
+"phrase": 2
+},
+{
+"w": "But",
+"start": 19.88,
+"end": 20.0,
+"phrase": 3
+},
+{
+"w": "the",
+"start": 20.0,
+"end": 20.14,
+"phrase": 3
+},
+{
+"w": "craziest",
+"start": 20.14,
+"end": 20.62,
+"phrase": 3
+},
+{
+"w": "one?",
+"start": 20.62,
+"end": 20.88,
+"phrase": 3
+},
+{
+"w": "Virality.",
+"start": 21.38,
+"end": 21.94,
+"phrase": 4
+},
+{
+"w": "It",
+"start": 22.44,
+"end": 22.6,
+"phrase": 5
+},
+{
+"w": "finds",
+"start": 22.6,
+"end": 22.78,
+"phrase": 5
+},
+{
+"w": "the",
+"start": 22.78,
+"end": 22.96,
+"phrase": 5
+},
+{
+"w": "most",
+"start": 22.96,
+"end": 23.08,
+"phrase": 5
+},
+{
+"w": "viral",
+"start": 23.08,
+"end": 23.56,
+"phrase": 5
+},
+{
+"w": "videos",
+"start": 23.56,
+"end": 23.94,
+"phrase": 5
+},
+{
+"w": "in",
+"start": 23.94,
+"end": 24.12,
+"phrase": 5
+},
+{
+"w": "your",
+"start": 24.12,
+"end": 24.24,
+"phrase": 5
+},
+{
+"w": "niche,",
+"start": 24.24,
+"end": 24.52,
+"phrase": 5
+},
+{
+"w": "breaks",
+"start": 24.76,
+"end": 24.98,
+"phrase": 5
+},
+{
+"w": "down",
+"start": 24.98,
+"end": 25.2,
+"phrase": 5
+},
+{
+"w": "exactly",
+"start": 25.2,
+"end": 25.66,
+"phrase": 5
+},
+{
+"w": "why",
+"start": 25.66,
+"end": 26.0,
+"phrase": 5
+},
+{
+"w": "they",
+"start": 26.0,
+"end": 26.16,
+"phrase": 5
+},
+{
+"w": "worked",
+"start": 26.16,
+"end": 26.42,
+"phrase": 5
+},
+{
+"w": "and",
+"start": 26.6,
+"end": 26.8,
+"phrase": 5
+},
+{
+"w": "rebuilds",
+"start": 26.8,
+"end": 27.4,
+"phrase": 5
+},
+{
+"w": "them",
+"start": 27.4,
+"end": 27.48,
+"phrase": 5
+},
+{
+"w": "in",
+"start": 27.48,
+"end": 27.62,
+"phrase": 5
+},
+{
+"w": "your",
+"start": 27.62,
+"end": 27.9,
+"phrase": 5
+},
+{
+"w": "voice",
+"start": 27.9,
+"end": 28.2,
+"phrase": 5
+},
+{
+"w": "for",
+"start": 28.2,
+"end": 28.5,
+"phrase": 5
+},
+{
+"w": "your",
+"start": 28.5,
+"end": 28.82,
+"phrase": 5
+},
+{
+"w": "audience.",
+"start": 28.82,
+"end": 29.22,
+"phrase": 5
+},
+{
+"w": "No",
+"start": 29.7,
+"end": 29.98,
+"phrase": 6
+},
+{
+"w": "more",
+"start": 29.98,
+"end": 30.16,
+"phrase": 6
+},
+{
+"w": "guessing",
+"start": 30.16,
+"end": 30.4,
+"phrase": 6
+},
+{
+"w": "what",
+"start": 30.4,
+"end": 30.64,
+"phrase": 6
+},
+{
+"w": "to",
+"start": 30.64,
+"end": 30.76,
+"phrase": 6
+},
+{
+"w": "post,",
+"start": 30.76,
+"end": 31.1,
+"phrase": 6
+},
+{
+"w": "setup",
+"start": 31.72,
+"end": 31.8,
+"phrase": 6
+},
+{
+"w": "takes",
+"start": 31.72,
+"end": 31.98,
+"phrase": 6
+},
+{
+"w": "10",
+"start": 31.98,
+"end": 32.42,
+"phrase": 6
+},
+{
+"w": "seconds.",
+"start": 32.42,
+"end": 32.96,
+"phrase": 6
+},
+{
+"w": "Open",
+"start": 33.3,
+"end": 33.54,
+"phrase": 7
+},
+{
+"w": "Claude,",
+"start": 33.54,
+"end": 33.82,
+"phrase": 7
+},
+{
+"w": "paste",
+"start": 34.2,
+"end": 34.32,
+"phrase": 7
+},
+{
+"w": "one",
+"start": 34.32,
+"end": 34.62,
+"phrase": 7
+},
+{
+"w": "link,",
+"start": 34.62,
+"end": 34.94,
+"phrase": 7
+},
+{
+"w": "done.",
+"start": 35.22,
+"end": 35.46,
+"phrase": 7
+},
+{
+"w": "Comment",
+"start": 36.18,
+"end": 36.28,
+"phrase": 8
+},
+{
+"w": "\"AGENT\"",
+"start": 36.28,
+"end": 36.7,
+"phrase": 8
+},
+{
+"w": "and",
+"start": 37.12,
+"end": 37.2,
+"phrase": 8
+},
+{
+"w": "I'll",
+"start": 37.16,
+"end": 37.36,
+"phrase": 8
+},
+{
+"w": "DM",
+"start": 37.36,
+"end": 37.56,
+"phrase": 8
+},
+{
+"w": "you",
+"start": 37.56,
+"end": 37.82,
+"phrase": 8
+},
+{
+"w": "the",
+"start": 37.82,
+"end": 37.96,
+"phrase": 8
+},
+{
+"w": "full",
+"start": 37.96,
+"end": 38.24,
+"phrase": 8
+},
+{
+"w": "guide.",
+"start": 38.24,
+"end": 38.52,
+"phrase": 8
+}
+]

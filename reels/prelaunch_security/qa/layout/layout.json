@@ -1,0 +1,102 @@
+{
+ "page": "/Users/haneefshaikh/Documents/Video_production/reels/prelaunch_security/build/index.html",
+ "shots": [
+  {
+   "i": 0,
+   "from": 0,
+   "to": 3.72,
+   "checks": {}
+  },
+  {
+   "i": 1,
+   "from": 3.72,
+   "to": 7.28,
+   "checks": {}
+  },
+  {
+   "i": 2,
+   "from": 7.28,
+   "to": 9.42,
+   "checks": {}
+  },
+  {
+   "i": 3,
+   "from": 9.42,
+   "to": 11.18,
+   "checks": {}
+  },
+  {
+   "i": 4,
+   "from": 11.18,
+   "to": 14.02,
+   "checks": {}
+  },
+  {
+   "i": 5,
+   "from": 14.02,
+   "to": 15.58,
+   "checks": {}
+  },
+  {
+   "i": 6,
+   "from": 15.58,
+   "to": 17.6,
+   "checks": {}
+  },
+  {
+   "i": 7,
+   "from": 17.6,
+   "to": 20,
+   "checks": {}
+  },
+  {
+   "i": 8,
+   "from": 20,
+   "to": 21.44,
+   "checks": {}
+  },
+  {
+   "i": 9,
+   "from": 21.44,
+   "to": 23.5,
+   "checks": {}
+  },
+  {
+   "i": 10,
+   "from": 23.5,
+   "to": 25.32,
+   "checks": {}
+  },
+  {
+   "i": 11,
+   "from": 25.32,
+   "to": 27,
+   "checks": {}
+  },
+  {
+   "i": 12,
+   "from": 27,
+   "to": 28.56,
+   "checks": {}
+  },
+  {
+   "i": 13,
+   "from": 28.56,
+   "to": 31.76,
+   "checks": {}
+  },
+  {
+   "i": 14,
+   "from": 31.76,
+   "to": 33.8,
+   "checks": {}
+  },
+  {
+   "i": 15,
+   "from": 33.8,
+   "to": 99,
+   "checks": {}
+  }
+ ],
+ "failures": 0
+}

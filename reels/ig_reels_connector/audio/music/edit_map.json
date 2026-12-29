@@ -1,0 +1,43 @@
+{
+ "track": "Cat Walk \u2014 Arulo (Mixkit Stock Music Free License)",
+ "bpm": 129.49,
+ "key": "E minor",
+ "drop_at": 2.904,
+ "lift_at": 25.836,
+ "cta_at": 38.24,
+ "segments": [
+  {
+   "src": [
+    26.405,
+    29.309
+   ],
+   "at": 0.0,
+   "note": "intro, low-pass 900 Hz"
+  },
+  {
+   "src": [
+    29.309,
+    52.241
+   ],
+   "at": 2.904,
+   "note": "drop"
+  },
+  {
+   "src": [
+    58.964,
+    77.795
+   ],
+   "at": 25.836,
+   "note": "breakdown, 60 ms xfade"
+  },
+  {
+   "src": [
+    88.619,
+    107.45
+   ],
+   "at": 38.24,
+   "note": "second drop, 60 ms xfade, CTA low-pass"
+  }
+ ],
+ "duration": 44.667
+}

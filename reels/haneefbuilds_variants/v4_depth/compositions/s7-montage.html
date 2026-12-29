@@ -1,0 +1,291 @@
+<template>
+  <style>
+    @font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-300-normal.woff2") format("woff2");font-weight:300;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;}
+@font-face{font-family:"HB Mono";src:url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;}
+@font-face{font-family:"HB Mono";src:url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+@font-face{font-family:"HB Cond";src:url("assets/fonts/oswald-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+    
+#root{position:absolute;inset:0;overflow:hidden;font-family:"HB Sans",sans-serif;
+  --paper:#E4E0DE;--ink:#141519;--cobalt:#0B5FA3;--navy:#0B2A5C;--orange:#F09458;--night:#0B0C10;--sand:#F3D3A5;}
+#root *{box-sizing:border-box;}
+.fill{position:absolute;left:0;top:0;width:1080px;height:1920px;}
+.ch{display:none;}
+.cur{display:inline-block;width:0.045em;height:0.78em;background:var(--orange);margin-left:0.04em;vertical-align:-0.04em;}
+.lt{font-weight:400;} .bd{font-weight:700;}
+.mono{font-family:"HB Mono",monospace;font-weight:500;text-transform:uppercase;}
+.wm{font-family:"HB Sans";white-space:nowrap;letter-spacing:-0.035em;line-height:1;}
+.wm .a{font-weight:400;} .wm .b{font-weight:700;} .wm .d{color:var(--orange);font-weight:700;}
+/* instagram tag */
+.ig{position:absolute;display:flex;flex-direction:column;gap:14px;}
+.ig.tr{right:62px;top:484px;align-items:flex-end;}
+.ig.tl{left:62px;top:1060px;align-items:flex-start;}
+.ig svg{width:58px;height:58px;overflow:visible;}
+.ig svg .st{fill:none;stroke:currentColor;stroke-width:2;}
+.ig svg .dt{fill:currentColor;}
+.ig .hd{font-family:"HB Cond";font-weight:500;font-size:25px;letter-spacing:0.02em;line-height:1;}
+.ig.tr svg{margin-right:22px;}
+.ig.light{color:#fff;} .ig.dark{color:var(--ink);}
+.tr{position:absolute;inset:0;z-index:80;pointer-events:none;overflow:hidden;perspective:1400px;}
+.tr .flip{position:absolute;inset:0;background:#0B5FA3;transform-origin:left center;}
+
+    .mt-p{opacity:0;overflow:hidden;}
+    .mt-c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;}
+    .mt-p .wm{font-size:76px;}
+    #mt-M .wm .d,#mt-A .wm .d,#mt-K .wm .d,#mt-Q .wm .d,#mt-E .wm .d{color:var(--ink);}
+    .ink{color:var(--ink);} .wht{color:#F4F1EF;}
+    .mt-svg{position:absolute;left:0;top:0;width:1080px;height:1920px;}
+    .mt-lb{position:absolute;font-family:"HB Mono";font-weight:500;font-size:16px;letter-spacing:0.16em;text-transform:uppercase;}
+    /* palette */
+    .mt-band{position:absolute;left:0;width:1080px;}
+    .mt-band .n{position:absolute;left:24px;top:20px;font-family:"HB Mono";font-size:14px;letter-spacing:0.12em;}
+    .mt-band .h{position:absolute;right:24px;top:18px;font-family:"HB Mono";font-size:14px;letter-spacing:0.08em;line-height:1.55;text-align:right;}
+    .mt-band .dd{position:absolute;right:24px;bottom:18px;display:flex;gap:6px;}
+    .mt-band .dd i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;}
+    .mt-band .dd i.f{background:currentColor;}
+    /* beam */
+    .mt-beam{position:absolute;left:-60px;top:560px;width:900px;height:800px;filter:blur(18px);
+      -webkit-mask-image:radial-gradient(ellipse 100% 60% at 0% 50%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 100% 60% at 0% 50%,#000 10%,transparent 72%);}
+    /* 3d card */
+    .mt-card3{position:absolute;left:150px;top:520px;width:780px;height:900px;border-radius:10px;transform:perspective(1500px) rotateX(46deg) rotateZ(-36deg);box-shadow:0 60px 80px rgba(0,0,0,0.35);}
+    .mt-card3 i{position:absolute;border-radius:50%;}
+    /* mock card */
+    .mt-mock{position:absolute;left:115px;top:745px;width:850px;height:430px;border-radius:8px;box-shadow:0 40px 70px rgba(0,0,0,0.28);}
+    .mt-mock .mt-c{width:850px;height:430px;}
+    /* box outline */
+    .mt-box{position:relative;padding:18px 26px;border:2px solid currentColor;}
+    .mt-box i{position:absolute;width:9px;height:9px;border:2px solid currentColor;background:inherit;}
+  </style>
+  <div id="root" data-composition-id="montage" data-width="1080" data-height="1920">
+    <div class="tr" data-layout-allow-occlusion data-layout-allow-overlap data-layout-allow-overflow><div class="flip"></div></div>
+    <!-- A circles orange -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-A" style="background:var(--orange)">
+      <svg class="mt-svg" viewBox="0 0 1080 1920" fill="none" stroke="rgba(20,21,25,0.55)" stroke-width="2">
+        <circle cx="540" cy="960" r="230"/><circle cx="540" cy="615" r="230"/><circle cx="540" cy="1305" r="230"/><circle cx="195" cy="960" r="230"/><circle cx="885" cy="960" r="230"/>
+        <g stroke-width="1.6"><path d="M382 782l12 12m0-12l-12 12M686 782l12 12m0-12l-12 12M382 1126l12 12m0-12l-12 12M686 1126l12 12m0-12l-12 12M362 802l12 12m0-12l-12 12M706 802l12 12m0-12l-12 12M534 1299l12 12m0-12l-12 12M534 609l12 12m0-12l-12 12"/></g>
+      </svg>
+      <div class="mt-c ink"><div class="wm" id="mt-wA" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igA">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- B circles blue -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-B" style="background:var(--cobalt)">
+      <svg class="mt-svg" viewBox="0 0 1080 1920" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="2">
+        <circle cx="540" cy="960" r="230"/><circle cx="540" cy="615" r="230"/><circle cx="540" cy="1305" r="230"/><circle cx="195" cy="960" r="230"/><circle cx="885" cy="960" r="230"/>
+        <g stroke-width="1.6"><path d="M382 782l12 12m0-12l-12 12M686 782l12 12m0-12l-12 12M382 1126l12 12m0-12l-12 12M686 1126l12 12m0-12l-12 12M534 1299l12 12m0-12l-12 12M534 609l12 12m0-12l-12 12"/></g>
+      </svg>
+      <div class="mt-c wht"><div class="wm" id="mt-wB" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igB">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- C idea->ship paper -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-C" style="background:var(--paper)">
+      <svg class="mt-svg" viewBox="0 0 1080 1920" fill="none" stroke="rgba(20,21,25,0.7)" stroke-width="2">
+        <circle cx="540" cy="290" r="13"/><path d="M540 303 V850 M540 1070 V1700"/><circle cx="540" cy="1712" r="12" fill="#141519"/><circle cx="540" cy="850" r="4"/><circle cx="540" cy="1070" r="4"/>
+      </svg>
+      <div class="mt-lb ink" style="left:0;width:1080px;text-align:center;top:236px">Idea</div>
+      <div class="mt-lb ink" style="left:0;width:1080px;text-align:center;top:1748px">Ship</div>
+      <div class="mt-c ink"><div class="wm" id="mt-wC" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igC">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- D idea->ship ink -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-D" style="background:var(--ink)">
+      <svg class="mt-svg" viewBox="0 0 1080 1920" fill="none" stroke="rgba(244,241,239,0.7)" stroke-width="2">
+        <circle cx="540" cy="290" r="13"/><path d="M540 303 V850 M540 1070 V1700"/><circle cx="540" cy="1712" r="12" fill="#F4F1EF"/><circle cx="540" cy="850" r="4"/><circle cx="540" cy="1070" r="4"/>
+      </svg>
+      <div class="mt-lb wht" style="left:0;width:1080px;text-align:center;top:236px">Idea</div>
+      <div class="mt-lb wht" style="left:0;width:1080px;text-align:center;top:1748px">Ship</div>
+      <div class="mt-c wht"><div class="wm" id="mt-wD" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igD">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- E palette warm -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-E">
+      <div class="mt-band ink" style="top:0;height:330px;background:#F09458"><div class="n">EMBER</div><div class="h">HEX #F09458<br>RGB · CMYK<br>PANTONE</div><div class="dd"><i class="f"></i><i></i><i></i></div></div>
+      <div class="mt-band ink" style="top:330px;height:370px;background:#F3D3A5"><div class="n">SAND</div><div class="h">HEX #F3D3A5<br>RGB · CMYK<br>PANTONE</div><div class="dd"><i></i><i class="f"></i><i></i></div></div>
+      <div class="mt-band ink" style="top:700px;height:510px;background:#F2EEEC"><div class="n">MORNING</div><div class="h">HEX #F2EEEC<br>RGB · CMYK<br>PANTONE</div>
+        <div class="mt-c" style="height:510px;color:#F09458"><div class="wm" id="mt-wE" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="dd"><i></i><i></i><i class="f"></i></div></div>
+      <div class="mt-band wht" style="top:1210px;height:420px;background:#141519"><div class="n">INK</div><div class="h">HEX #141519<br>RGB · CMYK<br>PANTONE</div><div class="dd"><i></i><i class="f"></i><i></i></div></div>
+      <div class="mt-band ink" style="top:1630px;height:290px;background:#E4E0DE"><div class="n">PAPER</div><div class="h">HEX #E4E0DE<br>RGB · CMYK<br>PANTONE</div><div class="dd"><i class="f"></i><i></i><i></i></div></div>
+      <div class="ig tr dark" id="mt-igE">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- F palette cool -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-F">
+      <div class="mt-band wht" style="top:0;height:330px;background:#0B5FA3"><div class="n">COBALT</div><div class="h">HEX #0B5FA3<br>RGB · CMYK<br>PANTONE</div><div class="dd"><i class="f"></i><i></i><i></i></div></div>
+      <div class="mt-band wht" style="top:330px;height:370px;background:#0B2A5C"><div class="n">NAVY</div><div class="h">HEX #0B2A5C<br>RGB · CMYK<br>PANTONE</div><div class="dd"><i></i><i class="f"></i><i></i></div></div>
+      <div class="mt-band wht" style="top:700px;height:510px;background:#0B0C10"><div class="n">NIGHT</div><div class="h">HEX #0B0C10<br>RGB · CMYK<br>PANTONE</div>
+        <div class="mt-c" style="height:510px;color:#0B5FA3"><div class="wm" id="mt-wF" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="dd"><i></i><i></i><i class="f"></i></div></div>
+      <div class="mt-band ink" style="top:1210px;height:420px;background:#E4E0DE"><div class="n">PAPER</div><div class="h">HEX #E4E0DE<br>RGB · CMYK<br>PANTONE</div><div class="dd"><i class="f"></i><i></i><i></i></div></div>
+      <div class="mt-band wht" style="top:1630px;height:290px;background:#141519"><div class="n">INK</div><div class="h">HEX #141519<br>RGB · CMYK<br>PANTONE</div><div class="dd"><i></i><i class="f"></i><i></i></div></div>
+      <div class="ig tr light" id="mt-igF">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- G beam dark -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-G" style="background:#0E0F13">
+      <div class="mt-beam" style="background:repeating-conic-gradient(from 52deg at 0% 50%,rgba(243,230,207,0.95) 0deg 3deg,rgba(243,230,207,0.15) 3deg 7deg);"></div>
+      <svg class="mt-svg mt-dots" viewBox="0 0 1080 1920" fill="#F3E6CF"></svg>
+      <div class="mt-c wht"><div class="wm" id="mt-wG" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igG">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- H beam light -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-H" style="background:#EFEBE9">
+      <div class="mt-beam" style="background:repeating-conic-gradient(from 52deg at 0% 50%,rgba(11,95,163,0.95) 0deg 3deg,rgba(11,95,163,0.15) 3deg 7deg);"></div>
+      <svg class="mt-svg mt-dots" viewBox="0 0 1080 1920" fill="#0B2A5C"></svg>
+      <div class="mt-c" style="color:var(--navy)"><div class="wm" id="mt-wH" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr dark" id="mt-igH">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- I typography paper -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-I" style="background:var(--paper)">
+      <svg class="mt-svg" viewBox="0 0 1080 1920" fill="none" stroke="rgba(20,21,25,0.3)" stroke-width="2">
+        <path d="M160 0V1920M300 0V1920M780 0V1920M920 0V1920M300 650H780M300 1270H780"/>
+        <circle cx="300" cy="650" r="7"/><circle cx="780" cy="650" r="7"/><circle cx="300" cy="1270" r="7"/><circle cx="780" cy="1270" r="7"/>
+        <circle cx="1240" cy="960" r="430"/>
+      </svg>
+      <div class="mt-lb ink" style="left:44px;top:952px;font-size:13px">Typography</div>
+      <div class="mt-c ink"><div class="wm" id="mt-wI" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr dark" id="mt-igI">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- J typography ink -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-J" style="background:var(--ink)">
+      <svg class="mt-svg" viewBox="0 0 1080 1920" fill="none" stroke="rgba(244,241,239,0.28)" stroke-width="2">
+        <path d="M160 0V1920M300 0V1920M780 0V1920M920 0V1920M300 650H780M300 1270H780"/>
+        <circle cx="300" cy="650" r="7"/><circle cx="780" cy="650" r="7"/><circle cx="300" cy="1270" r="7"/><circle cx="780" cy="1270" r="7"/>
+        <circle cx="1240" cy="960" r="430"/>
+      </svg>
+      <div class="mt-lb wht" style="left:44px;top:952px;font-size:13px">Typography</div>
+      <div class="mt-c wht"><div class="wm" id="mt-wJ" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igJ">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- K good ideas orange -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-K" style="background:var(--orange)">
+      <div class="mt-lb ink" style="left:130px;top:610px;font-size:22px;line-height:1.5">Good ideas deserve<br>to ship.</div>
+      <div class="mt-lb ink" style="left:130px;top:1340px;font-size:20px">Frontend &amp; AI Engineering — 2026</div>
+      <svg class="mt-svg" viewBox="0 0 1080 1920"><defs><pattern id="mt-patK" width="64" height="58" patternUnits="userSpaceOnUse"><rect x="8" y="16" width="46" height="24" rx="7" fill="#6E3A1E"/></pattern></defs>
+        <rect x="0" y="1500" width="1080" height="420" fill="#141519"/><rect x="0" y="1500" width="1080" height="420" fill="url(#mt-patK)"/></svg>
+      <div class="mt-c ink"><div class="wm" id="mt-wK" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igK">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- L good ideas blue -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-L" style="background:var(--cobalt)">
+      <div class="mt-lb wht" style="left:130px;top:610px;font-size:22px;line-height:1.5">Good ideas deserve<br>to ship.</div>
+      <div class="mt-lb wht" style="left:130px;top:1340px;font-size:20px">Frontend &amp; AI Engineering — 2026</div>
+      <svg class="mt-svg" viewBox="0 0 1080 1920"><defs><pattern id="mt-patL" width="64" height="58" patternUnits="userSpaceOnUse"><rect x="8" y="16" width="46" height="24" rx="7" fill="#A9C6E6"/></pattern></defs>
+        <rect x="0" y="1500" width="1080" height="420" fill="#F2EEEC"/><rect x="0" y="1500" width="1080" height="420" fill="url(#mt-patL)"/></svg>
+      <div class="mt-c wht"><div class="wm" id="mt-wL" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igL">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- M 3d card light -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-M" style="background:linear-gradient(180deg,#ECE8E6 0%,#C9C4C1 100%)">
+      <div class="mt-card3" style="left:260px;top:900px;width:420px;height:520px;background:#141519"></div>
+      <div class="mt-card3" style="background:var(--orange)"><i style="left:80px;top:90px;width:150px;height:150px;background:#141519"></i><i style="left:520px;top:60px;width:110px;height:110px;background:#141519"></i><i style="left:600px;top:560px;width:130px;height:130px;background:#141519"></i><i style="left:200px;top:600px;width:200px;height:200px;background:#141519"></i></div>
+      <div class="mt-c ink"><div class="wm" id="mt-wM" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igM">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- N 3d card dark -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-N" style="background:linear-gradient(180deg,#2A2B33 0%,#0E0F13 100%)">
+      <div class="mt-card3" style="background:var(--cobalt)"><i style="left:80px;top:90px;width:150px;height:150px;background:#E4E0DE"></i><i style="left:520px;top:60px;width:110px;height:110px;background:#E4E0DE"></i><i style="left:600px;top:560px;width:130px;height:130px;background:#E4E0DE"></i><i style="left:200px;top:600px;width:200px;height:200px;background:#E4E0DE"></i></div>
+      <div class="mt-c wht"><div class="wm" id="mt-wN" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div><div class="ig tr light" id="mt-igN">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- O mock card light -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-O" style="background:linear-gradient(180deg,#F5E7E1 0%,#F2A876 100%)">
+      <div class="mt-mock" style="background:#F2EEEC">
+        <div class="mt-lb ink" style="left:28px;top:24px;font-size:12px">Frontend &amp; AI Engineering</div><div class="mt-lb ink" style="right:28px;top:24px;font-size:12px">2026</div>
+        <div class="mt-c ink"><div class="wm" id="mt-wO" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div>
+        <div style="position:absolute;left:28px;bottom:28px;width:12px;height:12px;border-radius:50%;background:var(--orange)"></div>
+        <div class="mt-lb ink" style="right:28px;bottom:24px;font-size:12px">Build · Ship · Automate</div>
+      </div><div class="ig tr light" id="mt-igO">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- P mock card dark -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-P" style="background:linear-gradient(180deg,#0B2A5C 0%,#0B5FA3 100%)">
+      <div class="mt-mock" style="background:#141519">
+        <div class="mt-lb wht" style="left:28px;top:24px;font-size:12px">Frontend &amp; AI Engineering</div><div class="mt-lb wht" style="right:28px;top:24px;font-size:12px">2026</div>
+        <div class="mt-c wht"><div class="wm" id="mt-wP" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div></div>
+        <div style="position:absolute;left:28px;bottom:28px;width:12px;height:12px;border-radius:50%;background:var(--cobalt)"></div>
+        <div class="mt-lb wht" style="right:28px;bottom:24px;font-size:12px">Build · Ship · Automate</div>
+      </div><div class="ig tr light" id="mt-igP">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- Q box orange -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-Q" style="background:var(--orange)">
+      <div class="mt-lb ink" style="left:0;width:1080px;text-align:center;top:640px;font-size:14px">Build 2026</div>
+      <div class="mt-c ink"><div class="mt-box" style="background:var(--orange)"><div class="wm" id="mt-wQ" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div><i style="left:-6px;top:-6px"></i><i style="right:-6px;top:-6px"></i><i style="left:-6px;bottom:-6px"></i><i style="right:-6px;bottom:-6px"></i></div></div>
+      <svg class="mt-svg" viewBox="0 0 1080 1920"><g fill="none" stroke="#141519" stroke-width="2"><circle cx="500" cy="1250" r="6" fill="#141519"/><circle cx="520" cy="1250" r="6"/><circle cx="540" cy="1250" r="6"/><circle cx="560" cy="1250" r="6"/><circle cx="580" cy="1250" r="6"/></g></svg>
+      <div class="ig tr light" id="mt-igQ">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <!-- R box blue -->
+    <div class="fill mt-p" data-layout-allow-overlap data-layout-allow-occlusion id="mt-R" style="background:var(--cobalt)">
+      <div class="mt-lb wht" style="left:0;width:1080px;text-align:center;top:640px;font-size:14px">Build 2026</div>
+      <div class="mt-c wht"><div class="mt-box" style="background:var(--cobalt)"><div class="wm" id="mt-wR" ><span class="a">haneef</span><span class="b">builds</span><span class="d">.</span><span class="a">ai</span></div><i style="left:-6px;top:-6px"></i><i style="right:-6px;top:-6px"></i><i style="left:-6px;bottom:-6px"></i><i style="right:-6px;bottom:-6px"></i></div></div>
+      <svg class="mt-svg" viewBox="0 0 1080 1920"><g fill="none" stroke="#F4F1EF" stroke-width="2"><circle cx="500" cy="1250" r="6" fill="#F4F1EF"/><circle cx="520" cy="1250" r="6"/><circle cx="540" cy="1250" r="6"/><circle cx="560" cy="1250" r="6"/><circle cx="580" cy="1250" r="6"/></g></svg>
+      <div class="ig tr light" id="mt-igR">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // dot columns for the beam panels (static geometry, built once)
+      document.querySelectorAll(".mt-dots").forEach((svg) => {
+        let s = "";
+        for (let r = 0; r < 12; r++) {
+          const y = 330 + r * 112;
+          const k = Math.sin(((r + 0.5) / 12) * Math.PI);
+          s += `<circle cx="870" cy="${y}" r="${(14 + 10 * k).toFixed(1)}"/>`;
+          s += `<circle cx="975" cy="${y + 56}" r="${(12 + 12 * k).toFixed(1)}"/>`;
+        }
+        svg.innerHTML = s;
+      });
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".tr .flip", { rotationY: 90, duration: 0.26, ease: "power3.in" }, 0);
+      tl.set(".tr", { display: "none" }, 0.28);
+      const SEQ = "A B C D E F G H I J K L M N O P Q R A B E F K L M N Q R C D I J".split(" ");
+      const F = 4 / 30;
+      SEQ.forEach((p, k) => {
+        const t = k * F;
+        tl.set("#mt-" + p, { opacity: 1 }, t);
+        if (k > 0) tl.fromTo("#mt-" + p, { rotationY: -35, x: 700, transformPerspective: 1600 },
+          { rotationY: 0, x: 0, duration: 0.07, ease: "power3.out" }, t);
+      });
+      window.__timelines["montage"] = tl;
+    })();
+  </script>
+</template>

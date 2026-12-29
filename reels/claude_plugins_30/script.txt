@@ -1,0 +1,20 @@
+These are the 24 best Claude plugins on GitHub right now.
+I've sorted them by the job they do, so you only have to look at your row.
+
+If you write code, take this first row.
+It makes Claude work like a senior dev.
+
+So you've got Superpowers, Matt Pocock skills, ECC, Karpathy skills, Ponytail and Agent skills.
+
+If you research or need to understand something big, there's Graphify, Agent Reach, Understand Anything, Last 30 Days, Career Ops and REA.
+
+For design and visuals, there's UI/UX Pro Max, Taste, Archify, Impeccable, PPT Master and Diagram Design.
+
+And for writing and video, there's Skills By Anthropic, OpenMontage, HyperFrames, Humanizer, I Have ADHD and Marketing Skills.
+
+Now don't go installing all 24, because that just fills Claude with noise.
+
+So pick the one row that matches your week, add one plugin from it.
+And before you do, open the repo and see what it's allowed to run on your computer.
+
+Comment plugins and I'll send you all 24 links.

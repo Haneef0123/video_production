@@ -1,0 +1,22 @@
+{
+ "reference": {
+  "n": 117,
+  "dur": 37.9,
+  "wpm": 185.2,
+  "mean_gap": 0.026,
+  "pauses": 9,
+  "mean_pause": 0.32,
+  "max_gap": 0.38,
+  "text": "One of my reels got 329 ,000 views, so I asked Claude to figure out why it went viral. But Claude couldn't read reels until I found this connector. I pasted in three of my reels, and in seconds it pulled all their transcripts and captions. Then Claude broke down the hooks and structure, and it turns out my best reel opened with a contradiction. So now I know what to test next. And the crazy part is you can batch up to 25 videos at once, so you can study your favorite creators and find the patterns behind their best content. Comment script, and I'll send you the connector and the exact Claude prompts I used."
+ },
+ "ours": {
+  "n": 164,
+  "dur": 52.4,
+  "wpm": 187.8,
+  "mean_gap": 0.066,
+  "pauses": 22,
+  "mean_pause": 0.48,
+  "max_gap": 0.86,
+  "text": "Stop creating Instagram content from scratch. Here's how to use AI to study videos with millions of views and turn their winning structures into your own original content. First, find a viral reel in your niche, copy its link, and head over to transcriptik .com. Paste the link here, and boom! You get the entire spoken transcript in seconds. Now, here's the secret. You can actually batch multiple viral videos at once and extract all their transcripts in one go. Then, use AI to analyze these scripts, identify their hook formulas, curiosity gaps, storytelling structures, and payoffs, and understand what makes them so engaging. You can even ask AI to use those winning patterns to rewrite your own scripts or generate fresh content ideas for your niche. So, instead of guessing what works, you're learning from content that's already proven to perform. Want to try this yourself? Comment script, and I'll DM you the tool and the exact prompts I use to go viral."
+ }
+}

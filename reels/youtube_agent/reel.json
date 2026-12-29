@@ -1,0 +1,7 @@
+{
+ "keyword": "AGENT",
+ "hold": 2.0,
+ "header": "HANEEFBUILDS.AI",
+ "voice": {"voice": "elevenlabs:Chris", "pace": "1.15", "pauses": "natural"},
+ "counters": {}
+}

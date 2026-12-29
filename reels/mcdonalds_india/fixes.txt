@@ -1,0 +1,7 @@
+McAloo=Mac Aloo
+Tikki=Tikkee
+McSpicy=Mac Spicy
+McChicken=Mac Chicken
+McDelivery=Mac Delivery
+McNuggets=Mac Nuggets
+McFlurry=Mac Flurry

@@ -1,0 +1,13 @@
+Comment "AGENT" and I'll send you the repo plus the exact prompts I use with it.
+
+Claude can now run most of your YouTube channel. It's called the YouTube Agent Skill: 11 Claude skills that write, package, edit, plan and audit a channel. One of them turns an idea into a script off 21 hook formulas and scores the hook before you record. Another lints your title and thumbnail as one pairing, because writing them separately is why half your click surface says the same thing twice. One reads your retention export and tells you the exact second people left. One cuts the Shorts already hiding inside your long videos. And one studies what's working in your niche, then rebuilds it in your voice.
+
+Setup is one link. Paste the repo into Claude, confirm /yt-script works. No API key, no signup, MIT licence, free.
+
+Two honest heads-ups. It writes, it does not publish — you still upload. And the hook score is a heuristic, built on 74 real hooks: a low score is a reason to look again, not a verdict.
+
+3.5k stars and 1.1k forks as of October 2026. Repo: Jakeschincariol/youtube-agent-skill.
+
+Follow @haneefbuilds.ai for more Claude and AI dev tools.
+
+#claudeai #youtubegrowth #aiskills #aitools #contentcreation

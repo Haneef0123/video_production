@@ -1,0 +1,67 @@
+<template>
+  <style>
+    /*FONTS*/
+    /*BASE*/
+    #rv-bg{background:var(--ink);}
+    #rv-svg{position:absolute;left:0;top:0;width:1080px;height:1920px;}
+    .rv-lb{position:absolute;left:0;width:1080px;text-align:center;font-family:"HB Mono";font-weight:500;font-size:16px;letter-spacing:0.16em;color:#F4F1EF;}
+    #rv-stage{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;}
+    #rv-box{position:relative;color:#F4F1EF;}
+    #rv-wm{font-size:76px;}
+    .rv-g{position:absolute;background:rgba(244,241,239,0.16);}
+    .rv-v{top:-1400px;width:2px;height:2800px;margin-left:-1px;}
+    .rv-h{left:-1400px;height:2px;width:2800px;margin-top:-1px;}
+    .rv-n{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid rgba(244,241,239,0.4);border-radius:50%;}
+    .rv-tl{position:absolute;font-family:"HB Mono";font-size:12px;letter-spacing:0.08em;color:rgba(244,241,239,0.35);white-space:nowrap;}
+    #rv-sub{position:absolute;left:0;top:1046px;width:1080px;text-align:center;font-size:24px;letter-spacing:0.3em;color:rgba(244,241,239,0.85);}
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <div class="tr"><div class="grid"></div><div class="sweep"></div></div>
+    <div id="rv-bg" class="fill"></div>
+    <svg id="rv-svg" viewBox="0 0 1080 1920" fill="none" stroke="rgba(244,241,239,0.7)" stroke-width="2">
+      <circle id="rv-n1" cx="540" cy="290" r="13"/>
+      <path id="rv-l1" d="M540 303 V850"/><path id="rv-l2" d="M540 1070 V1700"/>
+      <circle id="rv-n2" cx="540" cy="1712" r="12" fill="#F4F1EF"/>
+    </svg>
+    <div class="rv-lb" id="rv-t1" style="top:236px">IDEA</div>
+    <div class="rv-lb" id="rv-t2" style="top:1748px">SHIP</div>
+    <div id="rv-stage"><div id="rv-box">
+      <!--WM:rv-wm-->
+      <div class="rv-g rv-v" style="left:0"></div><div class="rv-g rv-v" style="left:100%"></div>
+      <div class="rv-g rv-h" style="top:0.14em;font-size:76px"></div><div class="rv-g rv-h" style="top:0.87em;font-size:76px"></div>
+      <div class="rv-n" style="left:0;top:10px"></div><div class="rv-n" style="left:100%;top:10px"></div>
+      <div class="rv-n" style="left:0;top:66px"></div><div class="rv-n" style="left:100%;top:66px"></div>
+      <div class="rv-tl" style="left:8px;top:-14px">X 184</div><div class="rv-tl" style="left:calc(100% + 8px);top:-14px">X 896</div>
+      <div class="rv-tl" style="left:8px;top:80px">712 PX</div>
+    </div></div>
+    <div id="rv-sub" class="mono">Frontend &amp; AI Engineering</div>
+    <!--IG:rv-ig:tl light-->
+  </div>
+  <script>
+    /*LIB*/
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".tr .grid", { clipPath: "inset(0 0 100% 0)", duration: 0.24, ease: "power2.inOut" }, 0);
+      tl.fromTo(".tr .sweep", { y: 0 }, { y: 1920, opacity: 0, duration: 0.24, ease: "power2.inOut" }, 0);
+      tl.set(".tr", { display: "none" }, 0.45);
+      hbChars(document.getElementById("rv-sub"));
+      // idea -> ship rail collapses
+      tl.to("#rv-l1", { scaleY: 0, transformOrigin: "50% 0%", duration: 0.35, ease: "power3.in" }, 0.25);
+      tl.to("#rv-l2", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.35, ease: "power3.in" }, 0.25);
+      tl.to(["#rv-n1", "#rv-n2", "#rv-t1", "#rv-t2"], { opacity: 0, duration: 0.2 }, 0.5);
+      // wordmark grows
+      tl.fromTo("#rv-box", { scale: 1, y: 0 }, { scale: 1.45, y: 0, duration: 0.45, ease: "power3.inOut" }, 0.55);
+      tl.to("#rv-box", { y: -36, duration: 0.4, ease: "power3.inOut" }, 1.0);
+      hbType(tl, document.getElementById("rv-sub"), 1.1, 0.028);
+      tl.fromTo("#rv-ig", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2);
+      // construction guides
+      tl.set(".rv-g, .rv-n, .rv-tl", { opacity: 0 }, 0);
+      tl.fromTo(".rv-v", { opacity: 1, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.5, ease: "power3.out" }, 1.95);
+      tl.fromTo(".rv-h", { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out" }, 2.05);
+      tl.fromTo(".rv-n", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 2.3);
+      tl.fromTo(".rv-tl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.4);
+      tl.to(".rv-g, .rv-n, .rv-tl", { opacity: 0, duration: 0.3 }, 3.35);
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>

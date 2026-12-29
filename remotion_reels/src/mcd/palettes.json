@@ -1,0 +1,24 @@
+{
+ "m1": {
+  "whoosh_fast": 0.12,
+  "whoosh_soft": 0.34,
+  "swipe": 0.203,
+  "pop": 0.0,
+  "pop_small": 0.0,
+  "click": 0.0,
+  "type_tick": 0.0,
+  "riser": -0.912,
+  "ding": 0.0
+ },
+ "m2": {
+  "whoosh_fast": 0.269,
+  "whoosh_soft": 0.291,
+  "swipe": 0.118,
+  "pop": 0.0,
+  "pop_small": 0.0,
+  "click": 0.0,
+  "type_tick": 0.0,
+  "riser": -1.241,
+  "ding": 0.0
+ }
+}

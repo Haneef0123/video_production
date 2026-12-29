@@ -1,0 +1,6 @@
+{
+ "keyword": "PLUGINS",
+ "header": "HANEEFBUILDS.AI",
+ "voice": {"voice": "ICL_en_male_310M_CoreyK", "pace": "punchy", "pauses": "tight"},
+ "renderer": "canvas-motion"
+}

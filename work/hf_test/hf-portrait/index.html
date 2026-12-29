@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HOOK (native HyperFrames test)</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+    @font-face { font-family:"Plus Jakarta Sans"; src: local("Plus Jakarta Sans"), local("PlusJakartaSans[wght]"); font-weight:200 800; }
+    @font-face { font-family:"Geist Mono"; src: local("Geist Mono"), local("GeistMono[wght]"); font-weight:100 900; }
+    :root { --ground:#E9E7E3; --ink:#1A1A1E; --sub:#6E6B64; --peach:#F4A884; --line:#E2DFDA; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { width:1080px; height:1920px; overflow:hidden; background:#E9E7E3; }
+    body { font-family:"Plus Jakarta Sans",sans-serif; -webkit-font-smoothing:antialiased; }
+    #root { position:relative; width:1080px; height:1920px; overflow:hidden;
+            background:linear-gradient(160deg,#E9E7E3 0%,#D9D6D0 100%); }
+    .grid { position:absolute; inset:0;
+            background-image:linear-gradient(rgba(20,20,22,0.06) 1px,transparent 1px),
+                             linear-gradient(90deg,rgba(20,20,22,0.06) 1px,transparent 1px);
+            background-size:64px 64px; background-position:28px 0; }
+    .glow { position:absolute; left:-160px; top:-200px; width:1400px; height:1600px;
+            background:radial-gradient(closest-side,rgba(255,255,255,0.55),rgba(255,255,255,0)); }
+    .chrome { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .brand { position:absolute; left:80px; top:74px; font:700 26px "Geist Mono",monospace; letter-spacing:0.16em; color:#1A1A1E; }
+    .tag { position:absolute; left:80px; top:492px; display:flex; align-items:center; gap:14px;
+           font:500 24px "Geist Mono",monospace; letter-spacing:0.12em; color:#6E6B64; }
+    .tag i { width:12px; height:12px; background:#F4A884; display:block; }
+    .status { position:absolute; right:80px; top:492px; display:flex; align-items:center; gap:10px;
+              padding:8px 18px 9px 16px; border-radius:999px; background:#fff; border:2px solid #E2DFDA;
+              font:400 23px "Geist Mono",monospace; box-shadow:0 4px 12px -6px rgba(70,58,46,0.25); }
+    .status i { width:11px; height:11px; border-radius:6px; display:block; }
+    .foot { position:absolute; left:0; width:1080px; top:1640px; display:flex; justify-content:center;
+            font:400 23px "Geist Mono",monospace; color:#6E6B64; opacity:0.85; }
+    .foot span { display:flex; align-items:center; gap:10px; }
+    .foot b { width:9px; height:9px; border-radius:5px; background:currentColor; display:block; }
+    .scene { position:absolute; inset:0; }
+    .card { position:absolute; background:#fff; border:2px solid #E2DFDA; border-radius:26px;
+            box-shadow:0 34px 70px -24px rgba(70,58,46,0.30),0 10px 24px -8px rgba(70,58,46,0.12); }
+    .card .bar { position:absolute; left:0; top:0; width:100%; height:64px; border-bottom:2px solid #EFECE7;
+                 display:flex; align-items:center; }
+    .card .bar i { width:15px; height:15px; border-radius:8px; margin-left:26px; display:block; }
+    .card .bar i:first-child { margin-left:28px; }
+    .card .ttl { position:absolute; left:0; right:0; display:flex; align-items:center; justify-content:center; gap:10px;
+                 font:700 28px "Plus Jakarta Sans",sans-serif; color:#1A1A1E; }
+    .chip { position:absolute; right:26px; top:14px; font:400 24px "Geist Mono",monospace; color:#6E6B65;
+            padding:9px 18px 10px; border-radius:999px; background:#F4F2EE; border:2px solid #E2DFDA; }
+    .line { position:absolute; left:52px; font:600 40px "Plus Jakarta Sans",sans-serif; color:#1A1A1E; white-space:pre; }
+    #l1 { top:116px } #l2 { top:220px } #l3 { top:324px } #l4 { top:428px }
+    .line { position:relative; }
+    .strike { position:absolute; left:-6px; top:26px; height:4px; border-radius:2px; background:#8A8780;
+              transform-origin:0 50%; transform:scaleX(0); }
+    #st1 { width:512px } #st2 { width:432px } #st3 { width:520px }
+    .caret { display:inline-block; width:4px; height:38px; background:#1A1A1E; margin-left:6px; }
+    .slam, .pillrow { position:absolute; }
+    .peachpill { display:inline-flex; align-items:center; gap:12px; padding:0 34px 0 26px; height:96px;
+                 border-radius:999px; background:linear-gradient(90deg,#F4A884 0%,#E48F69 55%,#97533C 100%);
+                 font:800 44px "Plus Jakarta Sans",sans-serif; color:#1A1A1E; white-space:nowrap;
+                 box-shadow:0 20px 34px -18px rgba(151,83,60,0.6); }
+    .peachpill.sm { height:64px; padding:0 24px 0 18px; font-size:32px; gap:8px; }
+    .reel { position:absolute; width:230px; height:360px; border-radius:22px; overflow:hidden;
+            background:#fff; border:2px solid #E2DFDA; box-shadow:0 24px 40px -22px rgba(70,58,46,0.45); }
+    .thumb { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+             font:700 24px "Geist Mono",monospace; color:rgba(255,255,255,0.85); }
+    .g0 { background:linear-gradient(160deg,#F4A884,#C8693F) } .g2 { background:linear-gradient(160deg,#F7BC9F,#E0875F) }
+    .g4 { background:linear-gradient(160deg,#E9A183,#97533C) } .g1 { background:linear-gradient(160deg,#F4A884,#97533C) }
+    .views { position:absolute; left:16px; bottom:14px; font:800 34px "Plus Jakarta Sans",sans-serif; color:#fff; }
+    .aipill { display:inline-flex; align-items:center; gap:12px; height:80px; padding:0 30px 0 22px;
+              border-radius:999px; background:#fff; border:3px solid #E8956E;
+              font:800 36px "Plus Jakarta Sans",sans-serif; color:#1A1A1E; white-space:nowrap;
+              box-shadow:0 14px 28px -14px rgba(151,83,60,0.55); }
+    .mini { position:absolute; left:26px; top:16px; font:400 24px "Geist Mono",monospace; color:#6E6B64; }
+    .bars { position:absolute; left:40px; top:52px; width:560px; height:40px; display:flex; gap:6px; }
+    .bars i { height:40px; border-radius:10px; transform-origin:0 50%; transform:scaleX(0); }
+    .b1 { width:120px; background:#F4A884 } .b2 { width:96px; background:#F7BC9F }
+    .b3 { width:208px; background:#E48F69 } .b4 { width:120px; background:#97533C }
+    .mini-thumb { position:absolute; left:16px; top:14px; width:110px; height:196px; border-radius:18px;
+                  display:flex; align-items:center; justify-content:center; font:700 22px "Geist Mono",monospace; color:#fff; }
+    .yt { position:absolute; left:150px; top:40px; font:800 44px "Plus Jakarta Sans",sans-serif; color:#1A1A1E; }
+    #orig { position:absolute; left:150px; top:112px; }
+
+  .cap { position:absolute; left:90px; top:222px; width:900px; height:250px; display:flex; flex-wrap:wrap;
+         justify-content:center; align-content:flex-end; text-align:center;
+         font-family:"Plus Jakarta Sans",sans-serif; font-weight:600; letter-spacing:-0.025em;
+         color:#8A8780; }
+  .cap .u { display:inline-block; white-space:pre; margin-right:0.16em; will-change:opacity,transform; }
+  .cap .k { font-weight:800; color:#1A1A1E; }
+  .pillwrap { position:relative; display:inline-block; margin-right:0.16em; white-space:pre; }
+  .pillbg { position:absolute; inset:-0.06em -0.14em -0.08em -0.14em; background:#F4A884; border-radius:18px;
+            transform-origin:0 50%; box-shadow:0 10px 24px -10px rgba(151,83,60,0.45); }
+  .pillwrap .u { position:relative; margin-right:0; color:#1A1A1E; font-weight:800; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.6"
+         data-width="1080" data-height="1920">
+      <div class="grid"></div>
+      <div class="glow"></div>
+      
+    <div class="cap clip" id="cap-0.3" data-start="0.3" data-duration="2.30" style="font-size:84px;line-height:97px">
+      <span class="u" data-w="Stop">Stop</span><span class="u" data-w="creating">creating</span><span class="u k" data-w="Instagram">Instagram</span><span class="u k" data-w="content">content</span><span class="u" data-w="from">from</span><span class="pillwrap"><span class="pillbg" data-w="scratch."></span><span class="u">scratch.</span></span>
+    </div>
+    <div class="cap clip" id="cap-3.11" data-start="3.11" data-duration="2.84" style="font-size:74px;line-height:85px">
+      <span class="u" data-w="Here&#x27;s">Here&#x27;s</span><span class="u" data-w="how">how</span><span class="u" data-w="to">to</span><span class="u" data-w="use">use</span><span class="u k" data-w="AI">AI</span><span class="u" data-w="to">to</span><span class="u" data-w="study">study</span><span class="u" data-w="videos">videos</span><span class="u" data-w="with">with</span><span class="u k" data-w="millions of views">millions of views</span>
+    </div>
+    <div class="cap clip" id="cap-5.95" data-start="5.95" data-duration="2.85" style="font-size:74px;line-height:85px">
+      <span class="u" data-w="and">and</span><span class="u" data-w="turn">turn</span><span class="u" data-w="their">their</span><span class="u k" data-w="winning structures">winning structures</span><span class="u" data-w="into">into</span><span class="u" data-w="your">your</span><span class="u" data-w="own">own</span><span class="u" data-w="original">original</span><span class="u" data-w="content.">content.</span>
+    </div>
+    <div class="cap clip" id="cap-9.27" data-start="9.27" data-duration="3.33" style="font-size:78px;line-height:90px">
+      <span class="u" data-w="First,">First,</span><span class="u" data-w="find">find</span><span class="u" data-w="a">a</span><span class="u k" data-w="viral Reel">viral Reel</span><span class="u" data-w="in">in</span><span class="u" data-w="your">your</span><span class="u" data-w="niche,">niche,</span><span class="u k" data-w="copy its link,">copy its link,</span>
+    </div>
+      
+    <!-- S1: a script draft with every hook idea crossed out -> "from scratch" -->
+    <section id="s1" class="clip scene" data-layout-allow-overflow data-start="0" data-duration="3.05" data-track-kind="graphics">
+      <div class="card" id="draft" style="left:110px;top:660px;width:860px;height:600px">
+        <div class="bar">
+          <i style="background:#EFA59B"></i><i style="background:#F1D29E"></i><i style="background:#C9C6C0"></i>
+          <span class="ttl"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#C8693F" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>my_next_reel.txt</span>
+          <span class="chip">example data</span>
+        </div>
+        <div class="line" id="l1">Hook: "Day 1 of posting…"<b class="strike" id="st1"></b></div>
+        <div class="line" id="l2">Hook: "5 tips to grow…"<b class="strike" id="st2"></b></div>
+        <div class="line" id="l3">Hook: "Watch till the end…"<b class="strike" id="st3"></b></div>
+        <div class="line" id="l4" style="color:#A3A09A">Hook: <b class="caret" id="caret"></b></div>
+      </div>
+      <div class="slam" id="scratchpill" style="left:0;width:1080px;top:1330px;display:flex;justify-content:center">
+        <div class="peachpill">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#1A1A1E" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>from scratch
+        </div>
+      </div>
+    </section>
+      
+    <!-- S2: three viral reels -> AI studies them -> winning structure -> your reel -->
+    <section id="s2" class="clip scene" data-layout-allow-overflow data-start="3.05" data-duration="9.55" data-track-kind="graphics">
+      <div class="reel" id="r1" style="left:120px;top:600px"><div class="thumb g0">MK</div><span class="views">2.4M</span></div>
+      <div class="reel" id="r2" style="left:425px;top:600px"><div class="thumb g2">JS</div><span class="views">1.8M</span></div>
+      <div class="reel" id="r3" style="left:730px;top:600px"><div class="thumb g4">LA</div><span class="views">3.1M</span></div>
+      <svg id="wires" width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible">
+        <path class="wire" d="M235 970 C 235 1010, 540 970, 540 1022" pathLength="1" fill="none" stroke="#E0875F" stroke-width="5" stroke-linecap="round"/>
+        <path class="wire" d="M540 970 C 540 1010, 540 990, 540 1022" pathLength="1" fill="none" stroke="#E0875F" stroke-width="5" stroke-linecap="round"/>
+        <path class="wire" d="M845 970 C 845 1010, 540 970, 540 1022" pathLength="1" fill="none" stroke="#E0875F" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div id="aipill" class="pillrow" style="left:0;width:1080px;top:1022px;display:flex;justify-content:center;opacity:0">
+        <div class="aipill"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#C8693F" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>AI studies them</div>
+      </div>
+      <div class="card" id="struct" style="left:220px;top:1150px;width:640px;height:104px">
+        <span class="mini">winning structure</span>
+        <div class="bars"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      </div>
+      <div class="card" id="yours" style="left:270px;top:1302px;width:540px;height:224px">
+        <div class="mini-thumb g1">you</div>
+        <div><div class="yt">your reel</div><div class="peachpill sm" id="orig">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#1A1A1E" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>original</div></div>
+      </div>
+    </section>
+
+      <div class="chrome clip" id="chrome" data-start="0" data-duration="12.6" data-track-kind="graphics">
+        <div class="brand">HANEEFBUILDS.AI</div>
+        <div class="tag" id="tag1"><i></i>FROM SCRATCH</div>
+        <div class="tag" id="tag2" style="opacity:0"><i></i>THE METHOD</div>
+        <div class="status"><i style="background:#3FB950"></i>recreated demo</div>
+        <div class="foot"><span><b></b>recreated demo</span></div>
+      </div>
+
+      <audio id="vo" data-start="0" data-duration="12.6" src="assets/hook.wav"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Every element that appears later must hold its "before" state from t=0:
+      // GSAP fromTo does not back-fill, so an unset element is visible before its beat.
+      tl.set(['#draft','#scratchpill'], {opacity:0}, 0);
+      tl.set(['#r1','#r2','#r3','#struct','#yours','#orig'], {opacity:0}, 0);
+      tl.set(['.b1','.b2','.b3','.b4'], {scaleX:0}, 0);
+      tl.set('.wire', {opacity:0}, 0);
+      tl.set('#tag2', {opacity:0}, 0);
+    tl.fromTo(`[data-w="Stop"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 0.304);
+    tl.fromTo(`[data-w="creating"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 0.560);
+    tl.fromTo(`[data-w="Instagram"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 0.920);
+    tl.fromTo(`[data-w="content"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 1.380);
+    tl.fromTo(`[data-w="from"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 1.820);
+    tl.fromTo(`[data-w="scratch."]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 2.040);
+    tl.fromTo(`[data-w="Here's"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 3.114);
+    tl.fromTo(`[data-w="how"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 3.318);
+    tl.fromTo(`[data-w="to"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 3.418);
+    tl.fromTo(`[data-w="use"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 3.498);
+    tl.fromTo(`[data-w="AI"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 3.638);
+    tl.fromTo(`[data-w="to"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 3.418);
+    tl.fromTo(`[data-w="study"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 4.218);
+    tl.fromTo(`[data-w="videos"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 4.458);
+    tl.fromTo(`[data-w="with"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 4.778);
+    tl.fromTo(`[data-w="millions of views"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 5.018);
+    tl.fromTo(`[data-w="and"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 12.461);
+    tl.fromTo(`[data-w="turn"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 6.098);
+    tl.fromTo(`[data-w="their"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 6.278);
+    tl.fromTo(`[data-w="winning structures"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 6.418);
+    tl.fromTo(`[data-w="into"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 7.058);
+    tl.fromTo(`[data-w="your"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 7.358);
+    tl.fromTo(`[data-w="own"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 7.578);
+    tl.fromTo(`[data-w="original"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 7.798);
+    tl.fromTo(`[data-w="content."]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 8.178);
+    tl.fromTo(`[data-w="First,"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 9.269);
+    tl.fromTo(`[data-w="find"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 9.901);
+    tl.fromTo(`[data-w="a"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 10.081);
+    tl.fromTo(`[data-w="viral Reel"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 10.221);
+    tl.fromTo(`[data-w="in"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 10.681);
+    tl.fromTo(`[data-w="your"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 10.821);
+    tl.fromTo(`[data-w="niche,"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 10.941);
+    tl.fromTo(`[data-w="copy its link,"]`, {opacity:0, y:10, filter:'blur(10px)'}, {opacity:1, y:0, filter:'blur(0px)', duration:0.14, ease:'power3.out'}, 11.501);
+    tl.fromTo(`[data-w="scratch."]`, {scaleX:0}, {scaleX:1, duration:0.18, ease:'power3.out'}, 2.040);
+
+    tl.fromTo('#draft',   {opacity:0, y:26, scale:0.98}, {opacity:1, y:0, scale:1, duration:0.28, ease:'power3.out'}, 0.10);
+    tl.fromTo('#st1',     {scaleX:0}, {scaleX:1, duration:0.22, ease:'power2.inOut'}, 0.560);
+    tl.fromTo('#st2',     {scaleX:0}, {scaleX:1, duration:0.22, ease:'power2.inOut'}, 0.920);
+    tl.fromTo('#st3',     {scaleX:0}, {scaleX:1, duration:0.22, ease:'power2.inOut'}, 1.380);
+    tl.fromTo('#scratchpill', {opacity:0, scale:1.5, rotate:-4}, {opacity:1, scale:1, rotate:-4, duration:0.18, ease:'back.out(1.6)'}, 2.040);
+
+    tl.fromTo('#r1', {opacity:0, scale:0.92, y:18}, {opacity:1, scale:1, y:0, duration:0.2, ease:'power3.out'}, 4.458);
+    tl.fromTo('#r2', {opacity:0, scale:0.92, y:18}, {opacity:1, scale:1, y:0, duration:0.2, ease:'power3.out'}, 4.558);
+    tl.fromTo('#r3', {opacity:0, scale:0.92, y:18}, {opacity:1, scale:1, y:0, duration:0.2, ease:'power3.out'}, 4.658);
+    tl.fromTo('.wire', {opacity:0, strokeDasharray:'0 2'}, {opacity:1, strokeDasharray:'1 2', duration:0.3, ease:'power2.out'}, 4.558);
+    tl.fromTo('#aipill', {opacity:0, scale:0.9}, {opacity:1, scale:1, duration:0.2, ease:'power3.out'}, 4.708);
+    tl.fromTo('#struct', {opacity:0, scale:0.94}, {opacity:1, scale:1, duration:0.2, ease:'power3.out'}, 6.418);
+    tl.fromTo('.b1', {scaleX:0}, {scaleX:1, duration:0.2, ease:'power2.out'}, 6.618);
+    tl.fromTo('.b2', {scaleX:0}, {scaleX:1, duration:0.2, ease:'power2.out'}, 6.698);
+    tl.fromTo('.b3', {scaleX:0}, {scaleX:1, duration:0.2, ease:'power2.out'}, 6.778);
+    tl.fromTo('.b4', {scaleX:0}, {scaleX:1, duration:0.2, ease:'power2.out'}, 6.858);
+    tl.fromTo('#yours', {opacity:0, scale:0.94}, {opacity:1, scale:1, duration:0.24, ease:'power3.out'}, 7.798);
+    tl.fromTo('#orig',  {opacity:0, scale:0.8}, {opacity:1, scale:1, duration:0.2, ease:'power3.out'}, 7.918);
+
+
+    tl.fromTo('#tag1', {opacity:0}, {opacity:1, duration:0.2}, 0);
+    tl.set('#tag1', {opacity:0}, 3.05);
+    tl.set('#tag2', {opacity:1}, 3.05);
+
+      tl.set({}, {}, 12.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0, false);
+    </script>
+  </body>
+</html>

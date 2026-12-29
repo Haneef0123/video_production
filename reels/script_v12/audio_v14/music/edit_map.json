@@ -1,0 +1,42 @@
+{
+ "source": "Mixkit \"Cat Walk\" by Arulo, Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)",
+ "license_url": "https://mixkit.co/license/#musicFree",
+ "bpm": 129.49,
+ "key": "E minor",
+ "bar_s": 1.8534,
+ "segments": [
+  {
+   "label": "filtered build (9.3 s before the drop), LP 1.1 kHz",
+   "src_from": 20.042,
+   "src_to": 29.309,
+   "at": 0.0
+  },
+  {
+   "label": "DROP on \"First,\" \u2014 16 bars to the track breakdown",
+   "src_from": 29.309,
+   "src_to": 58.964,
+   "at": 9.88
+  },
+  {
+   "label": "second DROP for the analysis/CTA lift",
+   "src_from": 88.619,
+   "src_to": 107.085,
+   "at": 39.5344
+  }
+ ],
+ "rides": {
+  "secret": [
+   20.89,
+   22.790000000000003
+  ],
+  "cta": [
+   51.349999999999994,
+   56.65
+  ],
+  "end_fade": [
+   56.58,
+   58.0
+  ],
+  "duck_db": -8
+ }
+}

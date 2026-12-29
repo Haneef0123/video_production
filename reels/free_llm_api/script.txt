@@ -1,0 +1,16 @@
+I don't recommend this, but you can run Claude Code for free.
+Claude Code is the agent.
+Claude is the brain you pay for.
+This free GitHub repo swaps the brain.
+It's called Free LLM API.
+It stacks the free tiers of 87 AI providers.
+Add your free keys, and that's up to 10 billion tokens a month.
+Gemini, Qwen, DeepSeek, all behind one key.
+Here's the trick.
+It runs a tiny server on your computer that speaks Claude's language.
+So Claude Code thinks it's talking to Claude, but every request goes to a free model.
+When one runs out, it jumps to the next.
+The catch?
+It's not real Claude.
+Great for side projects, not client work.
+Comment free, and I'll send you the repo.

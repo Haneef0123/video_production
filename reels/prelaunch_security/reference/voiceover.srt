@@ -1,0 +1,112 @@
+1
+00:00:00,000 --> 00:00:05,280
+Claude, I don't want hackers getting into my vibe-coded app, so please set up proper authentication.
+
+2
+00:00:05,280 --> 00:00:07,260
+Hide API keys.
+
+3
+00:00:07,260 --> 00:00:08,660
+Secure my database.
+
+4
+00:00:08,660 --> 00:00:10,060
+Enforce HTTPS.
+
+5
+00:00:10,060 --> 00:00:11,760
+Hash passwords.
+
+6
+00:00:11,760 --> 00:00:14,180
+Validate my form's server side.
+
+7
+00:00:14,180 --> 00:00:15,640
+Protect against XSS.
+
+8
+00:00:15,640 --> 00:00:18,080
+Log and monitor suspicious activity.
+
+9
+00:00:18,080 --> 00:00:20,200
+Lock down my admin routes.
+
+10
+00:00:20,200 --> 00:00:21,960
+Use parameterized queries.
+
+11
+00:00:21,960 --> 00:00:23,700
+Check my environment variables.
+
+12
+00:00:23,700 --> 00:00:25,180
+Add rate limiting.
+
+13
+00:00:25,180 --> 00:00:26,760
+Restrict my CORS settings.
+
+14
+00:00:26,760 --> 00:00:28,180
+Add security headers.
+
+15
+00:00:28,180 --> 00:00:29,940
+Secure my session cookies.
+
+16
+00:00:29,940 --> 00:00:31,700
+Add CSRF protection.
+
+17
+00:00:31,700 --> 00:00:33,940
+Make password reset links expire.
+
+18
+00:00:33,940 --> 00:00:36,540
+Restrict file upload types and sizes.
+
+19
+00:00:36,540 --> 00:00:38,520
+Verify prices and payments.
+
+20
+00:00:38,520 --> 00:00:40,540
+Disable production debug mode.
+
+21
+00:00:40,540 --> 00:00:42,140
+Update vulnerable dependencies.
+
+22
+00:00:42,140 --> 00:00:44,120
+Remove unused packages.
+
+23
+00:00:44,120 --> 00:00:45,960
+Check for exposed files.
+
+24
+00:00:45,960 --> 00:00:48,360
+Scan my git history for leaked secrets.
+
+25
+00:00:48,360 --> 00:00:50,820
+Revoke and replace compromised keys.
+
+26
+00:00:50,820 --> 00:00:52,940
+Run a thorough security review.
+
+27
+00:00:52,940 --> 00:00:57,380
+And finally, test the protections and give me a report of findings and fixes.
+
+28
+00:00:57,380 --> 00:01:01,620
+Comment vibe, and I'll send you the complete pre-launch security toolkit.
+

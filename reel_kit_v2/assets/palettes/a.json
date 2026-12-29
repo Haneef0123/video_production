@@ -1,0 +1,106 @@
+{
+ "label": "crisp tech",
+ "bank": {
+  "pop_0": {
+   "id": "pro_pop_in/round"
+  },
+  "pop_1": {
+   "id": "pro_pop_in/knock"
+  },
+  "pop_2": {
+   "id": "pro_pop_in/airy"
+  },
+  "pop_3": {
+   "id": "pro_pop_in/deep"
+  },
+  "tock": {
+   "id": "knock/plastic"
+  },
+  "tick": {
+   "id": "hover_tick/mid"
+  },
+  "tick_hi": {
+   "id": "hover_tick/detent"
+  },
+  "click": {
+   "id": "pro_click/mouse"
+  },
+  "click_soft": {
+   "id": "pro_click/soft"
+  },
+  "snap": {
+   "id": "fit/snap/switch_flip"
+  },
+  "revswell": {
+   "id": "reverse_swell/short"
+  },
+  "whoosh": {
+   "id": "pro_whoosh_big/tonal"
+  },
+  "riser": {
+   "id": "pro_riser/air_gate"
+  },
+  "zip": {
+   "id": "pro_zip/down"
+  },
+  "swish": {
+   "id": "swish/bright"
+  },
+  "key_0": {
+   "id": "pro_typing_key/soft"
+  },
+  "key_1": {
+   "id": "pro_typing_key/tick"
+  },
+  "key_2": {
+   "id": "pro_typing_key/blip"
+  },
+  "key_3": {
+   "id": "pro_typing_key/glass"
+  },
+  "bell_0": {
+   "id": "mallet/celesta",
+   "pitch": "E5"
+  },
+  "bell_1": {
+   "id": "mallet/celesta",
+   "pitch": "G5"
+  },
+  "bell_2": {
+   "id": "mallet/celesta",
+   "pitch": "B5"
+  },
+  "bell_3": {
+   "id": "mallet/celesta",
+   "pitch": "D6"
+  },
+  "bell_4": {
+   "id": "mallet/celesta",
+   "pitch": "E6"
+  },
+  "bell_5": {
+   "id": "mallet/flourish",
+   "pitch": "E5"
+  },
+  "kick": {
+   "id": "cut_hit/kick",
+   "pitch": "E1"
+  },
+  "punch": {
+   "id": "cut_hit/punch",
+   "pitch": "E1"
+  },
+  "sub": {
+   "id": "cut_hit/sub",
+   "pitch": "E1"
+  },
+  "notify": {
+   "id": "notify/mid_tine",
+   "pitch": "E6"
+  },
+  "final": {
+   "id": "pluck/kalimba_ring",
+   "pitch": "E5"
+  }
+ }
+}

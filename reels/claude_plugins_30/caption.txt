@@ -1,0 +1,13 @@
+Comment "PLUGINS" and I'll send you all 24 links.
+
+24 Claude Code plugins from GitHub, sorted by the job they do: code, research, design, video. One row per job, six per row.
+
+Here's how you'd use it. Pick the row that matches your week, install one plugin from it, and open the repo first — read what it's allowed to run on your computer before you install it.
+
+Two quick heads-ups. Star counts move fast, and not all 24 are the same kind of thing — most are skills, a few are CLIs or SDKs, and one is a full app. Career Ops also moved org: it now lives at career-ops-hq/career-ops.
+
+3,383,456 stars across the 24 repos as of 29 Oct 2026.
+
+Follow @haneefbuilds.ai for more AI dev tools.
+
+#claudecode #claudeplugins #aitools #github #vibecoding

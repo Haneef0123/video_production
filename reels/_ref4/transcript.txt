@@ -1,0 +1,18 @@
+  0.00-  3.42 I don't recommend this, but you can run Claude Code for free.
+  3.62-  4.86 Claude Code is the agent.
+  5.46-  6.88 Claude is the brain you pay for.
+  7.02-  9.22 This free GitHub repo swaps the brain.
+  9.46- 11.40 It's called Free LLMA PI.
+ 11.66- 14.70 It stacks the free tiers of 34 AI providers.
+ 15.06- 18.52 Add your free keys, and that's up to 7 billion tokens a month.
+ 18.82- 21.82 Gemini, Quen, DeepSeek, all behind one key.
+ 21.98- 22.54 Here's the trick.
+ 22.70- 26.04 It runs a tiny server on your computer that speaks Claude's language.
+ 26.36- 28.64 So Claude Code thinks it's talking to Claude,
+ 28.64- 30.86 but every request goes to a free model.
+ 31.08- 32.76 When one runs out, it jumps to the next.
+ 32.98- 33.24 The catch?
+ 33.58- 34.64 It's not real Claude.
+ 34.84- 37.08 Great for side projects, not client work.
+ 37.30- 38.86 Comment free, and I'll send you the repo.
+# 126 words in 39.6 s = 3.19 words/s (target ~3.0 for this format)

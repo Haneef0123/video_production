@@ -1,0 +1,22 @@
+{
+ "reference": {
+  "n_words": 117,
+  "wpm": 185.2,
+  "f0_median": 167.1,
+  "f0_range_semi": 10.83,
+  "f0_sd_semi": 4.34,
+  "emph_sd_db": 2.28,
+  "emph_p10": -3.5,
+  "emph_p90": 2.6
+ },
+ "ours": {
+  "n_words": 164,
+  "wpm": 187.8,
+  "f0_median": 157.6,
+  "f0_range_semi": 9.89,
+  "f0_sd_semi": 3.91,
+  "emph_sd_db": 2.08,
+  "emph_p10": -2.7,
+  "emph_p90": 2.7
+ }
+}

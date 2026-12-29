@@ -1,0 +1,47 @@
+<template>
+  <style>
+    /*FONTS*/
+    /*BASE*/
+    #en-bg{background:#0A0B0E;}
+    #en-stage{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;}
+    #en-wm{font-size:110px;transform:translateY(-36px);}
+    #en-sub{position:absolute;left:0;top:1046px;width:1080px;text-align:center;font-size:24px;letter-spacing:0.3em;color:rgba(244,241,239,0.2);}
+    #en-icon{position:absolute;left:465px;top:845px;width:150px;height:150px;}
+    #en-icon svg{position:absolute;left:0;top:0;width:150px;height:150px;overflow:visible;}
+    #en-handle{position:absolute;left:0;top:1010px;width:1080px;text-align:center;font-family:"HB Cond";font-weight:500;font-size:44px;letter-spacing:0.02em;color:#fff;}
+    #en-black{background:#000;opacity:0;}
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div class="tr"><div class="iris"></div><div class="grain"></div></div>
+    <div id="en-bg" class="fill"></div>
+    <div id="en-stage"><!--WM:en-wm--></div>
+    <div id="en-sub" class="mono">Frontend &amp; AI Engineering</div>
+    <div id="en-icon">
+      <svg viewBox="0 0 24 24" id="en-w"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="#0A0B0E" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.15" fill="#fff"/></svg>
+      <svg viewBox="0 0 24 24" id="en-g">
+        <defs><linearGradient id="en-grad" x1="0" y1="1" x2="1" y2="0" gradientTransform="rotate(0 0.5 0.5)">
+          <stop offset="0" stop-color="#FEDA75"/><stop offset="0.28" stop-color="#FA7E1E"/><stop offset="0.55" stop-color="#D62976"/><stop offset="0.8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/>
+        </linearGradient></defs>
+        <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="#0A0B0E" stroke="url(#en-grad)" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#en-grad)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.15" fill="url(#en-grad)"/>
+      </svg>
+    </div>
+    <div id="en-handle">@HANEEFBUILDS.AI</div>
+    <div id="en-black" class="fill"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".tr .iris", { opacity: 0, duration: 0.24, ease: "power1.out" }, 0.02);
+      tl.set(".tr", { display: "none" }, 0.45);
+      tl.fromTo("#en-wm", { color: "#F4F1EF" }, { color: "#34353B", duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#en-sub", { color: "rgba(244,241,239,0.85)" }, { color: "rgba(244,241,239,0.2)", duration: 0.3 }, 0);
+      tl.fromTo("#en-icon", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 0.05);
+      tl.fromTo("#en-handle", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.2);
+      tl.fromTo("#en-g", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.45);
+      tl.fromTo("#en-grad", { attr: { gradientTransform: "rotate(0 0.5 0.5)" } }, { attr: { gradientTransform: "rotate(360 0.5 0.5)" }, duration: 2.1, ease: "none" }, 0.45);
+      tl.to("#en-g", { opacity: 0, duration: 0.45 }, 2.45);
+      tl.to("#en-black", { opacity: 1, duration: 0.45, ease: "power2.in" }, 3.05);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

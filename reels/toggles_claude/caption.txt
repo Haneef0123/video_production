@@ -1,0 +1,11 @@
+Comment "TOGGLE" and I'll send you the file.
+
+11 toggle designs, rebuilt in code: Symbiote (liquid metal), Snow Globe (winter scene), Mercury (chrome), Dot Matrix (particles), Boulder Run (side scroller), Tide (water), Neon Sign (glow), Arc Reactor (energy), Origami (paper), Eclipse (corona), Sleepy Blob (a sleepy character).
+
+The idea comes from a reel format I liked: a gallery of beautiful toggles you can make with Claude. This is my recreation of that format — every toggle here is drawn and animated in code (SVG in Remotion), not a screen recording, and the name list is the one from the reference.
+
+Which one should I build next? Comment the number.
+
+Built frame by frame in Remotion, no camera, no 3D.
+
+#claudecode #uidesign #microinteractions #buildinpublic #contentcreation

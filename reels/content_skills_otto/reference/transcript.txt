@@ -1,0 +1,14 @@
+  0.00-  2.56 Someone just built a complete Instagram agency
+  2.56-  3.58 and made it free.
+  3.86-  5.08 It's called Content Skills.
+  5.52-  8.48 54 AI specialists, open source on GitHub.
+  8.78-  9.80 You get a whole team,
+ 10.08- 12.50 a strategist who finds what's blowing up in your niche,
+ 12.90- 15.04 a hook writer, a scripter, an editor,
+ 15.50- 17.54 even a comment manager who DMs your leads.
+ 17.88- 20.18 Each one with its own job and its own method.
+ 20.40- 21.64 It plugs straight into Claude
+ 21.64- 24.44 and with auto, it posts to your Instagram for you.
+ 24.62- 27.06 You just became the boss of an Instagram agency.
+ 27.06- 29.46 Comment agency and I'll send you the link.
+# 94 words in 32.5 s = 2.90 words/s (target ~3.0 for this format)

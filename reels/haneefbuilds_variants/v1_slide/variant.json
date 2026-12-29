@@ -1,0 +1,6 @@
+{
+  "id": "v1_slide",
+  "name": "('{ x: 600, y: 820 }', '{ x: 0, y: 0, duration: 0.65, ease: "power3.out" }')",
+  "anim": "('{ x: 600, y: 820 }', '{ x: 0, y: 0, duration: 0.65, ease: "power3.out" }')",
+  "audio": "score-v1_slide.wav"
+}

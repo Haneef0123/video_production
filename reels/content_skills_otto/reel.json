@@ -1,0 +1,18 @@
+{
+ "name": "content_skills_otto",
+ "keyword": "AGENCY",
+ "renderer": "remotion",
+ "composition": "CsoReel",
+ "format": "9:16",
+ "size": "1080x1920",
+ "fps": 30,
+ "look": "reference paper/peach illustrated style + brand-spec-ad-reel motion system (continuous camera, 16-sample motion blur, no hard cuts)",
+ "reference": "/Users/haneefshaikh/Downloads/b7dfde4b37f5415e93a691a3b90abeb2.MP4",
+ "reference_breakdown": "reference/ (720x1280, 30 fps, 34.3 s, 0 hard cuts, 12 beats)",
+ "script": "reference script verbatim (owner instruction 2026-11-20)",
+ "voice": {"engine": "voicestudio", "profile_id": "4aacc994", "name": "Haneef Shaik", "take": "voice/take_haneef_final.wav", "duration_s": 28.25, "processed": "silence cap + AGENCY line re-take spliced at 26.22 s (lowercase keyword, per the 04_voice lesson)"},
+ "music": "owner-supplied Tick Tick Boom (Sage The Gemini) — instrumental stem, 2-section cut, beat return at 26.20 s on AGENCY; ducked 0.38x under speech",
+ "sfx": "earshot pack (public/cso/sfx)",
+ "house_rules": "brand/spec format: music, SFX, brand marks and a comment-keyword CTA are in; spec credit kept on screen",
+ "decisions_inferred_from_brief": ["renderer: Remotion (the skill's motion system)", "format: 9:16 Instagram reel", "art: drawn vector illustration (no rights issues)", "market: global / English"]
+}

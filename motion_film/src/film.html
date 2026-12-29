@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Opus — Motion</title>
+<style>
+  @font-face{font-family:InterD;src:url(data:font/ttf;base64,__FD500__) format("truetype");font-weight:500;font-display:block}
+  @font-face{font-family:InterD;src:url(data:font/ttf;base64,__FD700__) format("truetype");font-weight:700;font-display:block}
+  html,body{margin:0;padding:0;background:#0D0D0B;overflow:hidden}
+  canvas{display:block;width:1920px;height:1080px}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+(() => {
+'use strict';
+const W = 1920, H = 1080, TAU = Math.PI * 2;
+const DURATION = 15;
+const C = {
+  paper: '#F2EDE3',
+  ink:   '#0D0D0B',
+  orange:'#FF4D00'
+};
+const inkA   = a => `rgba(13,13,11,${a})`;
+const paperA = a => `rgba(242,237,227,${a})`;
+const orangeA= a => `rgba(255,77,0,${a})`;
+
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d', { alpha: false });
+
+/* ---------------- math ---------------- */
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const inv = (a, b, t) => clamp((t - a) / (b - a));
+const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const outCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+const inCubic = t => Math.pow(clamp(t), 3);
+const inOutCubic = t => { t = clamp(t); return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; };
+const easeInOutCubic = inOutCubic;
+const easeOutQuint = t => 1 - Math.pow(1 - clamp(t), 5);
+
+/* closed-form damped spring, 0 -> 1, zero initial velocity */
+function spring(t, zeta = 0.62, wn = 16) {
+  if (t <= 0) return 0;
+  const wd = wn * Math.sqrt(1 - zeta * zeta);
+  return 1 - Math.exp(-zeta * wn * t) * (Math.cos(wd * t) + (zeta * wn / wd) * Math.sin(wd * t));
+}
+function qbez(p0, p1, p2, t) {
+  const u = 1 - t;
+  return { x: u*u*p0.x + 2*u*t*p1.x + t*t*p2.x,
+           y: u*u*p0.y + 2*u*t*p1.y + t*t*p2.y };
+}
+
+/* ---------------- type ---------------- */
+const metrics = new Map();
+function cw(ch, size, weight) {
+  if (ch === ' ') return size * 0.27;
+  const k = ch + '|' + size + '|' + weight;
+  let v = metrics.get(k);
+  if (v === undefined) {
+    ctx.font = `${weight} ${size}px InterD`;
+    v = ctx.measureText(ch).width;
+    metrics.set(k, v);
+  }
+  return v;
+}
+
+/* per-glyph ink box, so letters can be spaced by their real gaps */
+const inkCache = new Map();
+function inkInfo(ch, size, weight) {
+  const k = ch + '|' + size + '|' + weight;
+  let v = inkCache.get(k);
+  if (v === undefined) {
+    if (ch === ' ') v = { a: size * 0.27, L: 0, R: 0, space: true };
+    else {
+      ctx.font = `${weight} ${size}px InterD`;
+      const m = ctx.measureText(ch);
+      v = { a: m.width, L: -m.actualBoundingBoxLeft, R: m.actualBoundingBoxRight, space: false };
+    }
+    inkCache.set(k, v);
+  }
+  return v;
+}
+function inkCx(ch, size, weight) {
+  const v = inkInfo(ch, size, weight);
+  return (v.L + v.R) / 2;
+}
+
+/* rasterised glyph profile (in em above the baseline) for optical spacing */
+const profCache = new Map();
+function glyphProfile(ch, weight) {
+  const key = ch + '|' + weight;
+  let p = profCache.get(key);
+  if (p) return p;
+  const S = 200;
+  const c = document.createElement('canvas');
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.font = `${weight} ${S}px InterD`;
+  const adv = g.measureText(ch).width;
+  const w = Math.ceil(adv + 80), h = Math.ceil(S * 1.7);
+  c.width = w; c.height = h;
+  const g2 = c.getContext('2d', { willReadFrequently: true });
+  g2.font = `${weight} ${S}px InterD`;
+  g2.textBaseline = 'alphabetic';
+  g2.fillStyle = '#000';
+  const ox = 40, oy = Math.round(S * 1.2);
+  g2.fillText(ch, ox, oy);
+  const img = g2.getImageData(0, 0, w, h).data;
+  const rows = [];
+  for (let y = 0; y < h; y++) {
+    let l = -1, r = -1;
+    for (let x = 0; x < w; x++) {
+      if (img[(y * w + x) * 4 + 3] > 50) { if (l < 0) l = x; r = x; }
+    }
+    if (l >= 0) rows.push({ y: (oy - y) / S, l: (l - ox) / S, r: (r - ox) / S });
+  }
+  const byY = new Map();
+  for (const r of rows) byY.set(Math.round(r.y * 200), r);
+  p = { rows, byY };
+  profCache.set(key, p);
+  return p;
+}
+
+/* the step between two glyph origins so the white space in the x-height band matches */
+function pairStep(a, b, size, weight, gapEm, track) {
+  if (a === ' ') return size * 0.27 + track;
+  if (b === ' ') return cw(a, size, weight) + track;
+  const A = glyphProfile(a, weight), B = glyphProfile(b, weight);
+  let closest = -1e9, n = 0;
+  for (const ra of A.rows) {
+    if (ra.y < 0.06 || ra.y > 0.56) continue;
+    const rb = B.byY.get(Math.round(ra.y * 200));
+    if (!rb) continue;
+    const d = ra.r - rb.l;
+    if (d > closest) closest = d;
+    n++;
+  }
+  if (n >= 3) return gapEm * size + track + closest * size;
+  const ia = inkInfo(a, size, weight), ib = inkInfo(b, size, weight);
+  return gapEm * size + track + ia.R - ib.L;
+}
+
+/* place glyph origins so every visible gap is the same, then add tracking */
+function place(str, size, weight, track = 0, gapEm = 0.075) {
+  const chars = [...str];
+  const inf = chars.map(c => inkInfo(c, size, weight));
+  const xs = [0];
+  for (let i = 0; i < chars.length - 1; i++) {
+    xs.push(xs[i] + pairStep(chars[i], chars[i + 1], size, weight, gapEm, track));
+  }
+  const first = inf[0] || { L: 0 }, last = inf[inf.length - 1] || { R: 0 };
+  const w = inf.length ? (xs[xs.length - 1] + last.R) - first.L : 0;
+  return { chars, inf, xs, w };
+}
+function tw(str, size, weight, track) { return place(str, size, weight, track).w; }
+
+function text(str, x, y, o = {}) {
+  const { size = 40, weight = 700, color = C.ink, track = 0, align = 'left', alpha = 1 } = o;
+  if (alpha <= 0.001 || !str) return;
+  const pl = place(str, size, weight, track);
+  let left = x;
+  if (align === 'center') left = x - pl.w / 2;
+  else if (align === 'right') left = x - pl.w;
+  const ox = left - (pl.inf[0] ? pl.inf[0].L : 0);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.font = `${weight} ${size}px InterD`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  for (let i = 0; i < pl.chars.length; i++) ctx.fillText(pl.chars[i], ox + pl.xs[i], y);
+  ctx.restore();
+}
+function caps(str, x, y, o = {}) {
+  const { size = 17, weight = 700, color = C.ink, track = size * 0.17, align = 'left', alpha = 1 } = o;
+  text(str.toUpperCase(), x, y, { size, weight, color, track, align, alpha });
+}
+function layout(str, o) {
+  const { size, weight = 700, track = 0, left = 0, center = null, base = 0 } = o;
+  const pl = place(str, size, weight, track);
+  const edge = center != null ? center - pl.w / 2 : left;
+  const ox = edge - (pl.inf[0] ? pl.inf[0].L : 0);
+  return pl.chars.map((ch, i) => ({ ch, x: ox + pl.xs[i], w: pl.inf[i].a, size, weight, base }));
+}
+
+function riseText(str, x, y, o, p) {
+  if (p <= 0.001) return;
+  const size = o.size || 40;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, y - size * 1.06, W, size * 1.1); ctx.clip();
+  text(str, x, y + (1 - easeOutQuint(p)) * size * 1.06, o);
+  ctx.restore();
+}
+
+function drawChar(ch, x, base, size, weight, color, o = {}) {
+  if (!ch || ch === ' ' || o.alpha === 0) return;
+  const { rot = 0, skew = 0, sx = 1, sy = 1, alpha = 1 } = o;
+  if (alpha <= 0.004) return;
+  const w = cw(ch, size, weight);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x + w / 2, base - size * 0.34);
+  if (rot) ctx.rotate(rot);
+  if (sx !== 1 || sy !== 1) ctx.scale(sx, sy);
+  if (skew) ctx.transform(1, 0, skew, 1, 0, 0);
+  ctx.font = `${weight} ${size}px InterD`;
+  ctx.fillStyle = color;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(ch, -w / 2, size * 0.34);
+  ctx.restore();
+}
+
+/* ---------------- drawing ---------------- */
+function paper() { ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H); }
+function field(c) { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); }
+function hline(x0, x1, y, color, w = 1.5, alpha = 1) {
+  if (alpha <= 0.001 || x1 <= x0) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color;
+  ctx.fillRect(x0, y - w / 2, x1 - x0, w);
+  ctx.restore();
+}
+function vline(x, y0, y1, color, w = 1.5, alpha = 1) {
+  if (alpha <= 0.001 || y1 <= y0) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color;
+  ctx.fillRect(x - w / 2, y0, w, y1 - y0);
+  ctx.restore();
+}
+function dashLine(x0, y0, x1, y1, color, w = 1.5, dash = [9, 9], alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = w;
+  ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  ctx.restore();
+}
+function rect(x, y, w, h, r, color, alpha = 1) {
+  if (alpha <= 0.001) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, Math.min(r, Math.min(w, h) / 2));
+  ctx.fill(); ctx.restore();
+}
+function dot(x, y, r, o = {}) {
+  if (r <= 0.1 || (o.alpha ?? 1) <= 0.001) return;
+  const { sx = 1, sy = 1, rot = 0, alpha = 1, color = C.orange } = o;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y);
+  if (rot) ctx.rotate(rot);
+  ctx.scale(sx, sy);
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = color; ctx.fill();
+  ctx.restore();
+}
+
+/* ================= SCENE A — setting + morph ================= */
+const UI = {
+  x0: 260, x1: 1660,
+  ruleTop: 330, ruleBot: 772,
+  base: 562, size: 116, track: 0,
+  helper: 'Limit interface animation and parallax.', helperBase: 645,
+  tog: { cx: 1576, cy: 518, w: 176, h: 96, pad: 14, knob: 34 }
+};
+const KNOB_OFF = UI.tog.cx - UI.tog.w / 2 + UI.tog.pad + UI.tog.knob;   // 1536
+const KNOB_ON  = UI.tog.cx + UI.tog.w / 2 - UI.tog.pad - UI.tog.knob;   // 1616
+
+const HERO = { size: 300, base: 620, track: 0, center: 960 };
+const HERO_I = 3;
+let SRC = [], DST = [];
+
+function tittleOf(y, size, r) { return y - size * 0.525 - r * 1.35; }
+
+/* the word grows as one lockup so letters never collide while they resize */
+function motionLayout(t) {
+  const P = spring(t - 1.0, 0.72, 11);
+  const pc = clamp(P, 0, 1);
+  const size = lerp(UI.size, HERO.size, P);
+  const track = lerp(UI.track, HERO.track, P);
+  const srcCenter = ((SRC[7].x + inkInfo('M', UI.size, 700).L) + (SRC[12].x + inkInfo('n', UI.size, 700).R)) / 2;
+  const cx = lerp(srcCenter, HERO.center, P);
+  const base = lerp(UI.base, HERO.base, P) - 76 * Math.sin(Math.PI * pc);
+  const pl = place('Motion', size, 700, track);
+  const ox = cx - pl.w / 2 - pl.inf[0].L;
+  const chars = pl.chars.map((ch, j) => ({ ch, x: ox + pl.xs[j], w: pl.inf[j].a, size, base }));
+  return { chars, P, size, base };
+}
+
+/* i box in the hero, animated, so the dot can stay glued to it */
+function heroI(t) {
+  const ml = motionLayout(t);
+  const b = ml.chars[HERO_I];
+  const j = HERO_I;
+  const p = spring(t - (1.0 + j * 0.03), 0.7, 13);
+  const lift = 16 * Math.sin(Math.PI * clamp(p, 0, 1));
+  return { cx: b.x + inkCx(t > 1.22 ? '\u0131' : 'i', b.size, 700), base: b.base - lift, size: b.size };
+}
+
+function drawChrome(a) {
+  if (a <= 0.001) return;
+  caps('Appearance', UI.x0, 292, { size: 16, color: inkA(0.46 * a), alpha: 1 });
+  caps('System', UI.x1, 292, { size: 16, color: inkA(0.46 * a), align: 'right' });
+  hline(UI.x0, UI.x1, UI.ruleTop, C.ink, 1.5, 0.14 * a);
+  hline(UI.x0, UI.x1, UI.ruleBot, C.ink, 1.5, 0.14 * a);
+  caps('Accessibility', UI.x0, 812, { size: 16, color: inkA(0.42 * a) });
+  caps('1 / 3', UI.x1, 812, { size: 16, color: inkA(0.42 * a), align: 'right' });
+  text(UI.helper, UI.x0, UI.helperBase, { size: 27, weight: 500, color: inkA(0.45 * a), track: -0.2 });
+}
+
+function drawToggle(knobP, a, squash = 1) {
+  if (a <= 0.001) return;
+  const T = UI.tog;
+  const kx = KNOB_OFF + (KNOB_ON - KNOB_OFF) * knobP;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.translate(T.cx, T.cy); ctx.scale(squash, 1); ctx.translate(-T.cx, -T.cy);
+  rect(T.cx - T.w / 2, T.cy - T.h / 2, T.w, T.h, T.h / 2, C.ink, 1);
+  dot(kx, T.cy, T.knob, { alpha: 1 });
+  ctx.restore();
+}
+
+function drawLabel(a) {
+  if (a <= 0.001) return;
+  for (const b of SRC) drawChar(b.ch, b.x, b.base, b.size, 700, C.ink, { alpha: a });
+}
+
+function drawCursor(x, y, s, a = 1) {
+  if (a <= 0.001) return;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(0, 30);
+  ctx.lineTo(8.4, 22.6);
+  ctx.lineTo(13.2, 34.4);
+  ctx.lineTo(19.4, 31.4);
+  ctx.lineTo(14.6, 19.8);
+  ctx.lineTo(25.6, 19.8);
+  ctx.closePath();
+  ctx.fillStyle = C.ink; ctx.fill();
+  ctx.lineWidth = 2.6; ctx.strokeStyle = C.paper; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.restore();
+}
+
+function sceneOpen(t) {
+  paper();
+  const chromeA = 1 - inv(1.0, 1.1, t);
+  drawChrome(chromeA);
+
+  const knobP = spring(t - 0.5, 0.62, 16);
+  const squash = 1 - 0.05 * Math.exp(-Math.pow((t - 0.5) / 0.045, 2));
+  const togA = 1 - inv(1.0, 1.08, t);
+  drawToggle(clamp(knobP, 0, 1.03), togA, squash);
+
+  /* label */
+  if (t < 1.0) {
+    drawLabel(1);
+  } else {
+    /* outgoing non-hero letters */
+    const ex = inv(0.98, 1.34, t);
+    for (let i = 0; i <= 6; i++) {
+      const b = SRC[i];
+      if (b.ch === ' ') continue;
+      const e = clamp(inv(0.97 + i * 0.006, 1.08 + i * 0.006, t));
+      const dir = -1;
+      const px = b.x + b.w / 2 - 260 * inCubic(e);
+      const py = b.base + 170 * inCubic(e);
+      drawChar(b.ch, px - b.w / 2, py, b.size, 700, C.ink, {
+        rot: dir * 0.55 * inCubic(e),
+        skew: dir * 0.22 * e,
+        alpha: 1 - smooth(inv(0.97, 1.07, t)),
+        sy: 1 - 0.15 * e
+      });
+    }
+    /* surviving letters */
+    const ml = motionLayout(t);
+    for (let j = 0; j < 6; j++) {
+      const b = ml.chars[j];
+      const p = spring(t - (1.0 + j * 0.03), 0.7, 13);
+      const pc = clamp(p, 0, 1);
+      const dir = (j % 2 === 0 ? -1 : 1);
+      const ch = (j === HERO_I && t > 1.22) ? '\u0131' : b.ch;
+      drawChar(ch, b.x, b.base - 16 * Math.sin(Math.PI * pc), b.size, 700, C.ink, {
+        rot: Math.sin(Math.PI * pc) * 0.07 * dir,
+        skew: Math.sin(Math.PI * pc) * 0.07 * dir,
+        sy: 1 - 0.035 * Math.sin(Math.PI * pc)
+      });
+    }
+  }
+
+  /* cursor */
+  const curA = inv(0.1, 0.18, t) * (1 - inv(0.64, 0.9, t));
+  if (curA > 0) {
+    const pIn = easeOutQuint(inv(0.16, 0.47, t));
+    let cx = lerp(1772, KNOB_OFF, pIn);
+    let cy = lerp(930, UI.tog.cy, pIn);
+    const back = inv(0.47, 0.64, t);
+    cx = lerp(cx, 1750, easeInOutCubic(back));
+    cy = lerp(cy, 742, easeInOutCubic(back));
+    const click = Math.exp(-Math.pow((t - 0.515) / 0.055, 2));
+    const s = 2.15 * (1 - 0.16 * click);
+    drawCursor(cx, cy + click * 7, s, curA);
+  }
+
+  /* the orange dot: knob -> tittle */
+  const r = lerp(34, 28, inv(1.05, 1.36, t));
+  if (t < 1.02) return;
+  let pos;
+  if (t < 1.36) {
+    const ip = inv(1.05, 1.36, t);
+    const e = easeInOutCubic(ip);
+    const h = heroI(t);
+    const end = { x: h.cx, y: tittleOf(h.base, h.size, r) };
+    const start = { x: KNOB_ON, y: UI.tog.cy };
+    const ctrl = { x: (start.x + end.x) / 2 + 20, y: Math.min(start.y, end.y) - 90 };
+    pos = qbez(start, ctrl, end, e);
+    dot(pos.x, pos.y, r);
+  } else {
+    const h = heroI(t);
+    dot(h.cx, tittleOf(h.base, h.size, r), r);
+  }
+}
+
+/* ================= SCENE B — spring graph ================= */
+const G = { x0: 340, x1: 1580, base: 812, unit: 320, zeta: 0.294, wn: 7.304, span: 1.45, t0: 2.5 };
+function resp(t) {
+  if (t <= 0) return 0;
+  const wd = G.wn * Math.sqrt(1 - G.zeta * G.zeta);
+  return 1 - Math.exp(-G.zeta * G.wn * t) *
+    (Math.cos(wd * t) + (G.zeta * G.wn / wd) * Math.sin(wd * t));
+}
+const gx = t => G.x0 + (t / G.span) * (G.x1 - G.x0);
+const gy = v => G.base - v * G.unit;
+let HERO_DOT_START = { x: 0, y: 0 };
+
+function drawGraphAxes(a) {
+  if (a <= 0.001) return;
+  vline(G.x0, 340, G.base, C.ink, 1.5, 0.16 * a);
+  hline(G.x0, 1620, G.base, C.ink, 1.5, 0.16 * a);
+  dashLine(G.x0, gy(1), G.x1, gy(1), C.ink, 1.5, [10, 10], 0.28 * a);
+  caps('Target 1.0', G.x1, gy(1) + 30, { size: 15, color: inkA(0.44 * a), align: 'right', track: 2.4 });
+  caps('Time', 1620, G.base + 34, { size: 15, color: inkA(0.40 * a), align: 'right', track: 2.6 });
+  /* y axis label */
+  ctx.save();
+  ctx.translate(G.x0 - 104, 520); ctx.rotate(-Math.PI / 2);
+  ctx.globalAlpha = a * 0.40; ctx.fillStyle = C.ink;
+  ctx.font = '700 15px InterD';
+  const ys = 'RESPONSE', yw = tw(ys, 15, 700, 2.6);
+  let yx = -yw / 2;
+  for (const c of ys) { ctx.fillText(c, yx, 0); yx += cw(c, 15, 700) + 2.6; }
+  ctx.restore();
+  caps('0', G.x0 - 20, G.base + 6, { size: 15, color: inkA(0.34 * a), align: 'right', track: 1 });
+}
+
+function sceneGraph(t, a = 1) {
+  drawGraphAxes(a * inv(2.12, 2.4, t));
+
+  const et = clamp(t - G.t0, 0, G.span);
+  const drawn = et > 0;
+
+  /* callout */
+  if (t < 4.0 && a > 0.5) {
+    riseText('+38%', 1082, 706, { size: 148, weight: 700, color: C.orange, track: -6 }, inv(3.18, 3.42, t));
+    riseText('OVERSHOOT AT PEAK', 1088, 748, { size: 17, weight: 700, color: inkA(0.5), track: 3.4 }, inv(3.28, 3.5, t));
+  }
+
+  /* curve */
+  if (drawn) {
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 3.4;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath();
+    const N = 200;
+    for (let i = 0; i <= N; i++) {
+      const tt = et * i / N;
+      const x = gx(tt), y = gy(resp(tt));
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    /* peak tick */
+    const pk = inv(2.94, 3.1, t) * a;
+    if (pk > 0) {
+      dashLine(gx(0.45), gy(1.38), gx(0.45), G.base, C.ink, 1.2, [5, 7], 0.22 * pk);
+      caps('Peak', gx(0.45), G.base + 34, { size: 14, color: inkA(0.38), align: 'center', track: 2.2, alpha: pk });
+    }
+  }
+
+  /* dot */
+  if (t >= 2.0 && t < 4.0) {
+    if (t < G.t0) {
+      const jp = easeInOutCubic(inv(2.0, 2.5, t));
+      const p0 = HERO_DOT_START;
+      const p2 = { x: G.x0, y: G.base };
+      const ctrl = { x: (p0.x + p2.x) / 2 - 40, y: Math.min(p0.y, p2.y) - 300 };
+      const p = qbez(p0, ctrl, p2, jp);
+      drawDotJump(p, t, jp);
+    } else {
+      const sq = spring(t - 2.5, 0.42, 20);
+      const sx = 1.28 - 0.28 * sq, sy = 0.68 + 0.32 * sq;
+      const x = gx(et), y = gy(resp(et));
+      dot(x, y, 22, { sx, sy });
+    }
+  }
+  if (t >= 4.0) {
+    /* fading out under the wipe: keep a faint ghost of the settled dot */
+  }
+}
+function drawDotJump(p, t, jp) {
+  const r = lerp(28, 22, jp);
+  const stretch = 1 + 0.22 * Math.sin(Math.PI * Math.min(1, jp * 1.15));
+  dot(p.x, p.y, r, { sx: 1 / stretch, sy: stretch });
+}
+
+/* ================= SCENE C — shape ================= */
+const SH = { lineY: 540, cx: 960, cy: 540 };
+const GRAPH_END = { x: gx(G.span), y: gy(resp(G.span)) };
+
+function shapeGeom(t) {
+  /* disc radius */
+  let discR = 0, pillA = 1, squareP = 0, rot = 0, pw = 520, ph = 520, pr = 92;
+  const gp = inv(4.26, 4.62, t);
+  if (t >= 4.26) discR = lerp(18, 1500, inOutCubic(gp));
+  if (t >= 4.66) {
+    squareP = spring(t - 4.64, 0.55, 14);       // scale in 0..1
+    const rp = spring(t - 4.78, 0.42, 8);       // rotation 0 -> 90
+    rot = (Math.PI / 2) * rp;
+    const sp = spring(t - 5.3, 0.55, 10);       // stretch to pill
+    pw = lerp(520, 800, sp);
+    ph = lerp(520, 310, sp);
+    pr = lerp(92, 155, sp);
+    rot = rot * (1 - clamp(sp, 0, 1));
+  }
+  /* contract */
+  const cp = inv(5.78, 6.12, t);
+  if (cp > 0) {
+    discR = lerp(1500, 16, inOutCubic(cp));
+    const k = clamp(discR / 1101, 0, 1) * (1 - smooth(inv(5.98, 6.06, t)));
+    pw *= k; ph *= k; pr *= k;
+    pillA = 1 - smooth(inv(5.82, 6.02, t));
+  }
+  return { discR, squareP, rot, pw, ph, pr, pillA };
+}
+
+function sceneShape(t, withBg = true) {
+  if (withBg) { if (t >= 5.78) field(C.ink); else paper(); }
+  /* the line it shoots along */
+  const lp = t >= 5.78 ? 0 : inv(4.02, 4.26, t);
+  if (lp > 0 && lp < 1) {
+    const half = 960 * outCubic(lp);
+    hline(960 - half, 960 + half, SH.lineY, C.ink, 1.5, 0.35);
+  } else if (lp >= 1) {
+    hline(0, W, SH.lineY, C.ink, 1.5, 0.35);
+  }
+
+  /* dot: drop onto the line, shoot left, squash, grow */
+  if (t >= 4.0 && t < 4.26) {
+    let x = GRAPH_END.x, y = GRAPH_END.y, st = 1;
+    if (t < 4.06) {
+      const p = inv(4.0, 4.06, t);
+      y = lerp(GRAPH_END.y, SH.lineY, outCubic(p));
+    } else {
+      const p = inOutCubic(inv(4.06, 4.26, t));
+      x = lerp(GRAPH_END.x, SH.cx, p);
+      y = SH.lineY;
+      st = 1 + 0.9 * Math.sin(Math.PI * Math.min(1, p * 1.1));
+    }
+    dot(x, y, 22, { sx: st, sy: 1 / st, rot: 0 });
+    /* landing squash at the centre */
+    if (t > 4.24) {
+      const q = spring(t - 4.24, 0.4, 22);
+      dot(x, y, 22, { sx: 1.4 - 0.4 * q, sy: 0.6 + 0.4 * q });
+    }
+  }
+
+  const g = shapeGeom(t);
+  if (g.discR > 0) {
+    dot(SH.cx, SH.cy, Math.min(g.discR, 1600));
+    const s = clamp(g.squareP, 0, 1.1);
+    if (s > 0.001 && g.pillA > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = g.pillA;
+      ctx.beginPath();
+      ctx.arc(SH.cx, SH.cy, Math.min(g.discR, 1700), 0, TAU);
+      ctx.clip();
+      ctx.translate(SH.cx, SH.cy);
+      ctx.rotate(g.rot);
+      rect(-g.pw * s / 2, -g.ph * s / 2, g.pw * s, g.ph * s, g.pr * s, C.ink, 1);
+      ctx.restore();
+    }
+  }
+}
+
+/* ================= SCENE D — kinetic ring + halftone ================= */
+const RING_WORDS = ['SPRINGS', 'EASING', 'KINETIC TYPE', '3D', 'SOUND'];
+const RING = (() => {
+  const out = [];
+  let a = -Math.PI / 2 + 0.05;
+  for (let w = 0; w < RING_WORDS.length; w++) {
+    a += 0.15;
+    for (const ch of RING_WORDS[w]) { out.push({ ch, a, w }); a += 0.143; }
+    a += 0.15;
+  }
+  return out;
+})();
+const RING_R = 352;
+
+function drawRing(t) {
+  if (t < 6.2) return;
+  const orbit = -0.2 * (t - 6.2);
+  const openBase = 7.36;
+  for (let i = 0; i < RING.length; i++) {
+    const l = RING[i];
+    if (l.ch === ' ') continue;
+    const appear = inv(6.24 + i * 0.011, 6.50 + i * 0.011, t);
+    if (appear <= 0) continue;
+    const op = inv(openBase + i * 0.0045, openBase + 0.42 + i * 0.0045, t);
+    const a = l.a + orbit + op * 1.35;
+    const r = RING_R + 980 * inCubic(op) - 46 * (1 - outCubic(appear));
+    const x = 960 + Math.cos(a) * r;
+    const y = 540 + Math.sin(a) * r;
+    const alpha = outCubic(appear) * (1 - smooth(inv(0.55, 1.0, op)));
+    if (alpha <= 0.002) continue;
+    const size = 46;
+    const w = cw(l.ch, size, 700);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(a + Math.PI / 2 + op * 0.9);
+    ctx.font = `700 ${size}px InterD`;
+    ctx.fillStyle = C.paper;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(l.ch, -w / 2, size * 0.34);
+    ctx.restore();
+  }
+}
+
+function halftoneState(t) {
+  /* field grows past the frame edges + dot drift */
+  let zoom = 1, edge = 300;
+  if (t > 8.35) {
+    const ex = inOutCubic(inv(8.35, 9.2, t));
+    zoom = lerp(1, 1.28, ex);
+    edge = 300 + 960 * ex;
+  }
+  const drift = Math.sin(Math.PI * inv(8.35, 9.2, t));
+  const dx = 960 - 210 * drift;
+  const dy = 540 - 150 * drift;
+  return { zoom, dx, dy, edge };
+}
+
+function drawHalftone(t, a = 1, sx = 1, sy = 1, zOverride = null, noDot = false) {
+  if (a <= 0.002) return;
+  const st = halftoneState(t);
+  const zoom = zOverride || st.zoom, dx = st.dx, dy = st.dy;
+  const edge = zOverride ? 380 * zOverride : st.edge;
+  const s = 38 * zoom, base = 5.1 * zoom;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.translate(960, 540); ctx.scale(sx, sy); ctx.translate(-960, -540);
+  ctx.fillStyle = C.paper;
+  const nx = Math.ceil(W / s / 2) + 2, ny = Math.ceil(H / s / 2) + 2;
+  for (let i = -nx; i <= nx; i++) {
+    const x = 960 + i * s;
+    for (let j = -ny; j <= ny; j++) {
+      const y = 540 + j * s;
+      if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
+      const ddx = x - dx, ddy = y - dy;
+      const d = Math.hypot(ddx, ddy) || 0.001;
+      const q = d / edge;
+      const core = Math.pow(1 - clamp(q), 0.55);
+      const rim = Math.exp(-Math.pow((q - 1) * 6.5, 2)) * Math.sin(d * 0.021 - t * 6.5);
+      const r = base * (0.46 + 1.62 * core + 0.5 * rim);
+      if (r <= 0.2) continue;
+      const push = 8 * core;
+      const px = x + (ddx / d) * push, py = y + (ddy / d) * push;
+      ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill();
+    }
+  }
+  if (!noDot) dot(dx, dy, 20 * zoom, { alpha: a });
+  ctx.restore();
+}
+
+function sceneType(t) {
+  field(C.ink);
+  const ha = inv(7.55, 8.05, t);
+  if (ha > 0) drawHalftone(t, ha);
+  drawRing(t);
+  if (t < 7.55) dot(960, 540, 16);
+}
+
+/* ================= SCENE E — end card ================= */
+const CARD = { name: 'Haneef Sha\u0131kh', role: 'Motion designer.', stat: '0 keyframes', size: 168, base: 520 };
+const CARD_I = [...CARD.name].indexOf('\u0131'); // the i of Shaikh
+let CARD_LAY = [], CARD_DOT = { x: 0, y: 0 };
+
+function drawCard(t, sx = 1, contentA = 1, yoff = 0, z = 1) {
+  ctx.save();
+  ctx.translate(960, 540 + yoff); ctx.scale(sx * z, z); ctx.translate(-960, -540);
+
+  /* name, masked line reveal */
+  const np = easeOutQuint(inv(9.1, 9.38, t));
+  const noff = (1 - np) * 74;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, CARD.base - CARD.size * 0.75 - 12, W, CARD.size * 0.75 + 26); ctx.clip();
+  for (let i = 0; i < CARD_LAY.length; i++) {
+    const b = CARD_LAY[i];
+    const ch = (i === CARD_I && t > 9.9) ? '\u0131' : b.ch;
+    drawChar(ch, b.x, b.base + noff, b.size, 700, C.paper, { alpha: np * contentA });
+  }
+  ctx.restore();
+
+  /* role */
+  const rp = easeOutQuint(inv(9.9, 10.18, t));
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 584, W, 68); ctx.clip();
+  text(CARD.role, 960, 636 + (1 - rp) * 66, { size: 56, weight: 500, color: paperA(0.66), align: 'center', track: 0.4, alpha: contentA });
+  ctx.restore();
+
+  /* rule */
+  const lp = outCubic(inv(10.05, 10.25, t));
+  hline(960 - 160 * lp, 960 + 160 * lp, 690, C.paper, 1.5, 0.24 * contentA);
+
+  /* stat */
+  const sp = easeOutQuint(inv(10.16, 10.42, t));
+  text(CARD.stat, 960, 748 + (1 - sp) * 24, { size: 30, weight: 500, color: paperA(0.52), align: 'center', track: 0.6, alpha: sp * contentA });
+
+  ctx.restore();
+}
+
+/* the dot lands on the i of the card */
+function cardDotDraw(t, a = 1, z = 1) {
+  const p = easeInOutCubic(inv(9.5, 9.98, t));
+  let x = lerp(960, CARD_DOT.x, p);
+  let y = lerp(540, CARD_DOT.y, p) - 46 * Math.sin(Math.PI * p);
+  x = 960 + (x - 960) * z; y = 540 + (y - 540) * z;
+  const land = spring(t - 10.0, 0.45, 16);
+  const r = 18 * (0.92 + 0.08 * clamp(land, 0, 1.2));
+  dot(x, y, r, { sx: 1.1 - 0.1 * land, sy: 0.9 + 0.1 * land, alpha: a });
+}
+
+function sceneFlip(t) {
+  const p = inv(9.2, 9.8, t);
+  field(C.ink);
+  if (p < 0.5) {
+    const q = clamp(p / 0.5, 0, 1);
+    drawHalftone(t, 1, Math.max(0.001, Math.cos(q * Math.PI / 2)), 1 - 0.02 * Math.sin(q * Math.PI));
+  } else {
+    const q = clamp((p - 0.5) / 0.5, 0, 1);
+    drawCard(t, Math.max(0.001, Math.sin(q * Math.PI / 2)), 1);
+    cardDotDraw(t);
+  }
+}
+
+/* ================= SCENE F — return ================= */
+function sceneReturnField(t) {
+  field(C.ink);
+  const exitP = inv(11.55, 11.73, t);
+  drawCard(t, 1, 1 - exitP, exitP * 40, 1.018);
+
+  const a = inv(11.7, 11.92, t) * (1 - inv(12.03, 12.14, t));
+  drawHalftone(t, a, 1, 1, 1.22, true);
+
+  /* dot: from the card tittle back to centre */
+  const p = inOutCubic(inv(11.55, 11.93, t));
+  const x = lerp(CARD_DOT.x, 960, p);
+  const y = lerp(CARD_DOT.y, 540, p) - 56 * Math.sin(Math.PI * p);
+  dot(x, y, 18);
+}
+
+function returnArc(t) {
+  if (t < 12.76) return;
+  const p = inOutCubic(inv(12.76, 13.12, t));
+  if (p >= 1) return;
+  const x0 = G.x0, y0 = G.base, x1 = KNOB_ON, y1 = UI.tog.cy;
+  const ctrl = { x: (x0 + x1) / 2, y: Math.min(y0, y1) - 220 };
+  const q = qbez({ x: x0, y: y0 }, ctrl, { x: x1, y: y1 }, p);
+  dot(q.x, q.y, lerp(22, 34, p));
+}
+
+function sceneGraphReturn(t) {
+  paper();
+  const a = 1 - inv(12.58, 12.82, t);
+  drawGraphAxes(a);
+  /* full curve, erased back to the sweeping dot */
+  const fade = 1 - inv(12.4, 12.62, t);
+  const xEnd = lerp(G.x1, G.x0, inOutCubic(inv(12.2, 12.72, t)));
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 3.4; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const tt = G.span * i / 200;
+    const x = gx(tt), y = gy(resp(tt));
+    if (x > xEnd + 1) continue;
+    ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+  if (t < 12.62) {
+    text('+38%', 1082, 706, { size: 148, weight: 700, color: C.orange, track: -6, alpha: a });
+    caps('Overshoot at peak', 1088, 748, { size: 17, color: inkA(0.5), track: 3.4, alpha: a });
+  }
+
+  if (t < 12.76) {
+    const tp = (xEnd - G.x0) / (G.x1 - G.x0) * G.span;
+    dot(xEnd, gy(resp(tp)), 22, { alpha: a });
+  }
+  returnArc(t);
+}
+
+function sceneOpenReturn(t) {
+  paper();
+  const uiA = inv(12.88, 13.06, t);
+  drawChrome(uiA);
+
+  /* knob: on until 13.18, then springs off */
+  const off = t < 13.18 ? 0 : spring(t - 13.18, 0.62, 15);
+  const knobP = 1 - clamp(off, 0, 1.02);
+  const togA = inv(12.9, 13.04, t);
+  drawToggle(knobP, togA);
+
+  /* label */
+  const la = inv(12.92, 13.1, t);
+  drawLabel(la);
+
+  /* dot arc from the graph into the knob */
+  returnArc(t);
+}
+
+/* ================= master ================= */
+function draw(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+
+  if (t < 2.0) { sceneOpen(t); return; }
+  if (t < 4.26) {
+    paper();
+    sceneGraph(t, t > 4.0 ? 1 - inv(4.0, 4.26, t) : 1);
+    sceneShape(t, false);
+    return;
+  }
+  if (t < 6.18) { sceneShape(t); return; }
+  if (t < 9.2) { sceneType(t); return; }
+  if (t < 9.8) { sceneFlip(t); return; }
+  if (t < 11.55) {
+    field(C.ink);
+    const z = 1 + 0.018 * smooth(inv(10.2, 11.55, t));
+    drawCard(t, 1, 1, 0, z);
+    cardDotDraw(t, 1, z);
+    return;
+  }
+  if (t < 12.14) { sceneReturnField(t); return; }
+  if (t < 12.9) { sceneGraphReturn(t); return; }
+  sceneOpenReturn(t);
+}
+
+function initLayouts() {
+  metrics.clear(); inkCache.clear(); profCache.clear();
+  SRC = layout('Reduce Motion', { size: UI.size, weight: 700, track: UI.track, left: UI.x0, base: UI.base });
+  DST = layout('Motion', { size: HERO.size, weight: 700, track: HERO.track, center: HERO.center, base: HERO.base });
+  HERO_DOT_START = {
+    x: DST[HERO_I].x + inkCx('\u0131', HERO.size, 700),
+    y: tittleOf(HERO.base, HERO.size, 28)
+  };
+  CARD_LAY = layout(CARD.name, { size: CARD.size, weight: 700, track: 0, center: 960, base: CARD.base });
+  CARD_DOT = {
+    x: CARD_LAY[CARD_I].x + inkCx('\u0131', CARD.size, 700),
+    y: tittleOf(CARD.base, CARD.size, 18)
+  };
+}
+
+window.renderFrame = t => { draw(Math.max(0, Math.min(t, DURATION))); };
+window.DURATION = DURATION;
+window.__err = [];
+window.addEventListener('error', e => window.__err.push(String(e.message)));
+
+window.__ready = (async () => {
+  if (document.fonts) {
+    await Promise.all([
+      document.fonts.load('700 100px InterD'),
+      document.fonts.load('500 100px InterD')
+    ]);
+    await document.fonts.ready;
+  }
+  initLayouts();
+  draw(0);
+  return true;
+})();
+})();
+</script>
+</body>
+</html>

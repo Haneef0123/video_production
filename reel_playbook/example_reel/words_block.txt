@@ -1,0 +1,4 @@
+1 This@0.00 repo@0.16 hit@0.42 [12,000@0.70 stars@1.44] in@2.24 <one@2.36 week.@2.52>
+2 Install@3.44 it@3.74 with@3.90 [one@4.00 command.@4.26]
+3 It's@5.24 <free,@5.40> with@6.07 [no@6.20 sign-up@6.36] and@6.72 [no@6.96 limits.@7.10]
+4 Comment@8.14 <DEMO,@8.88> and@9.69 I'll@9.80 send@9.92 you@10.08 the@10.20 [link.@10.28]

@@ -1,0 +1,5 @@
+{"stems": "reels/mcdonalds_india/music_src/stems/htdemucs/tick_tick_boom",
+ "full_mix": "reels/mcdonalds_india/music_src/tick_tick_boom.mp3",
+ "out_dir": "remotion_reels/public/cs/music", "name": "ttb",
+ "bpm": 129.2, "a_end": 35.132, "b_start": 75.743,
+ "return_src": 90.511, "return_reel": 26.20, "reel_len": 29.42}

@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+date: Thu, 19 Nov 2026 18:06:08 GMT
+server: uvicorn
+x-audio-id: 2ab44ae9
+x-gen-time: 10.18
+x-audio-path: 2ab44ae9.wav
+x-seed: 539795161
+x-audio-duration: 3.57
+content-length: 171312
+x-omnivoice-routing: cpu_fallback
+x-omnivoice-routing-reason: engine has no MPS path; running on CPU
+content-type: audio/wav
+x-omnivoice-backend: 0.5.7
+

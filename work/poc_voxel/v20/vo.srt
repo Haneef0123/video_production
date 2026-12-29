@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:01,983
+Claude can run your whole workflow now.
+
+2
+00:00:02,461 --> 00:00:06,301
+I pulled the 24 best plugins on GitHub and sorted them by the job they do.
+
+3
+00:00:06,779 --> 00:00:09,722
+Code, research, design, video.
+
+4
+00:00:09,983 --> 00:00:13,760
+One row for each, 3.3 million stars between them.
+
+5
+00:00:14,238 --> 00:00:17,494
+Pick your row, install one, and open the repo first.
+
+6
+00:00:17,972 --> 00:00:20,998
+Comment PLUGINS and I'll send you all 24 links.

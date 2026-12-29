@@ -1,0 +1,28 @@
+{
+ "keyword": "AGENT",
+ "hold": 2.0,
+ "header": "HANEEFBUILDS.AI",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice": "iP95p4xoKVk53GoZ742B",
+  "model": "eleven_v4",
+  "tempo": 1.19
+ },
+ "music": {
+  "track": "Deep Urban",
+  "palette": "a"
+ },
+ "counters": {},
+ "reference": {
+  "duration": 38.9,
+  "cuts": 21,
+  "wpm": 189.9,
+  "look": "light paper",
+  "palette": [
+   "#eee8e4",
+   "#efe3dc",
+   "#1b1013",
+   "#efede9"
+  ]
+ }
+}

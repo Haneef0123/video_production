@@ -1,0 +1,30 @@
+# One phrase per line (the words between two pauses). Options after |: gap=0.6  rate=+20%  say=<pronunciation>
+# "A, B, || C," = synthesise together and split at the pauses (fixes a word that sounds wrong on its own).
+Stop creating Instagram content from scratch.
+Here's how to use AI to study videos with millions of views,
+and turn their winning structures into your own original content.
+First, | gap=0.3
+find a viral Reel in your niche,
+copy its link,
+and head over to Transcriptik.com. | say=and head over to Transcriptic dot com. | gap=0.62
+Paste the link here,
+and boom! | gap=0.4
+You get the entire spoken transcript in seconds.
+Now here's the secret. | gap=0.62
+You can actually batch multiple viral videos at once,
+and extract all their transcripts in one go.
+Then use AI to analyze these scripts,
+identify their hook formulas, | gap=0.26
+curiosity gaps, | gap=0.24
+storytelling structures, | gap=0.24
+and payoffs,
+and understand what makes them so engaging.
+You can even ask AI to use those winning patterns
+to rewrite your own scripts,
+or generate fresh content ideas for your niche.
+So instead of guessing what works,
+you're learning from content that's already proven to perform. | gap=0.62
+Want to try this yourself?
+Comment | rate=+99% | gap=0.46
+SCRIPT, | say=Script, | rate=-25% | gap=0.28
+and I'll DM you the tool and the exact prompts I use to go viral.

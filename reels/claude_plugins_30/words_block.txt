@@ -1,0 +1,17 @@
+1 These@0.26 are@0.46 the@0.58 [24@0.70 best@1.04] <Claude@1.32 plugins@1.60> on@1.94 GitHub@2.14 right@2.36 now.@2.62
+2 I've@3.41 [sorted@3.59] them@3.79 by@4.01 the@4.19 [job@4.29 they@4.49 do,@4.67] so@5.15 you@5.37 only@5.49 have@5.69 to@5.87 look@5.99 at@6.09 your@6.21 [row.@6.33]
+3 If@7.28 you@7.38 [write@7.50 code,@7.66] take@8.18 this@8.36 <first@8.56 row.@8.74>
+4 It@9.69 makes@9.77 Claude@9.97 work@10.27 like@10.49 a@10.67 [senior@10.79 dev.@10.97]
+5 So@12.02 you've@12.24 got@12.68 [Superpowers,@12.84] [Matt@14.10 Pocock@14.16 skills,@14.72] [ECC,@15.48]
+6 [Karpathy@16.60 skills,@16.92] [Ponytail@17.64] and@17.94 [Agent@18.24 skills.@18.56]
+7 If@19.78 you@19.89 research@20.04 or@20.39 need@20.61 to@20.80 [understand@20.89 something@21.27 big,@21.52]
+8 there's@22.27 [Graphify,@22.45] [Agent@23.14 Reach,@23.48] [Understand@24.88 Anything,@25.14]
+9 [Last@26.25 30@26.34 Days,@26.66] [Career@27.38 Ops@27.57] and@27.88 [REA.@28.21]
+10 For@29.59 [design@29.74 and@30.08 visuals,@30.34] there's@31.20 [UI/UX@31.36 Pro@32.24 Max,@32.48] [Taste,@33.42]
+11 [Archify,@33.98] [Impeccable,@34.66] [PPT@35.44 Master@35.74] and@36.06 [Diagram@36.54 Design.@36.88]
+12 And@38.04 for@38.14 [writing@38.24 and@38.46 video,@38.62] there's@39.36 [Skills@39.60 By@39.70 Anthropic,@40.02] [OpenMontage,@40.72]
+13 [HyperFrames,@41.56] [Humanizer,@42.12] [I@43.04 Have@43.10 ADHD@43.18] and@43.62 [Marketing@43.92 Skills.@44.16]
+14 Now@45.51 [don't@45.66 go@46.02 installing@46.12] all@46.52 24,@46.76 because@47.50 that@47.76 just@47.98 [fills@48.10 Claude@48.40 with@48.64 noise.@48.84]
+15 So@50.00 pick@50.16 the@50.36 <one@50.56 row@50.76> that@50.98 matches@51.20 your@51.48 week,@51.66 add@52.22 [one@52.34 plugin@52.58] from@52.82 it.@53.06
+16 And@53.76 before@53.87 you@54.09 do,@54.27 open@54.79 the@55.01 [repo@55.15] and@55.41 see@55.79 what@55.95 it's@56.07 [allowed@56.21 to@56.39 run@56.59] on@56.73 your@56.85 computer.@56.97
+17 Comment@58.18 <plugins@58.41> and@58.73 I'll@59.02 send@59.15 you@59.27 all@59.45 [24@59.70 links.@60.09]

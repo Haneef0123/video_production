@@ -1,0 +1,15 @@
+{
+ "lufs": -14.02,
+ "true_peak_db": -2.27,
+ "sample_peak_db": -2.28,
+ "lra": 5.11,
+ "momentary_max": -9.66,
+ "momentary_max_t": 19.8,
+ "tail_50ms_db": -61.6,
+ "last_480_zero": true,
+ "seconds": 54.4333,
+ "limiter_max_gr_db": 0.09,
+ "output": "/Users/haneefshaikh/Documents/Video_production/reels/script_v12/audio_v14/out/soundtrack.wav",
+ "pass": true,
+ "fails": []
+}

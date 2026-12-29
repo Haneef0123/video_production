@@ -1,0 +1,20 @@
+{
+ "name": "hypit_remotion",
+ "keyword": "HYPIT",
+ "renderer": "remotion",
+ "compositions": {"long": "HypLong", "tight": "HypTight"},
+ "format": "9:16",
+ "size": "1080x1920",
+ "fps": 30,
+ "theme": "reference's product-UI-on-paper: cream grid paper, white window cards, peach highlights, mono micro-labels, selection-style headline",
+ "reference": "/private/var/folders/4r/clhnbykj3vl0xmj0r4shf1y40000gp/T/opencode/uploads/40662443-d12a-40ce-9e3a-fff4fa23d94d/46e4308703bc45b59d942e7682c3834d.mp4",
+ "reference_breakdown": "720x1280, 30 fps, 47.6 s, 0 hard cuts, 17 spoken lines",
+ "cuts": {
+   "long": {"script": "script_long.txt", "words": 117, "voice": "voice/long.wav", "duration_s": 36.9, "bed": "public/hyp/music/bed_long.wav"},
+   "tight": {"script": "script_tight.txt", "words": 91, "voice": "voice/tight.wav", "duration_s": 30.1, "bed": "public/hyp/music/bed_tight.wav"}
+ },
+ "voice": {"engine": "voicestudio", "profile_id": "4aacc994", "name": "Haneef Shaik", "speed": 1.05, "seed": 7, "tight_processing": "silence trim + atempo 1.1"},
+ "music": "owner-supplied Tick Tick Boom (Sage The Gemini), instrumental stem, two-section cut, beat return on the spoken 'HYPIT'",
+ "sfx": "earshot pack (public/hyp/sfx)",
+ "staging_rules": "one card on screen at a time; headline is one spoken line in a fixed band (y 176-520); no element moves more than 40 px so nothing crosses the headline"
+}

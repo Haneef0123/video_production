@@ -1,0 +1,6 @@
+{
+  "id": "v2_bloom",
+  "name": "('{ y: 820, filter: "blur(18px)", opacity: 0.25 }', '{ y: 0, filter: "blur(0px)", opacity: 1, duration: 0.85, ease: "power2.out" }')",
+  "anim": "('{ y: 820, filter: "blur(18px)", opacity: 0.25 }', '{ y: 0, filter: "blur(0px)", opacity: 1, duration: 0.85, ease: "power2.out" }')",
+  "audio": "score-v2_bloom.wav"
+}

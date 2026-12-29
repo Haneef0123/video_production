@@ -1,0 +1,17 @@
+1 Claude,@0.00 I@0.74 don't@0.88 want@0.98 {hackers@1.20} getting@1.58 into@1.82 my@2.10 vibe-coded@2.48 app.@2.92
+2 So@3.78 before@4.00 you@4.38 ship,@4.60 run@5.34 these@5.44 <twelve@5.70> checks.@6.12
+3 Set@7.34 up@7.44 real@7.60 [authentication.@7.96
+4 Hide@9.48 your@9.58 [API@9.78] keys.@10.18
+5 Enforce@11.24 [HTTPS@11.56] everywhere.@12.28
+6 Hash@14.08 every@14.10 password.@14.66
+7 Validate@15.64 forms@16.06 on@16.40 the@16.62 server.@16.74
+8 Escape@17.66 output@17.92 to@18.34 kill@18.58 [XSS.@18.88
+9 Add@20.06 [rate@20.32] limiting.@20.60
+10 Use@21.50 parameterized@21.72 queries.@22.56
+11 Add@23.56 security@23.78 headers.@24.22
+12 Lock@25.38 down@25.42 your@25.68 [admin@25.88] routes.@26.18
+13 Turn@27.06 off@27.26 production@27.48 debug@27.88 mode.@28.22
+14 Scan@28.62 your@29.34 git@29.54 history@29.74 for@30.10 [leaked@30.34 secrets.@30.58
+15 Most@31.82 of@31.90 these@32.06 take@32.22 under@32.40 <ten@32.64> minutes.@32.90
+16 Comment@33.86 <VIBE@33.98>
+17 and@34.32 I'll@34.66 DM@34.88 you@35.04 the@35.24 full@35.38 pre-launch@35.70 checklist.@36.26

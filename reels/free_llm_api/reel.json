@@ -1,0 +1,46 @@
+{
+ "name": "free_llm_api",
+ "keyword": "FREE",
+ "renderer": "remotion",
+ "compositions": {
+  "bed": "FlaBed",
+  "tickticboom": "FlaTTB",
+  "clean": "FlaClean"
+ },
+ "format": "9:16",
+ "size": "1080x1920",
+ "fps": 30,
+ "duration_s": 37.46,
+ "theme": "house paper/UI theme: cream grid paper, white window cards, peach highlights, mono labels",
+ "reference": "/private/var/folders/4r/clhnbykj3vl0xmj0r4shf1y40000gp/T/opencode/uploads/9a48ea59-6f5a-4d9c-8b6f-e8ef5af3ecf8/bec06c5e-7402-49fd-b270-f22f0b42e2ce.mov",
+ "reference_breakdown": "1080x1280? no \u2014 1080x1920, 30 fps, 39.4 s, 126 words, 16 spoken lines, 0 hard cuts",
+ "script": "the reference script, with the two numbers updated to the current README (87 providers, 10B tokens) at the owner's request",
+ "voice": {
+  "engine": "voicestudio",
+  "profile_id": "4aacc994",
+  "name": "Haneef Shaik",
+  "speed": 1.04,
+  "seed": 7,
+  "take": "voice/final.wav",
+  "duration_s": 36.29
+ },
+ "repo": {
+  "owner": "tashfeenahmed",
+  "name": "freellmapi",
+  "stars": 55731,
+  "licence": "MIT",
+  "cmd": "npx freellmapi setup-claude",
+  "readme": {
+   "providers": 87,
+   "endpoints": 1313,
+   "tokens_per_month": 10100000000.0,
+   "checked": "2026-11-21"
+  }
+ },
+ "versions": {
+  "v1_bed": "Mixkit Cat Walk, cut to 37.6 s",
+  "v2_tickticboom": "Tick Tick Boom instrumental from 90.5 s, 37.6 s",
+  "v3_clean": "no music, SFX only (Instagram library)"
+ },
+ "audio": "voice + music (ducked) + click/whoosh per scene + riser into the CTA"
+}

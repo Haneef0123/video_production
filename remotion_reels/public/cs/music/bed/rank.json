@@ -1,0 +1,302 @@
+[
+ {
+  "k": "Tech_House_vibes",
+  "st": 15.6,
+  "bpm": 121.6249999999998,
+  "tdist": 0.28375825370577756,
+  "clap": 0.5969964265823364,
+  "genre": 0.8129814869402591,
+  "mel": 0.9151267072653849,
+  "tags": [
+   "minimal techno",
+   "deep house",
+   "electro funk groove"
+  ],
+  "score": 3.458801214945439
+ },
+ {
+  "k": "Ramp_It_Up",
+  "st": 62.75,
+  "bpm": 120.22499999999988,
+  "tdist": 0.26705537491300874,
+  "clap": 0.5446155071258545,
+  "genre": 0.745742662973738,
+  "mel": 0.9085549780317527,
+  "tags": [
+   "minimal techno",
+   "tech house",
+   "corporate technology background music"
+  ],
+  "score": 2.733180028101306
+ },
+ {
+  "k": "Hazy_After_Hours",
+  "st": 15.6,
+  "bpm": 120.92499999999984,
+  "tdist": 0.2754309864831669,
+  "clap": 0.5372545123100281,
+  "genre": 0.7664124135228254,
+  "mel": 0.8563143387231036,
+  "tags": [
+   "minimal techno",
+   "deep house",
+   "tech house"
+  ],
+  "score": 1.9165297376704808
+ },
+ {
+  "k": "Talent_in_the_Air",
+  "st": 0.25,
+  "bpm": 121.6249999999998,
+  "tdist": 0.28375825370577756,
+  "clap": 0.5120799541473389,
+  "genre": 0.5379834843127791,
+  "mel": 0.9332113714711372,
+  "tags": [
+   "tech house",
+   "minimal techno",
+   "deep house"
+  ],
+  "score": 1.8505942711673051
+ },
+ {
+  "k": "Kraft_Twerk",
+  "st": 36.0,
+  "bpm": 116.8556818181816,
+  "tdist": 0.22604633199966073,
+  "clap": 0.46604183316230774,
+  "genre": 0.6379261214341108,
+  "mel": 0.8898981036005148,
+  "tags": [
+   "minimal techno",
+   "tech house",
+   "corporate technology background music"
+  ],
+  "score": 1.7188463290509453
+ },
+ {
+  "k": "Brainiac",
+  "st": 18.39,
+  "bpm": 116.8556818181816,
+  "tdist": 0.22604633199966073,
+  "clap": 0.5433073043823242,
+  "genre": 0.6843542620538099,
+  "mel": 0.7900266943608498,
+  "tags": [
+   "corporate technology background music",
+   "minimal techno",
+   "ambient pad"
+  ],
+  "score": 1.5586056366615129
+ },
+ {
+  "k": "Deep_Techno_Ambience",
+  "st": 0.0,
+  "bpm": 124.62499999999963,
+  "tdist": 0.31891195332285993,
+  "clap": 0.5135509967803955,
+  "genre": 0.5806063917539998,
+  "mel": 0.9263579493729889,
+  "tags": [
+   "minimal techno",
+   "deep house",
+   "corporate technology background music"
+  ],
+  "score": 1.4438080936174422
+ },
+ {
+  "k": "Shark_Thank",
+  "st": 80.0,
+  "bpm": 89.93879310344802,
+  "tdist": 0.15166612170242033,
+  "clap": 0.5310933589935303,
+  "genre": 0.0734953770889579,
+  "mel": 0.8201469690227365,
+  "tags": [
+   "cinematic epic drums",
+   "corporate technology background music",
+   "minimal techno"
+  ],
+  "score": 1.0877439762806178
+ },
+ {
+  "k": "Better_Times_are_Coming",
+  "st": 0.0,
+  "bpm": 119.55568181818144,
+  "tdist": 0.25900114366845234,
+  "clap": 0.49834054708480835,
+  "genre": 0.3809952813821697,
+  "mel": 0.8821453860393387,
+  "tags": [
+   "corporate technology background music",
+   "EDM festival drop",
+   "minimal techno"
+  ],
+  "score": 0.9117510483847873
+ },
+ {
+  "k": "House_02",
+  "st": 0.0,
+  "bpm": 122.32499999999976,
+  "tdist": 0.2920377314703436,
+  "clap": 0.44602611660957336,
+  "genre": 0.531926576018565,
+  "mel": 0.9203009188003529,
+  "tags": [
+   "minimal techno",
+   "tech house",
+   "corporate technology background music"
+  ],
+  "score": 0.711555682245399
+ },
+ {
+  "k": "Deep_Urban",
+  "st": 15.482,
+  "bpm": 123.82499999999968,
+  "tdist": 0.30962106967171643,
+  "clap": 0.441844642162323,
+  "genre": 0.5678114400341573,
+  "mel": 0.9212900638962619,
+  "tags": [
+   "tech house",
+   "deep house",
+   "minimal techno"
+  ],
+  "score": 0.5410248786205483
+ },
+ {
+  "k": "Rising_Forest",
+  "st": 46.452,
+  "bpm": 123.82499999999968,
+  "tdist": 0.30962106967171643,
+  "clap": 0.45041409134864807,
+  "genre": 0.5041011788742917,
+  "mel": 0.8775252730064528,
+  "tags": [
+   "deep house",
+   "electro funk groove",
+   "EDM festival drop"
+  ],
+  "score": -0.08307483521065741
+ },
+ {
+  "k": "Techno_Fights",
+  "st": 0.0,
+  "bpm": 122.32499999999976,
+  "tdist": 0.2920377314703436,
+  "clap": 0.42879047989845276,
+  "genre": 0.3960927012421921,
+  "mel": 0.8946569220836784,
+  "tags": [
+   "minimal techno",
+   "tech house",
+   "corporate technology background music"
+  ],
+  "score": -0.20824379304532958
+ },
+ {
+  "k": "Cat_Walk",
+  "st": 29.309,
+  "bpm": 128.43124999999975,
+  "tdist": 0.3623147316472826,
+  "clap": 0.3822593688964844,
+  "genre": 0.5243002261289003,
+  "mel": 0.8943786043456238,
+  "tags": [
+   "tech house",
+   "minimal techno",
+   "deep house"
+  ],
+  "score": -1.3692269491934737
+ },
+ {
+  "k": "Epical_Drums_05",
+  "st": 0.5,
+  "bpm": 149.8191176470586,
+  "tdist": 0.4154598208630923,
+  "clap": 0.6076380014419556,
+  "genre": -0.016419808026119295,
+  "mel": 0.831078574312931,
+  "tags": [
+   "cinematic epic drums",
+   "dark cinematic tension",
+   "corporate technology background music"
+  ],
+  "score": -1.4352705014494425
+ },
+ {
+  "k": "Minimal_Emotion",
+  "st": 31.58,
+  "bpm": 127.6312499999998,
+  "tdist": 0.3533000591519534,
+  "clap": 0.41375577449798584,
+  "genre": 0.2195256916940735,
+  "mel": 0.8892775015042741,
+  "tags": [
+   "future bass",
+   "EDM festival drop",
+   "tech house"
+  ],
+  "score": -1.7410495749852337
+ },
+ {
+  "k": "Golden_Storm",
+  "st": 44.25,
+  "bpm": 126.83124999999984,
+  "tdist": 0.3442287041563052,
+  "clap": 0.3767957389354706,
+  "genre": 0.3182804946810986,
+  "mel": 0.8862834908259352,
+  "tags": [
+   "EDM festival drop",
+   "corporate technology background music",
+   "deep house"
+  ],
+  "score": -1.8697618126431417
+ },
+ {
+  "k": "Minimal_Techno_01",
+  "st": 0.0,
+  "bpm": 127.6312499999998,
+  "tdist": 0.3533000591519534,
+  "clap": 0.33795857429504395,
+  "genre": 0.28100051628033657,
+  "mel": 0.9261488746861091,
+  "tags": [
+   "tech house",
+   "minimal techno",
+   "EDM festival drop"
+  ],
+  "score": -2.076703983822509
+ },
+ {
+  "k": "Games_Music",
+  "st": 1.0,
+  "bpm": 139.7124999999999,
+  "tdist": 0.4837795523476629,
+  "clap": 0.48824775218963623,
+  "genre": -0.06919755563339676,
+  "mel": 0.8535115622074876,
+  "tags": [
+   "disco",
+   "cinematic epic drums",
+   "minimal techno"
+  ],
+  "score": -3.7092347069165426
+ },
+ {
+  "k": "Infected_Mushroom_Vibes",
+  "st": 0.0,
+  "bpm": 144.6124999999996,
+  "tdist": 0.4664892901001578,
+  "clap": 0.32407307624816895,
+  "genre": 0.07812938051518317,
+  "mel": 0.8347190838701398,
+  "tags": [
+   "minimal techno",
+   "tech house",
+   "future bass"
+  ],
+  "score": -5.4398747394794995
+ }
+]

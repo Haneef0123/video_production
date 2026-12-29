@@ -1,0 +1,262 @@
+{
+"fps": 30,
+"total": 1340,
+"events": [
+{
+"f": 87.12,
+"kind": "cut",
+"id": "cut2"
+},
+{
+"f": 125.28,
+"kind": "cut",
+"id": "cut3"
+},
+{
+"f": 325.44,
+"kind": "cut",
+"id": "cut4"
+},
+{
+"f": 537.36,
+"kind": "cut",
+"id": "cut5"
+},
+{
+"f": 775.08,
+"kind": "cut",
+"id": "cut6"
+},
+{
+"f": 997.44,
+"kind": "cut",
+"id": "cut7"
+},
+{
+"f": 1147.2,
+"kind": "cut",
+"id": "cut8"
+},
+{
+"f": 343.8,
+"kind": "link",
+"id": "link:01"
+},
+{
+"f": 370.8,
+"kind": "link",
+"id": "link:02"
+},
+{
+"f": 400.2,
+"kind": "link",
+"id": "link:03"
+},
+{
+"f": 485.4,
+"kind": "row",
+"id": "row:transcripts"
+},
+{
+"f": 508.2,
+"kind": "row",
+"id": "row:captions"
+},
+{
+"f": 913.2,
+"kind": "row",
+"id": "idea:01"
+},
+{
+"f": 948.6,
+"kind": "row",
+"id": "idea:03"
+},
+{
+"f": 1127.4,
+"kind": "row",
+"id": "idea:02"
+},
+{
+"f": 249.6,
+"kind": "tick",
+"id": "check:transcript"
+},
+{
+"f": 253.2,
+"kind": "tick",
+"id": "check:caption"
+},
+{
+"f": 18.6,
+"kind": "chip",
+"id": "chip:hook-caption"
+},
+{
+"f": 303.0,
+"kind": "chip",
+"id": "pill:machine"
+},
+{
+"f": 703.2,
+"kind": "chip",
+"id": "pattern:01"
+},
+{
+"f": 715.8,
+"kind": "chip",
+"id": "pattern:02"
+},
+{
+"f": 738.6,
+"kind": "chip",
+"id": "pattern:03"
+},
+{
+"f": 859.8,
+"kind": "chip",
+"id": "common:01"
+},
+{
+"f": 869.4,
+"kind": "chip",
+"id": "common:02"
+},
+{
+"f": 877.2,
+"kind": "chip",
+"id": "common:03"
+},
+{
+"f": 904.8,
+"kind": "chip",
+"id": "ideas:label"
+},
+{
+"f": 1090.2,
+"kind": "chip",
+"id": "line:viral"
+},
+{
+"f": 18.6,
+"kind": "wire",
+"id": "band:hook"
+},
+{
+"f": 60.0,
+"kind": "wire",
+"id": "wire:hook"
+},
+{
+"f": 211.2,
+"kind": "wire",
+"id": "light:with"
+},
+{
+"f": 226.8,
+"kind": "wire",
+"id": "wire:second"
+},
+{
+"f": 613.8,
+"kind": "wire",
+"id": "band:story"
+},
+{
+"f": 636.6,
+"kind": "wire",
+"id": "band:structure"
+},
+{
+"f": 806.4,
+"kind": "wire",
+"id": "tiles:three"
+},
+{
+"f": 450.6,
+"kind": "data",
+"id": "pulling"
+},
+{
+"f": 699.6,
+"kind": "data",
+"id": "pattern:found"
+},
+{
+"f": 841.8,
+"kind": "data",
+"id": "common:panel"
+},
+{
+"f": 9.0,
+"kind": "impact",
+"id": "strike:guessing"
+},
+{
+"f": 166.2,
+"kind": "impact",
+"id": "stamp:x"
+},
+{
+"f": 1063.8,
+"kind": "slam",
+"id": "slam:reverse"
+},
+{
+"f": 1204.8,
+"kind": "key",
+"id": "slam:keyword"
+},
+{
+"f": 106.2,
+"kind": "notify",
+"id": "connect:why"
+},
+{
+"f": 974.4,
+"kind": "notify",
+"id": "ideas:ready"
+},
+{
+"f": 1214.4,
+"kind": "notify",
+"id": "post:comment"
+},
+{
+"f": 109.8,
+"kind": "bell",
+"id": "bell:connect"
+},
+{
+"f": 1224.0,
+"kind": "bell",
+"id": "link:sent"
+},
+{
+"f": 1195.8,
+"kind": "type",
+"id": "type:0"
+},
+{
+"f": 1197.9,
+"kind": "type",
+"id": "type:1"
+},
+{
+"f": 1200.0,
+"kind": "type",
+"id": "type:2"
+},
+{
+"f": 1202.1,
+"kind": "type",
+"id": "type:3"
+},
+{
+"f": 1044.3,
+"kind": "swell",
+"id": "swell:reverse",
+"ends": true
+}
+]
+}

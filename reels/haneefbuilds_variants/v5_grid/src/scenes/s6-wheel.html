@@ -1,0 +1,80 @@
+<template>
+  <style>
+    /*FONTS*/
+    /*BASE*/
+    #wh-bg{background:var(--cobalt);}
+    #wh-deco{position:absolute;left:0;top:0;width:1080px;height:1920px;}
+    #wh-deco .ln{fill:none;stroke:rgba(255,255,255,0.1);stroke-width:2;}
+    #wh-tp{position:absolute;left:60px;top:928px;font-size:64.4px;font-weight:700;letter-spacing:-0.035em;line-height:1;color:#F1EEEC;white-space:nowrap;}
+    #wh-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--orange);margin-left:15px;}
+    #wh-stage{position:absolute;left:330px;top:960px;width:720px;height:0;perspective:1100px;perspective-origin:0% 50%;}
+    #wh-cyl{position:absolute;left:0;top:0;width:720px;height:0;transform-style:preserve-3d;transform:rotateY(-16deg) rotateZ(-3deg);}
+    .wh-it{position:absolute;left:0;top:-34px;height:68px;font-size:62px;letter-spacing:-0.03em;line-height:68px;white-space:nowrap;color:#F1EEEC;backface-visibility:hidden;transform-origin:0% 50%;}
+    .wh-lb{position:absolute;top:300px;font-size:19px;letter-spacing:0.18em;color:rgba(241,238,236,0.8);}
+    .wh-ft{position:absolute;top:1640px;font-size:19px;letter-spacing:0.18em;color:rgba(241,238,236,0.8);opacity:0;}
+    .l{left:62px;} .r{right:62px;}
+  </style>
+  <div id="root" data-composition-id="wheel" data-width="1080" data-height="1920">
+    <div class="tr"><div class="grid"></div><div class="sweep"></div></div>
+    <div id="wh-bg" class="fill" data-layout-allow-occlusion></div>
+    <svg id="wh-deco" viewBox="0 0 1080 1920">
+      <path class="ln" d="M0 960 H1080"/><path class="ln" d="M540 380 V1540"/>
+      <circle class="ln" cx="540" cy="960" r="420"/><circle class="ln" cx="540" cy="960" r="250"/>
+    </svg>
+    <div class="wh-lb l mono" id="wh-l1">Disciplines</div><div class="wh-lb r mono" id="wh-l2">11</div>
+    <div id="wh-tp">to play<span id="wh-dot"></span></div>
+    <div id="wh-stage" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow><div id="wh-cyl">
+      <div class="wh-it" id="wh-i0">Frontend Engineering</div>
+      <div class="wh-it" id="wh-i1">Design Systems</div>
+      <div class="wh-it" id="wh-i2">AI Agents</div>
+      <div class="wh-it" id="wh-i3">React &amp; Next.js</div>
+      <div class="wh-it" id="wh-i4">TypeScript</div>
+      <div class="wh-it" id="wh-i5">Prompt Engineering</div>
+      <div class="wh-it" id="wh-i6">Developer Tooling</div>
+      <div class="wh-it" id="wh-i7">Web Performance</div>
+      <div class="wh-it" id="wh-i8">Automation</div>
+      <div class="wh-it" id="wh-i9">UI Motion</div>
+      <div class="wh-it" id="wh-i10">Accessibility</div>
+    </div></div>
+    <div class="wh-ft l mono" id="wh-f1">haneefbuilds.ai</div><div class="wh-ft r mono" id="wh-f2">03 / 11</div>
+    <!--IG:wh-igl:tl light-->
+    <!--IG:wh-igr:tr light-->
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".tr .grid", { clipPath: "inset(0 0 100% 0)", duration: 0.24, ease: "power2.inOut" }, 0);
+      tl.fromTo(".tr .sweep", { y: 0 }, { y: 1920, opacity: 0, duration: 0.24, ease: "power2.inOut" }, 0);
+      tl.set(".tr", { display: "none" }, 0.45);
+      const N = 11, R = 330, STEP = 17;
+      const items = [...document.querySelectorAll(".wh-it")];
+      const st = { pos: -1.2, hot: 0 };
+      function draw() {
+        items.forEach((el, i) => {
+          let d = i - st.pos;
+          d = ((d % N) + N + N / 2) % N - N / 2;
+          if (Math.abs(d) > 5.5) { el.style.opacity = 0; return; }
+          const y = d * 97;
+          const near = Math.max(0, 1 - Math.abs(d));
+          el.style.transform = `translateY(${y.toFixed(2)}px)`;
+          el.style.opacity = (0.30 + 0.70 * near).toFixed(3);
+          const hot = st.hot * near;
+          el.style.color = hot > 0.5 ? "#F09458" : "#F1EEEC";
+        });
+      }
+      draw();
+      // ease in from an off-axis start, then step one item per beat, then spin and land on 03
+      tl.to(st, { pos: 0, duration: 0.35, ease: "power3.out", onUpdate: draw }, 0);
+      let t = 0.5;
+      for (let p = 1; p <= 7; p++) { tl.to(st, { pos: p, duration: 0.30, ease: "power3.inOut", onUpdate: draw }, t); t += 0.44; }
+      tl.to(st, { pos: 13, duration: 1.10, ease: "power2.inOut", onUpdate: draw }, 3.9);
+      tl.to(st, { hot: 1, duration: 0.01, onUpdate: draw }, 5.1);
+      tl.to(["#wh-f1", "#wh-f2"], { opacity: 1, duration: 0.25 }, 5.15);
+      // handle hops from left to top-right partway through
+      tl.set("#wh-igr", { opacity: 0 }, 0);
+      tl.set("#wh-igl", { opacity: 0 }, 2.9);
+      tl.fromTo("#wh-igr", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 2.95);
+      window.__timelines["wheel"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,249 @@
+{
+ "_doc": "claude_plugins_30: Mixkit \"Cat Walk\" bed + earshot bank SFX. Cues come from words.json/counters.json.",
+ "duration": 62.4,
+ "cues": "audio/cues.json",
+ "samples": {
+  "pop.round": {
+   "file": "audio/sfx/pop_round.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.012
+  },
+  "pop.knock": {
+   "file": "audio/sfx/pop_knock.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.012
+  },
+  "pop.airy": {
+   "file": "audio/sfx/pop_airy.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.012
+  },
+  "pop.deep": {
+   "file": "audio/sfx/pop_deep.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.012
+  },
+  "pop.tock": {
+   "file": "audio/sfx/tock.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.02
+  },
+  "tick.hi": {
+   "file": "audio/sfx/tick_hi.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.008
+  },
+  "tick.lo": {
+   "file": "audio/sfx/tick.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.008
+  },
+  "ui.swish": {
+   "file": "audio/sfx/swish.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.03
+  },
+  "ui.whoosh": {
+   "file": "audio/sfx/whoosh.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.04
+  },
+  "hit.kick": {
+   "file": "audio/sfx/kick.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.012
+  },
+  "hit.sub": {
+   "file": "audio/sfx/sub.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.05
+  },
+  "hit.punch": {
+   "file": "audio/sfx/punch.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.012
+  },
+  "notify.mid": {
+   "file": "audio/sfx/notify.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.012
+  },
+  "lift.riser": {
+   "file": "audio/sfx/riser.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.04
+  },
+  "lift.swell": {
+   "file": "audio/sfx/revswell.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_in": 0.001,
+   "fade_out": 0.05
+  }
+ },
+ "pools": {
+  "cut": [
+   "ui.swish",
+   "ui.whoosh"
+  ],
+  "row": [
+   "pop.round",
+   "pop.knock",
+   "pop.tock",
+   "pop.airy"
+  ],
+  "tick": [
+   "tick.hi",
+   "tick.lo"
+  ],
+  "stamp": [
+   "hit.punch"
+  ],
+  "slam": [
+   "hit.kick",
+   "hit.sub"
+  ],
+  "chip": [
+   "notify.mid"
+  ],
+  "lift": [
+   "lift.riser",
+   "lift.swell"
+  ]
+ },
+ "rules": [
+  {
+   "name": "cut",
+   "match": {
+    "kind": "cut"
+   },
+   "pool": "cut",
+   "mode": "cycle",
+   "gain_db": -24.0,
+   "pitch": [
+    -1.0,
+    1.0
+   ],
+   "align": "peak"
+  },
+  {
+   "name": "row",
+   "match": {
+    "kind": "row"
+   },
+   "pool": "row",
+   "mode": "cycle",
+   "gain_db": -21.0,
+   "pitch": [
+    -1.0,
+    1.0
+   ],
+   "align": "attack"
+  },
+  {
+   "name": "tick",
+   "match": {
+    "kind": "tick"
+   },
+   "pool": "tick",
+   "mode": "cycle",
+   "gain_db": -22.0,
+   "align": "attack"
+  },
+  {
+   "name": "stamp",
+   "match": {
+    "kind": "stamp"
+   },
+   "pool": "stamp",
+   "mode": "fixed",
+   "gain_db": -15.0,
+   "align": "peak"
+  },
+  {
+   "name": "slam",
+   "match": {
+    "kind": "slam"
+   },
+   "pool": "slam",
+   "mode": "cycle",
+   "gain_db": -15.0,
+   "align": "peak"
+  },
+  {
+   "name": "chip",
+   "match": {
+    "kind": "chip"
+   },
+   "pool": "chip",
+   "mode": "fixed",
+   "gain_db": -22.0,
+   "align": "attack"
+  },
+  {
+   "name": "lift",
+   "match": {
+    "kind": "lift"
+   },
+   "pool": "lift",
+   "mode": "fixed",
+   "gain_db": -24.0,
+   "align": "attack"
+  }
+ ],
+ "music": {
+  "file": "audio/music/bed.wav",
+  "src_bpm": 129.49,
+  "target_bpm": 129.49,
+  "stretch": "none",
+  "segments": [
+   {
+    "src_from": 0.0,
+    "src_to": 62.4,
+    "at": 0.0,
+    "fade_in": 0.005,
+    "fade_out": 0.02
+   }
+  ]
+ },
+ "buses": {
+  "music": {
+   "gain_db": 0.0
+  },
+  "sfx": {
+   "gain_db": 16.0
+  }
+ },
+ "master": {
+  "lufs": -14.0,
+  "ceiling": 0.77
+ }
+}

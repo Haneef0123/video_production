@@ -1,0 +1,662 @@
+[
+{
+"w": "Twenty-four",
+"start": 0.36,
+"end": 0.8,
+"phrase": 0
+},
+{
+"w": "plugins",
+"start": 0.8,
+"end": 1.1,
+"phrase": 0
+},
+{
+"w": "that",
+"start": 1.1,
+"end": 1.36,
+"phrase": 0
+},
+{
+"w": "replace",
+"start": 1.36,
+"end": 1.64,
+"phrase": 0
+},
+{
+"w": "a",
+"start": 1.64,
+"end": 1.86,
+"phrase": 0
+},
+{
+"w": "two",
+"start": 1.86,
+"end": 2.0,
+"phrase": 0
+},
+{
+"w": "thousand",
+"start": 2.0,
+"end": 2.26,
+"phrase": 0
+},
+{
+"w": "dollar",
+"start": 2.26,
+"end": 2.54,
+"phrase": 0
+},
+{
+"w": "a",
+"start": 2.54,
+"end": 2.7,
+"phrase": 0
+},
+{
+"w": "month",
+"start": 2.7,
+"end": 2.76,
+"phrase": 0
+},
+{
+"w": "hire.",
+"start": 2.76,
+"end": 3.1,
+"phrase": 0
+},
+{
+"w": "Sorted",
+"start": 3.727,
+"end": 3.983,
+"phrase": 1
+},
+{
+"w": "by",
+"start": 3.983,
+"end": 4.143,
+"phrase": 1
+},
+{
+"w": "the",
+"start": 4.143,
+"end": 4.283,
+"phrase": 1
+},
+{
+"w": "job",
+"start": 4.283,
+"end": 4.443,
+"phrase": 1
+},
+{
+"w": "they",
+"start": 4.443,
+"end": 4.603,
+"phrase": 1
+},
+{
+"w": "do,",
+"start": 4.603,
+"end": 4.883,
+"phrase": 1
+},
+{
+"w": "so",
+"start": 5.043,
+"end": 5.263,
+"phrase": 1
+},
+{
+"w": "you",
+"start": 5.263,
+"end": 5.383,
+"phrase": 1
+},
+{
+"w": "only",
+"start": 5.383,
+"end": 5.603,
+"phrase": 1
+},
+{
+"w": "have",
+"start": 5.603,
+"end": 5.803,
+"phrase": 1
+},
+{
+"w": "to",
+"start": 5.803,
+"end": 5.943,
+"phrase": 1
+},
+{
+"w": "read",
+"start": 5.943,
+"end": 6.043,
+"phrase": 1
+},
+{
+"w": "one",
+"start": 6.043,
+"end": 6.303,
+"phrase": 1
+},
+{
+"w": "row.",
+"start": 6.303,
+"end": 6.563,
+"phrase": 1
+},
+{
+"w": "If",
+"start": 7.326,
+"end": 7.426,
+"phrase": 2
+},
+{
+"w": "you",
+"start": 7.426,
+"end": 7.526,
+"phrase": 2
+},
+{
+"w": "write",
+"start": 7.526,
+"end": 7.726,
+"phrase": 2
+},
+{
+"w": "code:",
+"start": 7.726,
+"end": 8.046,
+"phrase": 2
+},
+{
+"w": "Superpowers,",
+"start": 8.346,
+"end": 8.906,
+"phrase": 2
+},
+{
+"w": "Matt",
+"start": 9.386,
+"end": 9.506,
+"phrase": 2
+},
+{
+"w": "Pocock",
+"start": 9.506,
+"end": 9.886,
+"phrase": 2
+},
+{
+"w": "skills,",
+"start": 9.886,
+"end": 10.166,
+"phrase": 2
+},
+{
+"w": "ECC,",
+"start": 10.786,
+"end": 11.586,
+"phrase": 2
+},
+{
+"w": "Karpathy",
+"start": 12.186,
+"end": 12.446,
+"phrase": 2
+},
+{
+"w": "skills,",
+"start": 12.446,
+"end": 12.726,
+"phrase": 2
+},
+{
+"w": "Ponytail,",
+"start": 13.206,
+"end": 13.586,
+"phrase": 2
+},
+{
+"w": "and",
+"start": 14.146,
+"end": 14.246,
+"phrase": 2
+},
+{
+"w": "Agent",
+"start": 14.246,
+"end": 14.586,
+"phrase": 2
+},
+{
+"w": "skills.",
+"start": 14.586,
+"end": 14.966,
+"phrase": 2
+},
+{
+"w": "If",
+"start": 15.75,
+"end": 15.846,
+"phrase": 3
+},
+{
+"w": "you",
+"start": 15.846,
+"end": 16.006,
+"phrase": 3
+},
+{
+"w": "research:",
+"start": 16.006,
+"end": 16.466,
+"phrase": 3
+},
+{
+"w": "Graphify,",
+"start": 16.466,
+"end": 17.306,
+"phrase": 3
+},
+{
+"w": "Agent",
+"start": 17.506,
+"end": 17.806,
+"phrase": 3
+},
+{
+"w": "Reach,",
+"start": 17.806,
+"end": 18.126,
+"phrase": 3
+},
+{
+"w": "Understand",
+"start": 18.586,
+"end": 18.966,
+"phrase": 3
+},
+{
+"w": "Anything,",
+"start": 18.966,
+"end": 19.646,
+"phrase": 3
+},
+{
+"w": "Last",
+"start": 20.146,
+"end": 20.206,
+"phrase": 3
+},
+{
+"w": "30",
+"start": 20.206,
+"end": 20.486,
+"phrase": 3
+},
+{
+"w": "Days,",
+"start": 20.486,
+"end": 20.746,
+"phrase": 3
+},
+{
+"w": "Career",
+"start": 21.086,
+"end": 21.266,
+"phrase": 3
+},
+{
+"w": "Ops,",
+"start": 21.266,
+"end": 21.566,
+"phrase": 3
+},
+{
+"w": "and",
+"start": 21.846,
+"end": 21.886,
+"phrase": 3
+},
+{
+"w": "REA.",
+"start": 21.886,
+"end": 22.426,
+"phrase": 3
+},
+{
+"w": "For",
+"start": 22.963,
+"end": 23.075,
+"phrase": 4
+},
+{
+"w": "design:",
+"start": 23.075,
+"end": 23.435,
+"phrase": 4
+},
+{
+"w": "UI/UX",
+"start": 23.435,
+"end": 24.355,
+"phrase": 4
+},
+{
+"w": "Pro",
+"start": 24.355,
+"end": 24.775,
+"phrase": 4
+},
+{
+"w": "Max,",
+"start": 24.775,
+"end": 25.295,
+"phrase": 4
+},
+{
+"w": "Taste,",
+"start": 25.735,
+"end": 25.815,
+"phrase": 4
+},
+{
+"w": "Archify,",
+"start": 26.195,
+"end": 26.495,
+"phrase": 4
+},
+{
+"w": "Impeccable,",
+"start": 26.875,
+"end": 27.335,
+"phrase": 4
+},
+{
+"w": "PPT",
+"start": 27.735,
+"end": 27.995,
+"phrase": 4
+},
+{
+"w": "Master,",
+"start": 27.995,
+"end": 28.275,
+"phrase": 4
+},
+{
+"w": "and",
+"start": 28.775,
+"end": 28.815,
+"phrase": 4
+},
+{
+"w": "Diagram",
+"start": 28.815,
+"end": 29.195,
+"phrase": 4
+},
+{
+"w": "Design.",
+"start": 29.195,
+"end": 29.555,
+"phrase": 4
+},
+{
+"w": "For",
+"start": 30.302,
+"end": 30.49,
+"phrase": 5
+},
+{
+"w": "writing",
+"start": 30.49,
+"end": 30.75,
+"phrase": 5
+},
+{
+"w": "and",
+"start": 30.75,
+"end": 31.07,
+"phrase": 5
+},
+{
+"w": "video:",
+"start": 31.07,
+"end": 31.31,
+"phrase": 5
+},
+{
+"w": "Skills",
+"start": 31.31,
+"end": 31.81,
+"phrase": 5
+},
+{
+"w": "by",
+"start": 31.81,
+"end": 32.25,
+"phrase": 5
+},
+{
+"w": "Anthropic,",
+"start": 32.25,
+"end": 32.87,
+"phrase": 5
+},
+{
+"w": "OpenMontage,",
+"start": 32.95,
+"end": 33.71,
+"phrase": 5
+},
+{
+"w": "HyperFrames,",
+"start": 33.97,
+"end": 34.39,
+"phrase": 5
+},
+{
+"w": "Humanizer,",
+"start": 34.67,
+"end": 35.11,
+"phrase": 5
+},
+{
+"w": "I",
+"start": 35.57,
+"end": 35.65,
+"phrase": 5
+},
+{
+"w": "Have",
+"start": 35.65,
+"end": 35.79,
+"phrase": 5
+},
+{
+"w": "ADHD,",
+"start": 35.79,
+"end": 36.23,
+"phrase": 5
+},
+{
+"w": "and",
+"start": 36.73,
+"end": 36.79,
+"phrase": 5
+},
+{
+"w": "Marketing",
+"start": 36.79,
+"end": 37.07,
+"phrase": 5
+},
+{
+"w": "Skills.",
+"start": 37.07,
+"end": 37.37,
+"phrase": 5
+},
+{
+"w": "Don't",
+"start": 38.315,
+"end": 38.695,
+"phrase": 6
+},
+{
+"w": "install",
+"start": 38.695,
+"end": 38.815,
+"phrase": 6
+},
+{
+"w": "all",
+"start": 38.815,
+"end": 39.135,
+"phrase": 6
+},
+{
+"w": "twenty-four",
+"start": 39.135,
+"end": 39.615,
+"phrase": 6
+},
+{
+"w": "of",
+"start": 39.615,
+"end": 39.715,
+"phrase": 6
+},
+{
+"w": "them.",
+"start": 39.715,
+"end": 39.875,
+"phrase": 6
+},
+{
+"w": "Pick",
+"start": 40.453,
+"end": 40.577,
+"phrase": 7
+},
+{
+"w": "one",
+"start": 40.577,
+"end": 40.797,
+"phrase": 7
+},
+{
+"w": "row,",
+"start": 40.797,
+"end": 41.057,
+"phrase": 7
+},
+{
+"w": "take",
+"start": 41.377,
+"end": 41.537,
+"phrase": 7
+},
+{
+"w": "one",
+"start": 41.537,
+"end": 41.777,
+"phrase": 7
+},
+{
+"w": "plugin,",
+"start": 41.777,
+"end": 42.057,
+"phrase": 7
+},
+{
+"w": "and",
+"start": 42.457,
+"end": 42.617,
+"phrase": 7
+},
+{
+"w": "read",
+"start": 42.617,
+"end": 42.797,
+"phrase": 7
+},
+{
+"w": "what",
+"start": 42.797,
+"end": 42.977,
+"phrase": 7
+},
+{
+"w": "it",
+"start": 42.977,
+"end": 43.077,
+"phrase": 7
+},
+{
+"w": "runs.",
+"start": 43.077,
+"end": 43.337,
+"phrase": 7
+},
+{
+"w": "Comment",
+"start": 44.233,
+"end": 44.485,
+"phrase": 8
+},
+{
+"w": "plugins",
+"start": 44.485,
+"end": 44.825,
+"phrase": 8
+},
+{
+"w": "and",
+"start": 44.825,
+"end": 45.205,
+"phrase": 8
+},
+{
+"w": "I'll",
+"start": 45.205,
+"end": 45.325,
+"phrase": 8
+},
+{
+"w": "send",
+"start": 45.325,
+"end": 45.465,
+"phrase": 8
+},
+{
+"w": "you",
+"start": 45.465,
+"end": 45.625,
+"phrase": 8
+},
+{
+"w": "all",
+"start": 45.625,
+"end": 45.845,
+"phrase": 8
+},
+{
+"w": "twenty-four",
+"start": 45.845,
+"end": 46.285,
+"phrase": 8
+},
+{
+"w": "links.",
+"start": 46.285,
+"end": 46.545,
+"phrase": 8
+}
+]

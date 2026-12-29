@@ -1,0 +1,8 @@
+{
+ "engine": "elevenlabs",
+ "voice": "Chris (iP95p4xoKVk53GoZ742B)",
+ "model": "eleven_v4",
+ "atempo": 1.0,
+ "duration": 38.795,
+ "cues": 9
+}

@@ -1,0 +1,15 @@
+This GitHub repo hit almost 31,000 stars.
+And it clones viral videos with AI agents.
+It's called Hypit.
+Step one, find a reel that's already working.
+Step two, give it to your coding agent.
+Like Claude Code or Codex.
+It doesn't just copy the script.
+It rebuilds the whole format.
+Captions, B-roll, effects, all timed to the words.
+Step three, swap what you want.
+A new host, a new hook, a new product, even a new language.
+Then ship 100 variants from one workflow.
+It's free, with no seat pricing and no watermark.
+You only pay for the AI models you choose.
+Install it with one command, comment HYPIT, and I'll send you the link.

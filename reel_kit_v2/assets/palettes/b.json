@@ -1,0 +1,104 @@
+{
+ "label": "wood and felt",
+ "bank": {
+  "pop_0": {
+   "id": "fit/pop/mouth_plop"
+  },
+  "pop_1": {
+   "id": "knock/wood"
+  },
+  "pop_2": {
+   "id": "fit/pop/lip_pop"
+  },
+  "pop_3": {
+   "id": "knock/plastic"
+  },
+  "tock": {
+   "id": "knock/wood"
+  },
+  "tick": {
+   "id": "fit/tick/domino"
+  },
+  "tick_hi": {
+   "id": "knock/desk"
+  },
+  "click": {
+   "id": "pro_tap/knock"
+  },
+  "click_soft": {
+   "id": "pro_tap/soft"
+  },
+  "snap": {
+   "id": "fit/snap/switch_flip"
+  },
+  "revswell": {
+   "id": "reverse_swell/short"
+  },
+  "whoosh": {
+   "id": "whoosh_big/thump"
+  },
+  "riser": {
+   "id": "pro_riser/roll"
+  },
+  "zip": {
+   "id": "downlifter/tape"
+  },
+  "swish": {
+   "id": "swish/cane"
+  },
+  "key_0": {
+   "id": "fit/key/medium"
+  },
+  "key_1": {
+   "id": "fit/key/thock"
+  },
+  "key_2": {
+   "id": "fit/key/lubed"
+  },
+  "key_3": {
+   "id": "fit/key.space/thock_space"
+  },
+  "bell_0": {
+   "id": "mallet/marimba",
+   "pitch": "E4"
+  },
+  "bell_1": {
+   "id": "mallet/marimba",
+   "pitch": "G4"
+  },
+  "bell_2": {
+   "id": "mallet/pluck",
+   "pitch": "B4"
+  },
+  "bell_3": {
+   "id": "mallet/marimba",
+   "pitch": "D5"
+  },
+  "bell_4": {
+   "id": "mallet/pluck",
+   "pitch": "E5"
+  },
+  "bell_5": {
+   "id": "mallet/flourish",
+   "pitch": "E4"
+  },
+  "kick": {
+   "id": "cut_hit/kick",
+   "pitch": "E1"
+  },
+  "punch": {
+   "id": "fit/hit/bamboo_tok"
+  },
+  "sub": {
+   "id": "cut_hit/rumble",
+   "pitch": "E1"
+  },
+  "notify": {
+   "id": "notify/mid_wood"
+  },
+  "final": {
+   "id": "mallet/pluck",
+   "pitch": "E4"
+  }
+ }
+}

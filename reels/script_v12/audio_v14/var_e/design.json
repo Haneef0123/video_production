@@ -1,0 +1,605 @@
+{
+ "duration": 54.4333,
+ "cues": "audio_v14/var_e/cues.json",
+ "samples": {
+  "pop.0": {
+   "file": "audio_v14/var_e/sfx/pop_0.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.012
+  },
+  "pop.1": {
+   "file": "audio_v14/var_e/sfx/pop_1.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.012
+  },
+  "pop.2": {
+   "file": "audio_v14/var_e/sfx/pop_2.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.012
+  },
+  "pop.3": {
+   "file": "audio_v14/var_e/sfx/pop_3.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.012
+  },
+  "tock": {
+   "file": "audio_v14/var_e/sfx/tock.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.015
+  },
+  "tick": {
+   "file": "audio_v14/var_e/sfx/tick.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.01
+  },
+  "tick_hi": {
+   "file": "audio_v14/var_e/sfx/tick_hi.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.01
+  },
+  "click": {
+   "file": "audio_v14/var_e/sfx/click.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.008
+  },
+  "click_soft": {
+   "file": "audio_v14/var_e/sfx/click_soft.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.008
+  },
+  "key.0": {
+   "file": "audio_v14/var_e/sfx/key_0.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.02
+  },
+  "key.1": {
+   "file": "audio_v14/var_e/sfx/key_1.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.02
+  },
+  "key.2": {
+   "file": "audio_v14/var_e/sfx/key_2.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.02
+  },
+  "key.3": {
+   "file": "audio_v14/var_e/sfx/key_3.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.02
+  },
+  "run": {
+   "file": "audio_v14/var_e/sfx/typerun.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "bell.0": {
+   "file": "audio_v14/var_e/sfx/bell_0.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "bell.1": {
+   "file": "audio_v14/var_e/sfx/bell_1.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "bell.2": {
+   "file": "audio_v14/var_e/sfx/bell_2.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "bell.3": {
+   "file": "audio_v14/var_e/sfx/bell_3.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "bell.4": {
+   "file": "audio_v14/var_e/sfx/bell_4.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "bell.5": {
+   "file": "audio_v14/var_e/sfx/bell_5.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "kick": {
+   "file": "audio_v14/var_e/sfx/kick.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.06
+  },
+  "punch": {
+   "file": "audio_v14/var_e/sfx/punch.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.06
+  },
+  "sub": {
+   "file": "audio_v14/var_e/sfx/sub.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.08
+  },
+  "snap": {
+   "file": "audio_v14/var_e/sfx/snap.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.02
+  },
+  "revswell": {
+   "file": "audio_v14/var_e/sfx/revswell.wav",
+   "mono": false,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "whoosh": {
+   "file": "audio_v14/var_e/sfx/whoosh.wav",
+   "mono": false,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "riser": {
+   "file": "audio_v14/var_e/sfx/riser.wav",
+   "mono": false,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "zip": {
+   "file": "audio_v14/var_e/sfx/zip.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.03
+  },
+  "notify": {
+   "file": "audio_v14/var_e/sfx/notify.wav",
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "swish": {
+   "file": "audio_v14/var_e/sfx/swish.wav",
+   "mono": false,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  },
+  "final": {
+   "file": "audio_v14/var_e/sfx/final.wav",
+   "end": 2.05,
+   "mono": true,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.6
+  },
+  "pops_paper": {
+   "file": "audio_v14/var_e/sfx/paper.wav",
+   "mono": false,
+   "norm_peak_db": -6.0,
+   "fade_out": 0.05
+  }
+ },
+ "pools": {
+  "pop": [
+   "pop.0",
+   "pop.1",
+   "pop.2",
+   "pop.3"
+  ],
+  "pop.soft": [
+   "pop.1",
+   "pop.2"
+  ],
+  "key": [
+   "key.0",
+   "key.1",
+   "key.2",
+   "key.3"
+  ],
+  "formula": [
+   "bell.0",
+   "bell.1",
+   "bell.2",
+   "bell.3"
+  ],
+  "ui.paper": [
+   "pops_paper"
+  ],
+  "ui.airy": [
+   "pop.2"
+  ],
+  "ui.bell0": [
+   "bell.0"
+  ],
+  "ui.rev": [
+   "revswell"
+  ],
+  "ui.click": [
+   "click"
+  ],
+  "ui.notify": [
+   "notify"
+  ],
+  "ui.kick": [
+   "kick"
+  ],
+  "ui.punch": [
+   "punch"
+  ],
+  "ui.bell2": [
+   "bell.2"
+  ],
+  "ui.snap": [
+   "snap"
+  ],
+  "ui.sub": [
+   "sub"
+  ],
+  "ui.bell4": [
+   "bell.4"
+  ],
+  "ui.tick": [
+   "tick"
+  ],
+  "ui.riser": [
+   "riser"
+  ],
+  "ui.bell5": [
+   "bell.5"
+  ],
+  "ui.run": [
+   "run"
+  ],
+  "ui.bell1": [
+   "bell.1"
+  ],
+  "ui.zip": [
+   "zip"
+  ],
+  "ui.swish": [
+   "swish"
+  ],
+  "ui.final": [
+   "final"
+  ]
+ },
+ "rules": [
+  {
+   "name": "hook.pop",
+   "match": {
+    "kind": "hook"
+   },
+   "pool": "pop.soft",
+   "mode": "cycle",
+   "gain_db": -19.0,
+   "pitch_ramp": [
+    0.0,
+    1.5
+   ],
+   "pan": 0.0
+  },
+  {
+   "name": "hook.paper",
+   "match": {
+    "kind": "paper"
+   },
+   "pool": "ui.paper",
+   "align": "peak",
+   "gain_db": -19.0
+  },
+  {
+   "name": "card.pop",
+   "match": {
+    "kind": "card"
+   },
+   "pool": "ui.airy",
+   "gain_db": -18.0
+  },
+  {
+   "name": "card.ding",
+   "match": {
+    "kind": "ai_ding"
+   },
+   "pool": "ui.bell0",
+   "gain_db": -19.0
+  },
+  {
+   "name": "reel.pop",
+   "match": {
+    "kind": "reel"
+   },
+   "pool": "pop",
+   "mode": "cycle",
+   "gain_db": -19.0,
+   "jitter_db": 1.0,
+   "pitch": [
+    0,
+    2.0
+   ],
+   "pitch_ramp": [
+    0.0,
+    2.0
+   ],
+   "pan": 0.0
+  },
+  {
+   "name": "turn.swell",
+   "match": {
+    "kind": "drop_swell"
+   },
+   "pool": "ui.rev",
+   "align": "end",
+   "offset": -0.02,
+   "gain_db": -21.0
+  },
+  {
+   "name": "ui.click",
+   "match": {
+    "kind": "click"
+   },
+   "pool": "ui.click",
+   "gain_db": -15.0
+  },
+  {
+   "name": "ui.chip",
+   "match": {
+    "kind": "chip"
+   },
+   "pool": "ui.notify",
+   "gain_db": -19.0
+  },
+  {
+   "name": "ui.swell",
+   "match": {
+    "kind": "swell"
+   },
+   "pool": "ui.rev",
+   "align": "end",
+   "offset": -0.01,
+   "gain_db": -21.0
+  },
+  {
+   "name": "key.type",
+   "match": {
+    "kind": "key"
+   },
+   "pool": "key",
+   "mode": "cycle",
+   "gain_db": -18.0,
+   "jitter_db": 1.5,
+   "pitch": [
+    -0.5,
+    0.5
+   ],
+   "pan": 0.0
+  },
+  {
+   "name": "hit.boom.kick",
+   "match": {
+    "kind": "boom"
+   },
+   "pool": "ui.kick",
+   "gain_db": -13.0
+  },
+  {
+   "name": "hit.boom.punch",
+   "match": {
+    "kind": "boom"
+   },
+   "pool": "ui.punch",
+   "gain_db": -13.0
+  },
+  {
+   "name": "transcript.up",
+   "match": {
+    "kind": "transcript"
+   },
+   "pool": "ui.bell2",
+   "gain_db": -17.0
+  },
+  {
+   "name": "secret.snap",
+   "match": {
+    "kind": "secret"
+   },
+   "pool": "ui.snap",
+   "gain_db": -13.0
+  },
+  {
+   "name": "secret.swell",
+   "match": {
+    "kind": "secret"
+   },
+   "pool": "ui.rev",
+   "align": "end",
+   "offset": -0.01,
+   "gain_db": -17.0
+  },
+  {
+   "name": "lock.sub",
+   "match": {
+    "kind": "lock"
+   },
+   "pool": "ui.sub",
+   "gain_db": -14.0
+  },
+  {
+   "name": "lock.bell",
+   "match": {
+    "kind": "lock"
+   },
+   "pool": "ui.bell4",
+   "gain_db": -16.0
+  },
+  {
+   "name": "count.tick",
+   "match": {
+    "kind": "tick"
+   },
+   "pool": "ui.tick",
+   "gain_db": -19.0,
+   "pitch_ramp": [
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "name": "four.riser",
+   "match": {
+    "kind": "riser"
+   },
+   "pool": "ui.riser",
+   "align": "end",
+   "offset": -0.02,
+   "gain_db": -18.0
+  },
+  {
+   "name": "four.formula",
+   "match": {
+    "kind": "formula"
+   },
+   "pool": "formula",
+   "mode": "cycle",
+   "gain_db": -17.0,
+   "jitter_db": 0.5
+  },
+  {
+   "name": "four.engaging",
+   "match": {
+    "kind": "engaging"
+   },
+   "pool": "ui.bell5",
+   "gain_db": -18.0
+  },
+  {
+   "name": "five.run",
+   "match": {
+    "kind": "typerun"
+   },
+   "pool": "ui.run",
+   "gain_db": -20.0,
+   "qa_ok": "typing run: the peak sits mid-run by design, the run starts on the cue"
+  },
+  {
+   "name": "five.rewritten",
+   "match": {
+    "kind": "rewritten"
+   },
+   "pool": "ui.bell1",
+   "gain_db": -18.0
+  },
+  {
+   "name": "six.nope",
+   "match": {
+    "kind": "nope"
+   },
+   "pool": "ui.zip",
+   "gain_db": -15.0
+  },
+  {
+   "name": "six.proven",
+   "match": {
+    "kind": "proven"
+   },
+   "pool": "ui.bell5",
+   "gain_db": -16.0
+  },
+  {
+   "name": "cta.swell",
+   "match": {
+    "kind": "cta_swell"
+   },
+   "pool": "ui.rev",
+   "align": "end",
+   "offset": -0.02,
+   "gain_db": -17.0
+  },
+  {
+   "name": "cta.comment",
+   "match": {
+    "kind": "comment"
+   },
+   "pool": "ui.punch",
+   "gain_db": -11.0
+  },
+  {
+   "name": "cta.slam",
+   "match": {
+    "kind": "slam"
+   },
+   "pool": "ui.swish",
+   "align": "peak",
+   "gain_db": -15.0
+  },
+  {
+   "name": "cta.send",
+   "match": {
+    "kind": "send"
+   },
+   "pool": "ui.notify",
+   "gain_db": -14.0
+  },
+  {
+   "name": "cta.dm",
+   "match": {
+    "kind": "dm"
+   },
+   "pool": "ui.bell4",
+   "gain_db": -16.0
+  },
+  {
+   "name": "end.resolve",
+   "match": {
+    "kind": "final"
+   },
+   "pool": "ui.final",
+   "gain_db": -13.0
+  }
+ ],
+ "music": {
+  "file": "audio_v14/var_e/music/bed.wav",
+  "src_bpm": 120,
+  "target_bpm": 120,
+  "stretch": "none",
+  "gain_db": 0.0,
+  "segments": [
+   {
+    "src_from": 0.0,
+    "src_to": 54.433,
+    "at": 0.0,
+    "fade_in": 0.005,
+    "fade_out": 0.02,
+    "qa_ok": "transients inside the licensed track, not splices"
+   }
+  ]
+ },
+ "buses": {
+  "music": {
+   "gain_db": 0.0
+  },
+  "sfx": {
+   "gain_db": 16.0
+  }
+ },
+ "master": {
+  "lufs": -14.0,
+  "ceiling": 0.77
+ }
+}

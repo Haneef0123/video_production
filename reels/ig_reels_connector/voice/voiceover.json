@@ -1,0 +1,10 @@
+{
+ "audio": "reels/ig_reels_connector/public/voiceover.mp3",
+ "srt": "reels/ig_reels_connector/public/voiceover.srt",
+ "duration": 42.702,
+ "cues": 9,
+ "voice": "ElevenLabs Chris",
+ "model": "eleven_multilingual_v2",
+ "pace": "natural",
+ "pauses": "natural"
+}

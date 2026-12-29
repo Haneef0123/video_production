@@ -1,0 +1,47 @@
+[
+ {
+  "var": "a",
+  "track": "Cat Walk",
+  "palette": "crisp tech",
+  "lufs": -14.01,
+  "file": "/Users/haneefshaikh/Documents/Video_production/reels/script_v12/reel_ig_v16a.mp4",
+  "edit": {
+   "src_from": 20.039,
+   "drop": 29.309,
+   "groove_bars": 16,
+   "lift_at": 38.924,
+   "lift_src": 88.619,
+   "bed_s": 54.43
+  }
+ },
+ {
+  "var": "b",
+  "track": "Deep Urban",
+  "palette": "wood and felt",
+  "lufs": -14.01,
+  "file": "/Users/haneefshaikh/Documents/Video_production/reels/script_v12/reel_ig_v16b.mp4",
+  "edit": {
+   "src_from": 6.212,
+   "drop": 15.482,
+   "groove_bars": 15,
+   "lift_at": 38.538,
+   "lift_src": 62.31,
+   "bed_s": 54.43
+  }
+ },
+ {
+  "var": "c",
+  "track": "Golden Storm",
+  "palette": "digital glitch",
+  "lufs": -14.01,
+  "file": "/Users/haneefshaikh/Documents/Video_production/reels/script_v12/reel_ig_v16c.mp4",
+  "edit": {
+   "src_from": 5.852,
+   "drop": 15.122,
+   "groove_bars": 8,
+   "lift_at": 24.131,
+   "lift_src": 44.58,
+   "bed_s": 54.43
+  }
+ }
+]

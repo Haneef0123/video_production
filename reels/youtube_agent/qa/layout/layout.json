@@ -1,0 +1,66 @@
+{
+ "page": "/Users/haneefshaikh/Documents/Video_production/reels/youtube_agent/build/index.html",
+ "shots": [
+  {
+   "i": 0,
+   "from": 0,
+   "to": 2.63,
+   "checks": {}
+  },
+  {
+   "i": 1,
+   "from": 2.63,
+   "to": 8.8,
+   "checks": {}
+  },
+  {
+   "i": 2,
+   "from": 8.8,
+   "to": 12.26,
+   "checks": {}
+  },
+  {
+   "i": 3,
+   "from": 12.26,
+   "to": 14.38,
+   "checks": {}
+  },
+  {
+   "i": 4,
+   "from": 14.38,
+   "to": 15.99,
+   "checks": {}
+  },
+  {
+   "i": 5,
+   "from": 15.99,
+   "to": 19.65,
+   "checks": {}
+  },
+  {
+   "i": 6,
+   "from": 19.65,
+   "to": 22.19,
+   "checks": {}
+  },
+  {
+   "i": 7,
+   "from": 22.19,
+   "to": 29.46,
+   "checks": {}
+  },
+  {
+   "i": 8,
+   "from": 29.46,
+   "to": 35.82,
+   "checks": {}
+  },
+  {
+   "i": 9,
+   "from": 35.82,
+   "to": 99,
+   "checks": {}
+  }
+ ],
+ "failures": 0
+}

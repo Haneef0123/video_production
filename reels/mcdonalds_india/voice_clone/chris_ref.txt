@@ -1,0 +1,1 @@
+Claude, I don't want hackers getting into my vibe-coded app. So before you ship, run these twelve checks. Set up real authentication. Hide your API keys.

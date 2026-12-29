@@ -1,0 +1,102 @@
+<template>
+  <style>
+    @font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-300-normal.woff2") format("woff2");font-weight:300;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;}
+@font-face{font-family:"HB Sans";src:url("assets/fonts/inter-tight-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;}
+@font-face{font-family:"HB Mono";src:url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;}
+@font-face{font-family:"HB Mono";src:url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+@font-face{font-family:"HB Cond";src:url("assets/fonts/oswald-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;}
+    
+#root{position:absolute;inset:0;overflow:hidden;font-family:"HB Sans",sans-serif;
+  --paper:#E4E0DE;--ink:#141519;--cobalt:#0B5FA3;--navy:#0B2A5C;--orange:#F09458;--night:#0B0C10;--sand:#F3D3A5;}
+#root *{box-sizing:border-box;}
+.fill{position:absolute;left:0;top:0;width:1080px;height:1920px;}
+.ch{display:none;}
+.cur{display:inline-block;width:0.045em;height:0.78em;background:var(--orange);margin-left:0.04em;vertical-align:-0.04em;}
+.lt{font-weight:400;} .bd{font-weight:700;}
+.mono{font-family:"HB Mono",monospace;font-weight:500;text-transform:uppercase;}
+.wm{font-family:"HB Sans";white-space:nowrap;letter-spacing:-0.035em;line-height:1;}
+.wm .a{font-weight:400;} .wm .b{font-weight:700;} .wm .d{color:var(--orange);font-weight:700;}
+/* instagram tag */
+.ig{position:absolute;display:flex;flex-direction:column;gap:14px;}
+.ig.tr{right:62px;top:484px;align-items:flex-end;}
+.ig.tl{left:62px;top:1060px;align-items:flex-start;}
+.ig svg{width:58px;height:58px;overflow:visible;}
+.ig svg .st{fill:none;stroke:currentColor;stroke-width:2;}
+.ig svg .dt{fill:currentColor;}
+.ig .hd{font-family:"HB Cond";font-weight:500;font-size:25px;letter-spacing:0.02em;line-height:1;}
+.ig.tr svg{margin-right:22px;}
+.ig.light{color:#fff;} .ig.dark{color:var(--ink);}
+.tr{position:absolute;inset:0;z-index:80;pointer-events:none;overflow:hidden;perspective:1400px;}
+.tr .flip{position:absolute;inset:0;background:#0B5FA3;transform-origin:left center;}
+
+    .ro-p{opacity:0;}
+    .ro-t{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;}
+    .ro-w{position:relative;font-size:96px;letter-spacing:-0.04em;line-height:1;white-space:nowrap;}
+    .ro-s{position:absolute;right:-40px;top:-30px;width:24px;height:24px;}
+    .ro-lb{position:absolute;top:640px;font-size:20px;letter-spacing:0.16em;}
+    .ro-lb.l{left:62px;} .ro-lb.r{right:62px;}
+    #ro-p1{background:var(--paper);color:var(--ink);}
+    #ro-p2{background:var(--ink);color:#F1EEEC;}
+    #ro-p3{background:var(--orange);color:var(--ink);}
+    #ro-p4{background:var(--cobalt);color:#F1EEEC;}
+  </style>
+  <div id="root" data-composition-id="roles" data-width="1080" data-height="1920">
+    <div class="tr" data-layout-allow-occlusion data-layout-allow-overlap data-layout-allow-overflow><div class="flip"></div></div>
+    <div class="fill ro-p" data-layout-allow-overlap data-layout-allow-occlusion id="ro-p1">
+      <div class="ro-lb l mono">Role</div><div class="ro-lb r mono">01 / 04</div>
+      <div class="ro-t"><div class="ro-w"><span class="lt">Frontend </span><span class="bd">Engineer</span>
+        <svg class="ro-s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F09458"/></svg></div></div>
+      <div class="ig tr dark" id="ro-ig1">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <div class="fill ro-p" data-layout-allow-overlap data-layout-allow-occlusion id="ro-p2">
+      <div class="ro-lb l mono">Role</div><div class="ro-lb r mono">02 / 04</div>
+      <div class="ro-t"><div class="ro-w"><span class="lt">AI </span><span class="bd">Builder</span>
+        <svg class="ro-s" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="#F09458"/></svg></div></div>
+      <div class="ig tr light" id="ro-ig2">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <div class="fill ro-p" data-layout-allow-overlap data-layout-allow-occlusion id="ro-p3">
+      <div class="ro-lb l mono">Role</div><div class="ro-lb r mono">03 / 04</div>
+      <div class="ro-t"><div class="ro-w" style="font-size:88px"><span class="lt">Design Systems </span><span class="bd">Nerd</span>
+        <svg class="ro-s" viewBox="0 0 24 24"><path d="M12 2 L23 22 L1 22 Z" fill="#ffffff"/></svg></div></div>
+      <div class="ig tr light" id="ro-ig3">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+    <div class="fill ro-p" data-layout-allow-overlap data-layout-allow-occlusion id="ro-p4">
+      <div class="ro-lb l mono">Role</div><div class="ro-lb r mono">04 / 04</div>
+      <div class="ro-t"><div class="ro-w"><span class="lt">Build </span><span class="bd">Partner</span>
+        <svg class="ro-s" viewBox="0 0 24 24"><path d="M12 1 V23 M1 12 H23" stroke="#F09458" stroke-width="3.4" fill="none"/></svg></div></div>
+      <div class="ig tr light" id="ro-ig4">
+  <svg viewBox="0 0 24 24"><rect class="st" x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="st" cx="12" cy="12" r="4.4"/><circle class="dt" cx="17.3" cy="6.7" r="1.15"/></svg>
+  <div class="hd">@HANEEFBUILDS.AI</div>
+</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".tr .flip", { rotationY: 90, duration: 0.26, ease: "power3.in" }, 0);
+      tl.set(".tr", { display: "none" }, 0.28);
+      for (let i = 1; i <= 4; i++) {
+        const t = (i - 1) * 0.5;
+        tl.set("#ro-p" + i, { opacity: 1 }, t);
+        tl.fromTo("#ro-p" + i, { rotationY: -55, transformPerspective: 1200, x: 180 },
+          { rotationY: 0, x: 0, duration: 0.45, ease: "power3.out" }, t);
+        if (i > 1) tl.to("#ro-p" + (i - 1), { opacity: 0, duration: 0.18 }, t);
+        tl.fromTo("#ro-p" + i + " .ro-w span", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "power3.out", stagger: 0.04 }, t);
+        tl.fromTo("#ro-p" + i + " .ro-s", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.26, ease: "back.out(2.5)" }, t + 0.1);
+      }
+      window.__timelines["roles"] = tl;
+    })();
+  </script>
+</template>

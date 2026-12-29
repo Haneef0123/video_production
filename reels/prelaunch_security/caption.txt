@@ -1,0 +1,9 @@
+Comment VIBE and I'll DM you the full pre-launch security checklist.
+
+Vibe coding gets you a working app in a weekend. The security pass is the part nobody films. These are the twelve checks I run before anything goes live: real authentication, API keys off the client, HTTPS everywhere, hashed passwords, server-side validation, output escaping, rate limits, parameterized queries, security headers, locked admin routes, debug off in production, and no secrets in git history.
+
+Two honest caveats. This is a baseline, not a pentest — it won't find a logic flaw in your payments flow, and nothing replaces reading your own auth code. And if you ship on a no-code host, some of these are toggles you don't control; ask what they handle for you.
+
+The list maps to OWASP Top 10 (2021) categories, not to any compliance badge. "Claude" is the prompt in the voiceover, not a claim that a model does the work.
+
+#vibecoding #security #buildinpublic #webdev #claude

@@ -1,0 +1,13 @@
+Comment "HYPIT" and I'll send you the link.
+
+Hypit is a free, open-source-ish (Apache-2.0 with conditions) skill that turns Claude Code or Codex into a video workflow: give it a reel that's already working and it rebuilds the whole format — captions, B-roll, effects, all anchored to the words instead of seconds — then you swap the host, the hook, the product, the language, and ship 100 variants from that one workflow.
+
+Install: npx skills add hypit-ai/hypit -g, then hand your agent a reference reel and tell it what to change.
+
+Two honest notes. Hypit is free with no seat pricing and no watermark, but the AI models you plug in are yours to pay for, and generation models are optional — a workflow can render captions and motion graphics without calling one at all. It's a language for your agent, not a standalone app.
+
+30,818 stars on GitHub as of Nov 20, 2026. Repo: hypit-ai/hypit.
+
+Built frame by frame in Remotion — every card, counter and timeline in this reel is code, not a screen recording.
+
+#claudecode #aivideo #contentcreation #instagramgrowth #buildinpublic

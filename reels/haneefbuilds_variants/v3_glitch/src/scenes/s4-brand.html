@@ -1,0 +1,29 @@
+<template>
+  <style>
+    /*FONTS*/
+    /*BASE*/
+    #br-bg{background:var(--paper);}
+    #br-c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+    #br-wm{font-size:128px;}
+  </style>
+  <div id="root" data-composition-id="brand" data-width="1080" data-height="1920">
+    <div class="tr"><div class="scan"></div><div class="gl"></div><i class="sl" style="top:420px"></i><i class="sl b" style="top:980px"></i><i class="sl c" style="top:1420px"></i></div>
+    <div id="br-bg" class="fill"></div>
+    <div id="br-c"><!--WM:br-wm--></div>
+    <!--IG:br-ig:tr light-->
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set(".tr .gl", { opacity: 0.95 }, 0);
+      tl.to(".tr .gl", { opacity: 0, duration: 0.14, ease: "steps(4)" }, 0);
+      tl.set(".tr .sl", { opacity: 0.9 }, 0);
+      tl.to(".tr .sl", { opacity: 0, duration: 0.12, ease: "steps(3)" }, 0.02);
+      tl.set(".tr", { display: "none" }, 0.45);
+      tl.fromTo("#br-wm", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power3.out" }, 0);
+      tl.fromTo("#br-ig", { opacity: 0.6 }, { opacity: 0.6, duration: 0.01 }, 0);
+      tl.to("#br-wm", { scale: 0.32, duration: 0.42, ease: "power3.inOut" }, 0.42);
+      window.__timelines["brand"] = tl;
+    })();
+  </script>
+</template>

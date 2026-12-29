@@ -1,0 +1,11 @@
+Comment "FREE" and I'll send you the repo.
+
+I don't recommend this, but you can run Claude Code without paying Claude: FreeLLMAPI (github.com/tashfeenahmed/freellmapi) runs a tiny local server that speaks Claude's API, so Claude Code thinks it's talking to Claude while every request goes to a free model. You add your own free provider keys — Gemini, Qwen, DeepSeek and dozens more — and when one hits its limit it jumps to the next.
+
+Two honest notes. The repo lists 87 free providers, 1,313 endpoints and about 10.1B free tokens a month as of 21 Nov 2026 — those numbers move, so check the README before you rely on them. And it is not real Claude: fine for side projects and experiments, not for client work.
+
+55,731 stars, MIT, actively maintained (v0.16.37, 20 Nov 2026). Install: npx freellmapi setup-claude — the package is freellmapi, no hyphen.
+
+Rebuilt in code in Remotion — every card, counter and diagram is drawn, not a screen recording.
+
+#claudecode #aitools #llm #buildinpublic #contentcreation

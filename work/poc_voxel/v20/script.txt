@@ -1,0 +1,9 @@
+Claude can run your whole workflow now.
+
+I pulled the 24 best plugins on GitHub and sorted them by the job they do.
+
+Code, research, design, video. One row for each, 3.3 million stars between them.
+
+Pick your row, install one, and open the repo first.
+
+Comment PLUGINS and I'll send you all 24 links.

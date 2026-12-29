@@ -1,0 +1,82 @@
+[
+ {
+  "i": 0,
+  "text": "This repo hit 12,000 stars",
+  "say": null,
+  "rate": "+22%",
+  "joint": false,
+  "dur": 1.941,
+  "gap": 0.3,
+  "syl_per_s": 4.12
+ },
+ {
+  "i": 1,
+  "text": "in one week.",
+  "say": null,
+  "rate": "+22%",
+  "joint": false,
+  "dur": 0.619,
+  "gap": 0.58,
+  "syl_per_s": 4.85
+ },
+ {
+  "i": 2,
+  "text": "Install it with one command.",
+  "say": null,
+  "rate": "+22%",
+  "joint": false,
+  "dur": 1.216,
+  "gap": 0.58,
+  "syl_per_s": 5.76
+ },
+ {
+  "i": 3,
+  "text": "It's free,",
+  "say": null,
+  "rate": "+22%",
+  "joint": false,
+  "dur": 0.491,
+  "gap": 0.34,
+  "syl_per_s": 6.11
+ },
+ {
+  "i": 4,
+  "text": "with no sign-up and no limits.",
+  "say": null,
+  "rate": "+22%",
+  "joint": false,
+  "dur": 1.493,
+  "gap": 0.58,
+  "syl_per_s": 5.36
+ },
+ {
+  "i": 5,
+  "text": "Comment",
+  "say": null,
+  "rate": "+99%",
+  "joint": false,
+  "dur": 0.277,
+  "gap": 0.46,
+  "syl_per_s": 7.21
+ },
+ {
+  "i": 6,
+  "text": "DEMO,",
+  "say": null,
+  "rate": "-25%",
+  "joint": false,
+  "dur": 0.533,
+  "gap": 0.28,
+  "syl_per_s": 3.75
+ },
+ {
+  "i": 7,
+  "text": "and I'll send you the link.",
+  "say": null,
+  "rate": "+22%",
+  "joint": false,
+  "dur": 0.875,
+  "gap": 0.0,
+  "syl_per_s": 8.0
+ }
+]

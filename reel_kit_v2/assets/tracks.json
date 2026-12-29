@@ -1,0 +1,16 @@
+[
+ {"name": "Deep Urban", "file": "Deep_Urban", "path": "/Users/haneefshaikh/Documents/Video_production/work/mixkit/dl/Deep_Urban.mp3",
+  "bpm": 123, "drop": 15.482, "steady_s": 40, "mood": "deep house", "licence": "Mixkit Stock Music Free License"},
+ {"name": "Hazy After Hours", "file": "Hazy_After_Hours", "path": "/Users/haneefshaikh/Documents/Video_production/work/mixkit/dl/Hazy_After_Hours.mp3",
+  "bpm": 123, "drop": 15.60, "steady_s": 40, "mood": "atmospheric house", "licence": "Mixkit Stock Music Free License"},
+ {"name": "Tech House vibes", "file": "Tech_House_vibes", "path": "/Users/haneefshaikh/Documents/Video_production/work/mixkit/dl/Tech_House_vibes.mp3",
+  "bpm": 123, "drop": 15.60, "steady_s": 40, "mood": "tech house", "licence": "Mixkit Stock Music Free License"},
+ {"name": "Minimal Emotion", "file": "Minimal_Emotion", "path": "/Users/haneefshaikh/Documents/Video_production/work/mixkit/dl/Minimal_Emotion.mp3",
+  "bpm": 129, "drop": 31.58, "steady_s": 40, "mood": "minimal techno", "licence": "Mixkit Stock Music Free License"},
+ {"name": "Brainiac", "file": "Brainiac", "path": "/Users/haneefshaikh/Documents/Video_production/work/mixkit/dl/Brainiac.mp3",
+  "bpm": 117.5, "drop": 18.39, "steady_s": 40, "mood": "electro groove", "licence": "Mixkit Stock Music Free License"},
+ {"name": "Cat Walk", "file": "Cat_Walk", "path": "/Users/haneefshaikh/Documents/Video_production/work/mixkit/dl/Cat_Walk.mp3",
+  "bpm": 129, "drop": 29.309, "steady_s": 30, "mood": "house", "licence": "Mixkit Stock Music Free License"},
+ {"name": "Rising Forest", "file": "Rising_Forest", "path": "/Users/haneefshaikh/Documents/Video_production/work/mixkit/dl/Rising_Forest.mp3",
+  "bpm": 123, "drop": 46.452, "steady_s": 30, "mood": "melodic house", "licence": "Mixkit Stock Music Free License"}
+]

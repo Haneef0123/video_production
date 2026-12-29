@@ -1,0 +1,123 @@
+<template>
+  <style>
+    /*FONTS*/
+    /*BASE*/
+    #gm-bg{background:var(--cobalt);}
+    #gm-deco{position:absolute;left:0;top:0;width:1080px;height:1920px;}
+    #gm-deco .ln{fill:none;stroke:rgba(255,255,255,0.14);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;}
+    .gm-blk{position:absolute;left:0;top:0;width:1080px;height:1920px;color:#F1EEEC;font-size:92px;letter-spacing:-0.035em;line-height:1;}
+    .gm-line{position:absolute;left:250px;white-space:nowrap;display:flex;align-items:center;gap:0.24em;height:92px;}
+    .gm-w{position:relative;display:inline-block;}
+    .gm-w.on{color:var(--orange);}
+    .gm-bk{position:absolute;left:-12px;right:-12px;top:-6px;bottom:-14px;opacity:0;}
+    .gm-bk i{position:absolute;width:16px;height:16px;border-color:var(--orange);border-style:solid;border-width:0;}
+    .gm-bk i:nth-child(1){left:0;top:0;border-left-width:3px;border-top-width:3px;}
+    .gm-bk i:nth-child(2){right:0;top:0;border-right-width:3px;border-top-width:3px;}
+    .gm-bk i:nth-child(3){left:0;bottom:0;border-left-width:3px;border-bottom-width:3px;}
+    .gm-bk i:nth-child(4){right:0;bottom:0;border-right-width:3px;border-bottom-width:3px;}
+    .gm-ic{display:none;gap:0.22em;align-items:center;}
+    .gm-ic svg,.gm-slot svg{width:70px;height:70px;fill:none;stroke:#F6F3F1;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;}
+    #gm-b{opacity:0;}
+    #gm-like{position:absolute;left:0;top:914px;width:1080px;text-align:center;}
+    .gm-slot{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;}
+    #gm-c .gm-line{display:block;}
+    #gm-c{opacity:0;}
+    #gm-tp{position:absolute;left:412px;top:969px;font-weight:700;white-space:nowrap;transform-origin:0% 50%;}
+    #gm-dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--orange);margin-left:6px;}
+  </style>
+  <div id="root" data-composition-id="game" data-width="1080" data-height="1920">
+    <div id="gm-bg" class="fill"></div>
+    <!--ICONS-->
+    <svg id="gm-deco" viewBox="0 0 1080 1920">
+      <path class="ln" id="gm-hx" pathLength="1" d="M0 960 H1080"/>
+      <path class="ln" id="gm-vx" pathLength="1" d="M540 380 V1540"/>
+      <circle class="ln" id="gm-c1" pathLength="1" cx="540" cy="960" r="420" transform="rotate(-20 540 960)"/>
+      <circle class="ln" id="gm-c2" pathLength="1" cx="540" cy="960" r="250" transform="rotate(160 540 960)"/>
+    </svg>
+
+    <div class="gm-blk" id="gm-a">
+      <div class="gm-line" style="top:859px">
+        <span class="gm-w" id="gm-w1"><span class="gm-bk"><i></i><i></i><i></i><i></i></span>Building</span>
+        <span class="gm-ic" id="gm-i1"><svg><use href="#ic-code-xml"/></svg><svg><use href="#ic-terminal"/></svg><svg><use href="#ic-mouse-pointer-2"/></svg></span>
+        <span class="gm-w" id="gm-w2"><span class="gm-bk"><i></i><i></i><i></i><i></i></span><span class="tw" id="gm-t2">is</span></span>
+      </div>
+      <div class="gm-line" style="top:969px">
+        <span class="gm-w" id="gm-w3"><span class="gm-bk"><i></i><i></i><i></i><i></i></span><span class="tw" id="gm-t3">like</span></span>
+        <span class="gm-w" id="gm-w4"><span class="gm-bk"><i></i><i></i><i></i><i></i></span><span class="tw" id="gm-t4">a</span></span>
+        <span class="gm-w" id="gm-w5"><span class="gm-bk"><i></i><i></i><i></i><i></i></span><span class="tw" id="gm-t5">game,</span></span>
+        <span class="gm-ic" id="gm-i2"><svg><use href="#ic-git-branch"/></svg><svg><use href="#ic-sparkles"/></svg></span>
+      </div>
+    </div>
+
+    <div class="gm-blk" id="gm-b">
+      <div id="gm-like">like</div>
+      <div class="gm-slot" style="left:363px;top:790px"><svg><use id="gm-s0" href="#ic-braces"/></svg></div>
+      <div class="gm-slot" style="left:481px;top:790px"><svg><use id="gm-s1" href="#ic-component"/></svg></div>
+      <div class="gm-slot" style="left:599px;top:790px"><svg><use id="gm-s2" href="#ic-mouse-pointer-2"/></svg></div>
+      <div class="gm-slot" style="left:717px;top:790px"><svg><use id="gm-s3" href="#ic-type"/></svg></div>
+      <div class="gm-slot" style="left:363px;top:1132px"><svg><use id="gm-s4" href="#ic-bug"/></svg></div>
+      <div class="gm-slot" style="left:481px;top:1132px"><svg><use id="gm-s5" href="#ic-bot"/></svg></div>
+      <div class="gm-slot" style="left:599px;top:1132px"><svg><use id="gm-s6" href="#ic-git-merge"/></svg></div>
+      <div class="gm-slot" style="left:717px;top:1132px"><svg><use id="gm-s7" href="#ic-zap"/></svg></div>
+    </div>
+
+    <div class="gm-blk" id="gm-c">
+      <div class="gm-line" id="gm-l1" style="top:859px">and yes, I</div>
+      <div class="gm-line" id="gm-l2" style="top:969px">like</div>
+      <div id="gm-tp"><span id="gm-tpt">to play</span><span id="gm-dot" class="nosplit"></span></div>
+    </div>
+    <!--IG:gm-ig:tl light-->
+  </div>
+  <script>
+    /*LIB*/
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const ICONS = ["code-xml","terminal","git-branch","mouse-pointer-2","braces","sparkles","bot","bug","component","cpu","zap","layers","wand-sparkles","type","palette","package","rocket","database","git-merge","square-terminal"];
+      ["gm-t2","gm-t3","gm-t4","gm-t5","gm-l1","gm-tpt"].forEach((id) => hbChars(document.getElementById(id)));
+      // deco draws
+            tl.to("#gm-hx", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 0);
+      tl.to("#gm-c1", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 0.3);
+      tl.to("#gm-c2", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.5);
+      tl.to("#gm-vx", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 0.45);
+      tl.fromTo("#gm-ig", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.4);
+      // words
+      tl.fromTo("#gm-w1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 0);
+      hbType(tl, document.getElementById("gm-t2"), 0.25, 0.06);
+      hbType(tl, document.getElementById("gm-t3"), 0.55, 0.04);
+      hbType(tl, document.getElementById("gm-t4"), 0.78, 0.04);
+      hbType(tl, document.getElementById("gm-t5"), 0.92, 0.04);
+      // bracket highlight hops word to word
+      const hops = [["#gm-w1",0.45,0.7],["#gm-w2",0.7,0.9],["#gm-w3",0.9,1.05],["#gm-w5",1.12,1.55]];
+      hops.forEach(([w,a,b]) => {
+        tl.set(w + " .gm-bk", { opacity: 1 }, a); tl.set(w, { className: "gm-w on" }, a);
+        tl.set(w + " .gm-bk", { opacity: 0 }, b); tl.set(w, { className: "gm-w" }, b);
+      });
+      // words become tools
+      tl.set("#gm-w1", { display: "none" }, 1.6); tl.set("#gm-i1", { display: "flex" }, 1.6);
+      tl.fromTo("#gm-i1 svg", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.5)", stagger: 0.05 }, 1.6);
+      tl.set(["#gm-w4","#gm-w5"], { display: "none" }, 2.0); tl.set("#gm-i2", { display: "flex" }, 2.0);
+      tl.fromTo("#gm-i2 svg", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.5)", stagger: 0.05 }, 2.0);
+      tl.set("#gm-a", { opacity: 0 }, 2.5); tl.set("#gm-b", { opacity: 1 }, 2.5);
+      tl.fromTo(".gm-slot", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)", stagger: 0.025 }, 2.5);
+      const rnd = hbRng(7);
+      for (let k = 1; k <= 7; k++) {
+        const t = 2.5 + k * 0.25;
+        for (let s = 0; s < 8; s++) {
+          if (rnd() < 0.55) tl.set("#gm-s" + s, { attr: { href: "#ic-" + ICONS[Math.floor(rnd() * ICONS.length)] } }, t);
+        }
+      }
+      tl.set("#gm-b", { opacity: 0 }, 4.5); tl.set("#gm-c", { opacity: 1 }, 4.5);
+      hbType(tl, document.getElementById("gm-l1"), 4.5, 0.028);
+      tl.fromTo("#gm-l2", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 4.62);
+      hbType(tl, document.getElementById("gm-tpt"), 4.92, 0.045);
+      tl.fromTo("#gm-dot", { scale: 0 }, { scale: 1, duration: 0.28, ease: "back.out(3)" }, 5.25);
+      tl.to("#gm-l1", { opacity: 0, duration: 0.2 }, 5.55);
+      tl.to("#gm-l2", { opacity: 0.25, x: -30, duration: 0.3, ease: "power2.out" }, 5.55);
+      tl.to("#gm-tp", { x: -20, y: -55, duration: 0.36, ease: "power3.inOut" }, 5.6);
+      tl.to("#gm-l2", { opacity: 0, duration: 0.15 }, 5.95);
+      tl.to("#gm-tp", { x: -352, scale: 0.7, duration: 0.42, ease: "power3.inOut" }, 6.0);
+      tl.to("#gm-dot", { x: 16, duration: 0.42, ease: "power3.inOut" }, 6.0);
+      window.__timelines["game"] = tl;
+    })();
+  </script>
+</template>

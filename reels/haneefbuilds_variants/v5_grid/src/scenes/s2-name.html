@@ -1,0 +1,68 @@
+<template>
+  <style>
+    /*FONTS*/
+    /*BASE*/
+    #nm-bg{background:var(--paper);}
+    .nm-c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+    #nm-im{font-size:210px;font-weight:700;letter-spacing:-0.045em;line-height:1;}
+    #nm-name{font-size:118px;letter-spacing:-0.04em;line-height:1;white-space:nowrap;}
+    #nm-sub{position:absolute;left:0;top:1088px;width:1080px;text-align:center;font-size:25px;letter-spacing:0.26em;color:var(--ink);}
+    #nm-your{font-size:118px;letter-spacing:-0.04em;line-height:1;white-space:nowrap;}
+    #nm-sil{position:absolute;left:250px;top:1170px;width:580px;height:760px;}
+    #nm-sil path{fill:var(--ink);}
+  </style>
+  <div id="root" data-composition-id="name" data-width="1080" data-height="1920">
+    <div class="tr"><div class="grid"></div><div class="sweep"></div></div>
+    <div id="nm-bg" class="fill"></div>
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <linearGradient id="nm-grad" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#FEDA75"/><stop offset="0.3" stop-color="#FA7E1E"/><stop offset="0.6" stop-color="#D62976"/><stop offset="1" stop-color="#962FBF"/>
+      </linearGradient></defs></svg>
+    <svg id="nm-sil" viewBox="164 780 392 510" preserveAspectRatio="xMidYMid meet">
+      <path d="M292 791 L268 813 L260 828 L256 843 L257 876 L255 878 L257 885 L237 935 L267 936 L277 938 L281 941 L282 988 L265 1005 L248 1016 L237 1028 L222 1034 L207 1044 L191 1063 L187 1071 L174 1127 L173 1160 L170 1174 L167 1211 L164 1288 L555 1288 L550 1238 L544 1146 L538 1114 L531 1095 L514 1066 L489 1031 L466 1013 L456 1011 L414 994 L392 973 L386 965 L379 963 L379 959 L384 954 L389 940 L396 891 L394 868 L396 865 L397 837 L391 817 L369 790 L355 781 L340 780 L334 782 L320 782 L308 788 Z"/>
+    </svg>
+    <div class="nm-c"><div id="nm-im">I’m</div></div>
+    <div class="nm-c"><div id="nm-name"><span class="lt" id="nm-n1">Haneef </span><span class="bd" id="nm-n2">Shaik</span><span class="cur" id="nm-cur" style="opacity:0"></span></div></div>
+    <div id="nm-sub" class="mono">Frontend &amp; AI Engineering</div>
+    <div class="nm-c"><div id="nm-your"><span class="bd" id="nm-y1">I’m</span><span class="lt" id="nm-y2"> your</span><span class="cur" id="nm-cur2" style="opacity:0"></span></div></div>
+    <!--IG:nm-ig:tr dark-->
+  </div>
+  <script>
+    /*LIB*/
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".tr .grid", { clipPath: "inset(0 0 100% 0)", duration: 0.24, ease: "power2.inOut" }, 0);
+      tl.fromTo(".tr .sweep", { y: 0 }, { y: 1920, opacity: 0, duration: 0.24, ease: "power2.inOut" }, 0);
+      tl.set(".tr", { display: "none" }, 0.45);
+      hbChars(document.getElementById("nm-name"));
+      hbChars(document.getElementById("nm-sub"));
+      hbChars(document.getElementById("nm-your"));
+      tl.set("#nm-ig", { opacity: 0.85 }, 0);
+            // I'm shrinks up
+      tl.fromTo("#nm-im", { y: 0, scale: 1 }, { y: -250, scale: 0.36, duration: 0.38, ease: "power3.inOut" }, 0.32);
+      // gradient icon while the name types
+      tl.set("#nm-ig .st", { stroke: "url(#nm-grad)" }, 0.45);
+      tl.set("#nm-ig .dt", { fill: "url(#nm-grad)" }, 0.45);
+      // name
+      tl.set("#nm-cur", { opacity: 1 }, 0.55);
+      let t = hbType(tl, document.getElementById("nm-name"), 0.6, 0.048);
+      hbBlink(tl, "#nm-cur", t, 1.2, 0.2);
+      tl.set("#nm-cur", { opacity: 0 }, 1.2);
+      // subtitle
+      hbType(tl, document.getElementById("nm-sub"), 1.15, 0.024);
+      // silhouette rises
+      tl.fromTo("#nm-sil", { y: 820, clipPath: "inset(0 0 100% 0)" }, { y: 0, clipPath: "inset(0% 0 0% 0)", duration: 0.6, ease: "power3.inOut" }, 1.85);
+      // clear name, keep I'm
+      tl.set(["#nm-name", "#nm-sub"], { opacity: 0 }, 2.35);
+      tl.set("#nm-ig .st", { stroke: "currentColor" }, 2.35);
+      tl.set("#nm-ig .dt", { fill: "currentColor" }, 2.35);
+      tl.set("#nm-im", { opacity: 0 }, 2.6);
+      // I'm your
+      tl.set("#nm-cur2", { opacity: 1 }, 2.6);
+      t = hbType(tl, document.getElementById("nm-your"), 2.64, 0.05);
+      hbBlink(tl, "#nm-cur2", t, 3.4, 0.2);
+      tl.to("#nm-sil", { y: 820, duration: 0.42, ease: "power2.in" }, 2.95);
+      window.__timelines["name"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,11 @@
+{
+ "audio": "reels/claude_plugins_30/public/voiceover.mp3",
+ "srt": "reels/claude_plugins_30/public/voiceover.srt",
+ "duration": 60.752,
+ "cues": 12,
+ "segments": 12,
+ "cached_segments": 9,
+ "voice": "ICL_en_male_310M_CoreyK",
+ "pace": "punchy",
+ "pauses": "tight"
+}

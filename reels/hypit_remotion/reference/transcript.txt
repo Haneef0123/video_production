@@ -1,0 +1,18 @@
+  0.00-  2.80 This GitHub repo hit almost 25,000 stars,
+  3.50-  5.80 and it clones viral videos with AI agents.
+  6.60-  7.20 It's called Hippit.
+  7.78-  9.84 Step one, find a reel that's already working.
+ 10.44- 12.34 Step two, give it to your coding agent,
+ 12.64- 13.68 like Claude Code or Codex.
+ 14.52- 15.90 It doesn't just copy the script,
+ 16.54- 17.90 it rebuilds the whole format.
+ 18.70- 21.58 Captions, B-roll, effects, all time to the words.
+ 22.40- 23.96 Step three, swap what you want.
+ 24.44- 26.56 A new host, a new hook, a new product,
+ 26.90- 27.56 even a new language,
+ 27.56- 30.54 then ship 100 variants from one workflow.
+ 31.42- 33.88 It's free with no sea pricing and no watermark.
+ 34.38- 36.30 You only pay for the AI models you choose.
+ 37.08- 39.12 Install it with one command, comment,
+ 39.66- 41.18 Hippit, and I'll send you the link.
+# 117 words in 45.8 s = 2.56 words/s (target ~3.0 for this format)

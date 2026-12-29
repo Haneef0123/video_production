@@ -1,0 +1,13 @@
+  0.00-  0.90 Symbiote
+  2.98-  4.38 Snowglobe
+  8.00-  8.28 Mercury
+ 12.00- 13.16 Dot Matrix
+ 16.00- 17.20 Folder Run
+ 22.00- 22.22 Tide
+ 27.00- 27.50 Neon Sign
+ 31.00- 32.10 Arc Reactor
+ 34.88- 36.00 Origami
+ 38.60- 39.72 Eclipse
+ 42.94- 44.32 Sleepy Blob
+ 45.00- 46.74 Comment, toggle to get it!
+# 21 words in 49.8 s = 0.42 words/s (target ~3.0 for this format)

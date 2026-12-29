@@ -1,0 +1,13 @@
+Comment "REEL" and I'll send you the link to the repo.
+
+Got one reel that's already working? Hypit lets Claude Code or Codex rebuild it as a full AI video workflow: footage, captions, B-roll and effects, all anchored to the words instead of seconds. Then you swap what you want. A new host, a new hook, your product, another language. Rewrite one line and the timing re-flows by itself.
+
+Here's how you'd run it. Install the skill with npx skills add hypit-ai/hypit -g. Give your agent the reference video and tell it what you'd change. It builds the material and the edit, and you can ship 100 variants from that one workflow.
+
+Two quick heads-ups. Hypit itself is free, with no seat pricing and no added watermark, but you'll still pay for Claude Code and any AI models you plug in. And it's under the Hypit Open Source License, a modified Apache 2.0, so read it before you build a hosted service on top.
+
+24,891 stars on GitHub as of Oct 23. Repo: hypit-ai/hypit.
+
+Follow @haneefbuilds.ai for more AI dev tools.
+
+#claudecode #github #aitools #aivideo

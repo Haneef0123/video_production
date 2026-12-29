@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:03,300
+Claude, I don't want hackers getting into my vibe-coded app.
+
+2
+00:00:03,780 --> 00:00:06,540
+So before you ship, run these twelve checks.
+
+3
+00:00:07,340 --> 00:00:08,600
+Set up real authentication.
+
+4
+00:00:09,480 --> 00:00:10,660
+Hide your API keys.
+
+5
+00:00:11,240 --> 00:00:13,280
+Enforce HTTPS everywhere.
+
+6
+00:00:14,080 --> 00:00:15,160
+Hash every password.
+
+7
+00:00:15,640 --> 00:00:17,080
+Validate forms on the server.
+
+8
+00:00:17,660 --> 00:00:19,460
+Escape output to kill XSS.
+
+9
+00:00:20,060 --> 00:00:20,920
+Add rate limiting.
+
+10
+00:00:21,500 --> 00:00:22,940
+Use parameterized queries.
+
+11
+00:00:23,560 --> 00:00:24,680
+Add security headers.
+
+12
+00:00:25,380 --> 00:00:26,560
+Lock down your admin routes.
+
+13
+00:00:27,060 --> 00:00:28,620
+Turn off production debug mode.
+
+14
+00:00:28,620 --> 00:00:31,140
+Scan your git history for leaked secrets.
+
+15
+00:00:31,820 --> 00:00:33,280
+Most of these take under ten minutes.
+
+16
+00:00:33,860 --> 00:00:36,720
+Comment VIBE and I'll DM you the full pre-launch checklist.
+

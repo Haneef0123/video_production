@@ -1,0 +1,6 @@
+{
+  "id": "v4_depth",
+  "name": "('{ y: 820, rotationY: -55, transformPerspective: 1200 }', '{ y: 0, rotationY: 0, duration: 0.7, ease: "power3.out" }')",
+  "anim": "('{ y: 820, rotationY: -55, transformPerspective: 1200 }', '{ y: 0, rotationY: 0, duration: 0.7, ease: "power3.out" }')",
+  "audio": "score-v4_depth.wav"
+}

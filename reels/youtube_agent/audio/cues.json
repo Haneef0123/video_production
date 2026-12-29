@@ -1,0 +1,146 @@
+{
+"fps": 30,
+"total": 1216,
+"events": [
+{
+"f": 0.0,
+"kind": "hook",
+"id": "hook:claude1"
+},
+{
+"f": 47.4,
+"kind": "hook",
+"id": "hook:youtube1"
+},
+{
+"f": 100.2,
+"kind": "hook",
+"id": "hook:free1"
+},
+{
+"f": 135.6,
+"kind": "card",
+"id": "card:called1"
+},
+{
+"f": 175.8,
+"kind": "chip",
+"id": "chip:skill1"
+},
+{
+"f": 241.2,
+"kind": "chip",
+"id": "chip:111"
+},
+{
+"f": 280.8,
+"kind": "card",
+"id": "card:writes1"
+},
+{
+"f": 348.0,
+"kind": "ding",
+"id": "ding:formulas1"
+},
+{
+"f": 396.0,
+"kind": "click",
+"id": "click:titles1"
+},
+{
+"f": 412.8,
+"kind": "chip",
+"id": "chip:thumbnails1"
+},
+{
+"f": 445.8,
+"kind": "tick",
+"id": "tick:edits1"
+},
+{
+"f": 462.6,
+"kind": "tick",
+"id": "tick:videos1"
+},
+{
+"f": 507.0,
+"kind": "pop",
+"id": "pop:comments1"
+},
+{
+"f": 567.0,
+"kind": "pop",
+"id": "pop:strategy1"
+},
+{
+"f": 577.2,
+"kind": "riser",
+"id": "riser:craziest1"
+},
+{
+"f": 604.2,
+"kind": "slam",
+"id": "slam:craziest1"
+},
+{
+"f": 640.8,
+"kind": "whoosh",
+"id": "whoosh:virality1"
+},
+{
+"f": 678.0,
+"kind": "pop",
+"id": "pop:finds1"
+},
+{
+"f": 742.8,
+"kind": "tick",
+"id": "tick:breaks1"
+},
+{
+"f": 804.0,
+"kind": "chime",
+"id": "chime:rebuilds1"
+},
+{
+"f": 972.6,
+"kind": "tick",
+"id": "tick:seconds1"
+},
+{
+"f": 1026.0,
+"kind": "click",
+"id": "click:paste1"
+},
+{
+"f": 1038.6,
+"kind": "ding",
+"id": "ding:link1"
+},
+{
+"f": 1056.6,
+"kind": "ding2",
+"id": "ding2:done1"
+},
+{
+"f": 1085.4,
+"kind": "hit",
+"id": "hit:comment1"
+},
+{
+"f": 1088.4,
+"kind": "key",
+"id": "key:agent2"
+},
+{
+"f": 1096.8,
+"kind": "slam2",
+"id": "slam2:agent2"
+},
+{
+"f": 1147.2,
+"kind": "send",
+"id": "send:guide1"
+}
+]
+}

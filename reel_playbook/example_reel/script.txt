@@ -1,0 +1,10 @@
+# One phrase per line (the words between two pauses). Options after |: gap=0.6  rate=+20%  say=<pronunciation>
+# "A, B, || C," = synthesise together and split at the pauses (fixes a word that sounds wrong on its own).
+This repo hit 12,000 stars
+in one week.
+Install it with one command.
+It's free,
+with no sign-up and no limits.
+Comment | rate=+99% | gap=0.46
+DEMO, | rate=-25% | gap=0.28
+and I'll send you the link.

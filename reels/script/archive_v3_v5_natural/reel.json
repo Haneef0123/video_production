@@ -1,0 +1,26 @@
+{
+ "keyword": "SCRIPT",
+ "hold": 2.4,
+ "counters": {
+  "transcripts": {
+   "before": 0,
+   "to": 5,
+   "steps": 5,
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "start": "extract",
+   "end": "go."
+  }
+ },
+ "header": "",
+ "voice": {
+  "voice": "ICL_en_male_310M_CoreyK",
+  "pace": "natural",
+  "pauses": "natural"
+ }
+}

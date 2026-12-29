@@ -1,0 +1,16 @@
+Claude, I don't want hackers getting into my vibe-coded app.
+So before you ship, run these twelve checks.
+Set up real authentication.
+Hide your API keys.
+Enforce HTTPS everywhere.
+Hash every password.
+Validate forms on the server.
+Escape output to kill XSS.
+Add rate limiting.
+Use parameterized queries.
+Add security headers.
+Lock down your admin routes.
+Turn off production debug mode.
+Scan your git history for leaked secrets.
+Most of these take under ten minutes.
+Comment VIBE and I'll DM you the full pre-launch checklist.

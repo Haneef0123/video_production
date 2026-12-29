@@ -1,0 +1,15 @@
+Collabs open. 893 frames, zero footage, no voiceover, no stock music — DM "VIDEO" and we'll send you the build.
+
+Every frame here — chain, bricks, counter, blueprint, impact — is drawn in code and rendered one at a time. The ball doesn't land for 22 seconds, and that's the point: the reel's only job is to hold you, so holding you is the proof the format works. Which is exactly why we're opening it up.
+
+Here's what a collab looks like. You bring the product, the launch, the story. We bring the direction, the renderer, the easing curve that keeps the ball and the counter in lockstep, and the score — all run through an AI agent in Claude on skills, small instruction files that tell it how to build, score, render and QA a reel. One of these takes hours, not weeks.
+
+Two quick heads-ups. It's a template, not a promise — your script, your colours, our timing. And there's no library track; every sound is synthesised, so there's nothing to license on your side either.
+
+Video for businesses, in any style. October 2026.
+
+DM "VIDEO" to see how it's built. DM "COLLAB" if you want the next one made with you.
+
+Follow @haneefbuilds.ai for more AI-made video.
+
+#claude #aivideo #skills #videomarketing #collab

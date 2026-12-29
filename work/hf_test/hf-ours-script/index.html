@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SCRIPT: study viral reels with AI (recreated demo)</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #E9E7E3; }
+  body { font-family: "Plus Jakarta Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  #root { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg, #cam, #stage, #head, #chrome { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #stage { transform-origin: 540px 1055px; }
+  #head { clip-path: inset(222px 0 1462px 0); }
+  .a { position: absolute; }
+  .mono { font-family: "Geist Mono", "JetBrains Mono", monospace; }
+  .pj { font-family: "Plus Jakarta Sans", "Inter Tight", "Inter", sans-serif; }
+  .w { position: absolute; white-space: pre; font-family: "Plus Jakarta Sans", "Inter Tight", "Inter", sans-serif;
+       font-size: 78px; line-height: 90px; letter-spacing: -0.025em; }
+  #meas { position: absolute; left: -4000px; top: 0; width: 900px; text-align: center; visibility: hidden;
+       font-family: "Plus Jakarta Sans", "Inter Tight", "Inter", sans-serif; font-size: 78px; line-height: 90px; letter-spacing: -0.025em; word-spacing: 0.16em; }
+  #meas span { white-space: pre; }
+  .lc { position: absolute; background: #FFFFFF; border: 2px solid #E2DFDA; border-radius: 26px;
+        box-shadow: 0 34px 70px -24px rgba(70,58,46,0.30), 0 10px 24px -8px rgba(70,58,46,0.12); }
+  .tn { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="54.433" data-width="1080" data-height="1920">
+  <div id="bg"></div>
+  <div id="cam">
+    <div id="stage"></div>
+    <div id="head"></div>
+  </div>
+  <div id="chrome"></div>
+  <audio id="mix" data-start="0" data-duration="54.433" src="assets/mix_final.wav"></audio>
+</div>
+<div id="meas"></div>
+<script>window.__err = []; addEventListener('error', e => window.__err.push(e.message));</script>
+<script src="data.js"></script>
+<script>
+(function () {
+  // REEL comes from data.js (written by tools/make_data.py): frames, words, blocks, counters, keyword.
+  window.DURATION = REEL.frames / 30;
+  const $ = id => document.getElementById(id);
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const P = (t, a, b) => cl((t - a) / (b - a));
+  const eoc = x => 1 - Math.pow(1 - x, 3);
+  const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const eob = (x, s = 1.70158) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+  const d = (st, inner = '', cls = '') => `<div class="a ${cls}" style="${st}">${inner}</div>`;
+  const blink = (t, t0 = 0) => Math.floor((t - t0) * 2.2) % 2 === 0;
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const PJ = `'Plus Jakarta Sans','Inter Tight',Inter,sans-serif`;
+
+  const PEACH = '#F4A884', PEACH_D = '#97533C', PEACH_INK = '#C8693F', PEACH_LN = '#E0875F', RED = '#D7263D', GREEN = '#3FB950', INK = '#1A1A1E', SUB = '#6E6B64';
+  const BLUE = '#4F7CC4';
+  const PGRAD = 'linear-gradient(90deg,#F4A884 0%,#E48F69 55%,#97533C 100%)';
+
+  // ---------------- counters (from data.js; tick sounds are mixed at exactly these step times) ----------------
+  const CT = REEL.counters || {};
+  function ctr(n, t) {
+    const c = CT[n]; let v = c.before, pv = c.before, k = -1;
+    c.steps.forEach(([st, sv], i) => { if (t >= st - 1e-6) { pv = v; v = sv; k = i; } });
+    const t0 = k >= 0 ? c.steps[k][0] : -9;
+    const bump = 1 + 0.06 * Math.sin(Math.PI * P(t, t0, t0 + 0.08));
+    // smooth value for bars / lines only (never shown as a number)
+    const sm = pv + (v - pv) * eoc(P(t, t0, t0 + 0.06));
+    return { v, bump, sm };
+  }
+  const fmt = v => v.toLocaleString('en-US');
+
+  // ---------------- icons ----------------
+  const ic = (p, sz = 32, col = 'currentColor', sw = 2.2, fill = 'none') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${fill}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none">${p}</svg>`;
+  const I = {
+    star: '<path d="M12 2.8l2.85 5.8 6.4.93-4.63 4.5 1.1 6.37L12 17.4l-5.72 3l1.1-6.37-4.63-4.5 6.4-.93z"/>',
+    book: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/><path d="M8 7.5h8"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    send: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    fork: '<circle cx="6.5" cy="5" r="2.3"/><circle cx="17.5" cy="5" r="2.3"/><circle cx="12" cy="19" r="2.3"/><path d="M6.5 7.3v1.2a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3V7.3M12 11.5v5.2"/>',
+    term: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/>',
+    mag: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/>',
+    list: '<path d="M9 6h11M9 12h8M9 18h5"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    chat: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/>',
+    brief: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/>',
+    shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+    bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><path d="M9 13h.01M15 13h.01" stroke-width="3"/>',
+    arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+  };
+
+  // ---------------- small components ----------------
+  function chip(text, o = {}) {
+    const fs = o.fs || 24;
+    const dot = o.dot ? `<span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:${o.dot};margin-right:10px;vertical-align:middle;position:relative;top:-2px"></span>` : '';
+    const bg = o.bg || '#F4F2EE', bd = o.bd || '#E2DFDA', tx = o.tx || '#6E6B65';
+    return `<div class="mono" style="display:inline-block;white-space:nowrap;font-size:${fs}px;line-height:1;padding:9px 18px 10px;border-radius:999px;background:${bg};border:2px solid ${bd};color:${tx};letter-spacing:0.02em;font-weight:${o.fw || 400}">${dot}${text}</div>`;
+  }
+  const exData = (st = '') => d(`right:26px;top:84px;${st}`, chip('example data', { fs: 24 }));
+  function titlebar(title, w, o = {}) {
+    const dots = ['#EFA59B', '#F1D29E', '#C9C6C0'].map((c, i) => d(`left:${28 + i * 26}px;top:25px;width:15px;height:15px;border-radius:8px;background:${c}`)).join('');
+    const ttl = o.html || `<span style="font:600 26px ${PJ};color:${SUB}">${title}</span>`;
+    return d(`left:0;top:0;width:${w - 4}px;height:64px;border-bottom:2px solid #EFECE7`,
+      dots + d(`left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:12px`, ttl) + (o.right || ''));
+  }
+  function popS(t, t0, dur = 0.18, from = 0.92) {
+    if (t < t0) return 'opacity:0;';
+    const p = P(t, t0, t0 + dur);
+    return `opacity:${eoc(cl(p * 1.6)).toFixed(3)};transform:scale(${(from + (1 - from) * eob(p)).toFixed(4)});`;
+  }
+  function slamS(t, t0, from = 1.6, rot = 0) {
+    if (t < t0) return 'opacity:0;';
+    const p = P(t, t0, t0 + 0.18);
+    const sc = from - (from - 1) * eob(p, 1.3);
+    return `opacity:${cl(p * 3.5).toFixed(3)};transform:rotate(${rot}deg) scale(${sc.toFixed(4)});`;
+  }
+  function stamp(text, w, h, fs, id) {
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;overflow:visible;filter:drop-shadow(0 10px 22px rgba(120,20,30,0.22))">
+      <defs><filter id="g${id}" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.95" result="m"/>
+        <feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>
+      <rect x="-8" y="-8" width="${w + 16}" height="${h + 16}" rx="24" fill="rgba(255,255,255,0.93)"/>
+      <g filter="url(#g${id})">
+        <rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="18" fill="rgba(215,38,61,0.06)" stroke="${RED}" stroke-width="10"/>
+        <rect x="22" y="22" width="${w - 44}" height="${h - 44}" rx="10" fill="none" stroke="${RED}" stroke-width="4"/>
+        <text x="${w / 2}" y="${h / 2 + fs * 0.35}" text-anchor="middle" font-family="Inter, Plus Jakarta Sans" font-weight="900" font-size="${fs}" letter-spacing="4" fill="${RED}" stroke="#fff" stroke-width="1.2" paint-order="stroke">${text}</text>
+      </g></svg>`;
+  }
+  const peachPill = (inner, fs = 36, st = '') => `<div style="display:inline-flex;align-items:center;gap:12px;white-space:nowrap;padding:${Math.round(fs * 0.3)}px ${Math.round(fs * 0.62)}px ${Math.round(fs * 0.34)}px;border-radius:999px;background:${PEACH};color:${INK};font:800 ${fs}px ${PJ};letter-spacing:-0.01em;box-shadow:0 12px 26px -12px rgba(151,83,60,0.55);${st}">${inner}</div>`;
+  const greenCheck = (sz = 44) => `<div style="width:${sz}px;height:${sz}px;border-radius:${sz / 2}px;background:${GREEN};display:flex;align-items:center;justify-content:center;flex:none">${ic(I.check, sz * 0.62, '#fff', 3.4)}</div>`;
+  const initDot = (txt, sz = 72, fs = 28) => `<div style="width:${sz}px;height:${sz}px;border-radius:${sz / 2}px;background:radial-gradient(circle at 35% 30%,#F9C9AF,#E48F69);display:flex;align-items:center;justify-content:center;font:800 ${fs}px ${PJ};color:${INK};flex:none">${txt}</div>`;
+  const iconDot = (icon, sz = 72, bg = '#FDF1EA', bd = '#F2C7B2', col = PEACH_INK) => `<div style="width:${sz}px;height:${sz}px;border-radius:${sz / 2}px;background:${bg};border:2px solid ${bd};display:flex;align-items:center;justify-content:center;color:${col};flex:none">${ic(icon, sz * 0.5, 'currentColor', 2.2)}</div>`;
+  const bar = (x, y, w, h = 16, c = '#E8E5E0') => d(`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${h / 2}px;background:${c}`);
+  const card = (x, y, w, h, inner, st = '') => d(`left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}`, inner, 'lc');
+  const typed = (s, t, a, b) => t < a ? '' : s.slice(0, Math.min(s.length, Math.floor(P(t, a, b) * s.length + 0.999)));
+  const cursor = (h = 36, col = PEACH_LN) => `<span style="display:inline-block;width:3px;height:${h}px;background:${col};vertical-align:middle;margin-left:3px;position:relative;top:-2px"></span>`;
+  const hr = (y, x0 = 0, x1 = 0) => d(`left:${x0}px;right:${x1}px;top:${y}px;height:2px;background:#EFECE7`);
+
+
+  // ---------------- extra icons ----------------
+  I.play = '<path d="M8 5.2v13.6l11-6.8z"/>';
+  I.film = '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>';
+  I.swap = '<path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/>';
+  I.layers = '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>';
+  I.wave = '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>';
+  I.coin = '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2.1 2.8.9 2.8 2.1-1.2 2.1-2.8 2.1c-1.3 0-2.4-.6-2.9-1.5M12 6v1.8M12 16.2V18"/>';
+  I.spark = '<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>';
+
+  const GRADS = [['#F8D2BE', '#E6987A'], ['#EFE3D6', '#CFB7A2'], ['#F5DCC8', '#DDA986'], ['#ECE6E0', '#C7BDB2'], ['#F7C9B3', '#D98B6C']];
+  // abstract reel thumbnail: gradient, play triangle, caption bars, initial dot
+  function reel(w, h, o = {}) {
+    const g = GRADS[(o.g || 0) % GRADS.length];
+    const r = Math.round(w * 0.09);
+    let s = d(`left:0;top:0;width:${w}px;height:${h}px;background:linear-gradient(160deg,${g[0]},${g[1]})`);
+    s += d(`left:${-w * 0.3}px;top:${h * 0.12}px;width:${w * 1.1}px;height:${w * 1.1}px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,0.45),rgba(255,255,255,0))`);
+    const pd = Math.round(w * 0.3);
+    s += d(`left:${(w - pd) / 2}px;top:${h * 0.42 - pd / 2}px;width:${pd}px;height:${pd}px;border-radius:50%;background:rgba(255,255,255,0.88);display:flex;align-items:center;justify-content:center;padding-left:${pd * 0.06}px;box-shadow:0 8px 20px -10px rgba(90,50,30,0.5)`, ic(I.play, pd * 0.5, INK, 1, INK));
+    const dot = Math.max(30, Math.round(w * 0.17));
+    if (o.init !== false) s += d(`left:${Math.round(w * 0.07)}px;top:${Math.round(w * 0.07)}px;${o.initSt || ''}`, initDot(o.init || 'AK', dot, Math.round(dot * 0.38)));
+    if (o.cap) s += d(`left:0;right:0;top:${Math.round(h * 0.64)}px;display:flex;justify-content:center;${o.capSt || ''}`, `<div style="padding:6px 12px;border-radius:8px;background:rgba(255,255,255,0.92);font:800 ${o.capFs || 24}px ${PJ};color:${INK};white-space:nowrap">${o.cap}</div>`);
+    else {
+      s += bar(w * 0.14, h * 0.7, w * 0.72, Math.max(10, w * 0.05), 'rgba(255,255,255,0.8)');
+      s += bar(w * 0.24, h * 0.7 + w * 0.09, w * 0.52, Math.max(10, w * 0.05), 'rgba(255,255,255,0.6)');
+    }
+    if (o.extra) s += o.extra;
+    if (o.views) s += d(`left:${Math.round(w * 0.06)}px;bottom:${Math.round(w * 0.06)}px;${o.viewsSt || ''}`, `<div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px 6px 9px;border-radius:999px;background:rgba(26,26,30,0.72);color:#fff;font:700 24px ${PJ};white-space:nowrap">${ic(I.play, 20, '#fff', 1, '#fff')}${o.views}</div>`);
+    return `<div style="position:relative;width:${w}px;height:${h}px;border-radius:${r}px;overflow:hidden;${o.st || ''}">${s}</div>`;
+  }
+  const stepPill = (t, t0, n) => d(`left:0;width:1080px;top:556px;display:flex;justify-content:center;${popS(t, t0, 0.2, 0.6)}`, peachPill(`STEP ${n}`, 38, 'letter-spacing:0.04em'));
+  const hasStep = (t, t0) => t >= t0;
+
+  // ---------------- word-time lookups (from data.js) ----------------
+  // at('install') = start of the first "install"; at('one#2') = start of the 2nd "one"; end('stars') = its end.
+  // Words are matched lowercase with punctuation stripped. Use these instead of hard-coded seconds so a re-voiced
+  // script keeps every scene in sync.
+  const NW = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  function wordRef(k) {
+    const [w, n] = k.split('#'); let c = 0;
+    for (const x of REEL.words) if (NW(x.w) === NW(w) && ++c === (+n || 1)) return x;
+    throw new Error('word not found in words.json: ' + k);
+  }
+  const at = k => wordRef(k).start, end = k => wordRef(k).end;
+  // cut(k): a hard-cut time in the pause before word k (midpoint of the gap, never later than 0.15 s before the word)
+  function cut(k) {
+    const x = wordRef(k), i = REEL.words.indexOf(x);
+    if (i <= 0) return 0;
+    const pe = REEL.words[i - 1].end;
+    return Math.min(x.start - 0.15, pe + (x.start - pe) / 2);
+  }
+
+  // ======================= SCENES (edit per reel) =======================
+  // SCRIPT reel: study viral reels with AI (Transcriptik.com), 10 shots. All fictional data is labelled example data.
+  const EX = (st = '') => d(`right:22px;top:12px;${st}`, chip('example data', { fs: 24 }));
+  const titled = (icon, txt) => ({ html: `<span style="color:${PEACH_INK}">${ic(icon, 28)}</span><span style="font:700 28px ${PJ};color:${INK}">${txt}</span>` });
+  I.lock = '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M12 15v2.5"/>';
+  I.link = '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>';
+  I.copy = '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>';
+  I.globe = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.7 5.5 3.7 9s-1.2 6.5-3.7 9c-2.5-2.5-3.7-5.5-3.7-9S9.5 5.5 12 3z"/>';
+  I.bulb = '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>';
+  const strike = (p, w, y = 26) => p <= 0 ? '' : d(`left:-6px;top:${y}px;width:${((w + 12) * p).toFixed(1)}px;height:4px;border-radius:2px;background:#8A8780`);
+
+  // S1: a blank-page script draft, every hook idea crossed out -> "from scratch"
+  const DRAFTS = [['Hook: "Day 1 of posting…"', 'creating'], ['Hook: "5 tips to grow…"', 'instagram'], ['Hook: "Watch till the end…"', 'content']];
+  function S_HOOK(t) {
+    const W = 860, H = 640;
+    let c = titlebar('', W, titled(I.doc, 'my_next_reel.txt'));
+    c += EX();
+    DRAFTS.forEach(([ln, k], i) => {
+      const y = 116 + i * 104, w = ln.length * 21.5, p = eoc(P(t, at(k), at(k) + 0.25));
+      c += d(`left:52px;top:${y}px;font:600 40px ${PJ};color:${p > 0.5 ? '#A9A59E' : INK};white-space:nowrap`, esc(ln) + strike(p, w));
+    });
+    const typing = t < at('scratch.') ? blink(t) : true;
+    c += d(`left:52px;top:${116 + 3 * 104}px;font:600 40px ${PJ};color:#A3A09A;white-space:nowrap`, `Hook: ${typing ? cursor(42) : ''}`);
+    let s = card(110, 650, W, H, c);
+    s += d(`left:0;width:1080px;top:1330px;display:flex;justify-content:center`, `<div style="${slamS(t, at('scratch.'), 1.5, -4)}">${peachPill(ic(I.x, 40, INK, 3) + 'from scratch', 54)}</div>`);
+    return s;
+  }
+
+  // S2: three viral reels -> AI studies them -> winning structure -> your original reel
+  const VIRAL = [[120, '2.4M', 0, 'MK'], [425, '1.8M', 2, 'JS'], [730, '3.1M', 4, 'LA']];
+  function S_IDEA(t) {
+    let s = '';
+    const RY = 584, RW = 230, RH = 360, AY = 1030;
+    // connectors from each reel to the AI chip
+    let paths = '';
+    VIRAL.forEach(([x], i) => {
+      const t0 = at('with') + 0.08 * i; if (t < t0) return;
+      const p = eoc(P(t, t0, t0 + 0.3)), x0 = x + RW / 2, y0 = RY + RH + 6;
+      paths += `<path d="M${x0} ${y0} C ${x0} ${y0 + 40}, 540 ${AY - 60}, 540 ${AY - 8}" pathLength="1" fill="none" stroke="${PEACH_LN}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${p.toFixed(4)} 2"/>`;
+    });
+    const p2 = eoc(P(t, at('structures'), at('structures') + 0.3)), p3 = eoc(P(t, at('original'), at('original') + 0.3));
+    if (p2 > 0) paths += `<path d="M540 ${AY + 72} L540 ${AY + 72 + 56 * p2}" stroke="${PEACH_LN}" stroke-width="5" stroke-linecap="round"/>`;
+    if (p3 > 0) paths += `<path d="M540 ${AY + 228} L540 ${AY + 228 + 52 * p3}" stroke="${PEACH_LN}" stroke-width="5" stroke-linecap="round"/>`;
+    s += `<svg class="a" style="left:0;top:0;overflow:visible" width="1080" height="1920">${paths}</svg>`;
+    VIRAL.forEach(([x, v, g, ini], i) => {
+      const t0 = at('videos') + 0.1 * i; if (t < t0) return;
+      const views = t >= at('millions') + 0.08 * i ? v : '';
+      s += d(`left:${x}px;top:${RY}px;transform-origin:50% 100%;${popS(t, t0, 0.18, 0.9)}`,
+        reel(RW, RH, { g, init: ini, views, viewsSt: popS(t, at('millions') + 0.08 * i, 0.2, 0.6) + 'transform-origin:0 100%;', st: 'box-shadow:0 24px 40px -22px rgba(70,58,46,0.45)' }));
+    });
+    if (t >= at('videos')) s += d(`left:120px;top:${RY - 70}px;${popS(t, at('videos'), 0.2, 0.9)}`, chip('example data', { fs: 24, bg: '#FFFFFF' }));
+    // AI chip: on screen from the cut (bumps on "AI")
+    const bump = t >= at('ai') ? 1 + 0.08 * Math.sin(Math.PI * P(t, at('ai'), at('ai') + 0.2)) : 1;
+    s += d(`left:0;width:1080px;top:${AY - 8}px;display:flex;justify-content:center;${popS(t, cut("here's"), 0.18, 0.9)}`,
+      `<div style="display:inline-flex;align-items:center;gap:12px;height:80px;padding:0 30px 0 22px;border-radius:999px;background:#FFFFFF;border:3px solid #E8956E;font:800 36px ${PJ};color:${INK};white-space:nowrap;box-shadow:0 14px 28px -14px rgba(151,83,60,0.55);transform:scale(${bump.toFixed(4)})"><span style="color:${PEACH_INK}">${ic(I.spark, 38)}</span>AI studies them</div>`);
+    // winning structure strip
+    if (t >= at('winning')) {
+      const segs = [[0.22, '#F4A884'], [0.18, '#F7BC9F'], [0.38, '#E48F69'], [0.22, '#97533C']];
+      let x = 0, bar = '';
+      segs.forEach(([w, col], k) => { const q = eoc(P(t, at('structures') + 0.08 * k, at('structures') + 0.08 * k + 0.2)); bar += d(`left:${x * 560 + 3}px;top:0;width:${(w * 560 - 6) * q}px;height:40px;border-radius:10px;background:${col}`); x += w; });
+      s += card(220, AY + 128, 640, 104, d(`left:26px;top:16px;font:600 24px ${PJ};color:${SUB}`, '<span class="mono">winning structure</span>') + d(`left:40px;top:52px;width:560px;height:40px`, bar), `transform-origin:50% 0;${popS(t, at('winning'), 0.18, 0.92)}`);
+    }
+    // your original reel
+    if (t >= at('original')) {
+      let c = d(`left:16px;top:14px`, reel(110, 196, { g: 1, init: 'you' }));
+      c += d(`left:150px;top:40px;font:800 44px ${PJ};color:${INK}`, 'your reel');
+      c += d(`left:150px;top:112px;transform-origin:0 50%;${popS(t, at('content#2'), 0.2, 0.6)}`, peachPill(ic(I.check, 30, INK, 3) + 'original', 32));
+      s += card(270, AY + 280, 540, 224, c, `transform-origin:50% 0;${popS(t, at('original'), 0.18, 0.9)}`);
+    }
+    return s;
+  }
+
+  // S3: STEP 1 feed -> pick the viral one -> copy its link
+  const FEED = [['2.4M', 'cut', 0, 'MK'], ['48K', 'find', 1, 'RO'], ['12K', 'a', 3, 'TE'], ['5K', 'reel', 2, 'NY']];
+  function S_FEED(t) {
+    const W = 860, H = 900, t0c = cut('first,');
+    let s = stepPill(t, at('first,'), 1);
+    let c = titlebar('', W, titled(I.film, 'your niche'));
+    c += EX();
+    const hl = t >= at('niche,'), hp = eoc(P(t, at('niche,'), at('niche,') + 0.2));
+    FEED.forEach(([views, k, g, ini], i) => {
+      const ta = k === 'cut' ? t0c : at(k); if (t < ta) return;
+      const cx = 30 + (i % 2) * 410, cy = 94 + Math.floor(i / 2) * 401;
+      const dim = hl && i > 0 ? 1 - 0.4 * hp : 1;
+      const ring = hl && i === 0 ? `box-shadow:0 0 0 3px ${PEACH_LN},0 0 0 ${(3 + 8 * hp).toFixed(1)}px rgba(244,168,132,${(0.3 * hp).toFixed(3)});` : '';
+      let cell = d(`left:0;top:0`, reel(210, 373, { g, init: ini, views, st: ring }));
+      cell += d(`left:230px;top:20px;font:800 44px ${PJ};color:${INK};letter-spacing:-0.02em`, views);
+      cell += d(`left:232px;top:76px;font:500 26px ${PJ};color:${SUB}`, 'views');
+      cell += bar(232, 136, 140, 14) + bar(232, 166, 110, 14) + bar(232, 196, 126, 14, '#F1EFEB');
+      if (hl && i === 0) cell += d(`left:14px;top:262px;transform-origin:0 50%;${popS(t, at('niche,'), 0.2, 0.6)}`, peachPill('viral ↑', 28));
+      c += d(`left:${cx}px;top:${cy}px;width:390px;height:373px;transform-origin:30% 50%;${i > 0 ? popS(t, ta, 0.18, 0.92) : ''}z-index:${i === 0 ? 2 : 1}`, d(`left:0;top:0;width:390px;height:373px;opacity:${dim.toFixed(3)}`, cell));
+    });
+    // share menu -> copied
+    if (t >= at('copy')) {
+      const copied = t >= at('link,');
+      const row = copied
+        ? `${greenCheck(38)}<span style="font:800 32px ${PJ};color:#1E7A36">link copied</span>`
+        : `<span style="color:${PEACH_INK}">${ic(I.copy, 34)}</span><span style="font:800 32px ${PJ};color:${INK}">Copy link</span>`;
+      c += d(`left:236px;top:240px;z-index:5;transform-origin:0 0;${popS(t, at('copy'), 0.18, 0.85)}`,
+        `<div style="display:flex;align-items:center;gap:14px;padding:18px 26px;border-radius:18px;background:${copied ? '#F3FAF4' : '#FFF7F2'};border:2px solid ${copied ? '#BFE6C8' : '#E8956E'};box-shadow:0 20px 40px -16px rgba(70,58,46,0.45);white-space:nowrap">${row}</div>`);
+    }
+    s += card(110, 650, W, H, c);
+    return s;
+  }
+
+  // S4: the transcript site (our own mock, no real UI) -> paste -> boom -> transcript
+  const TRANS = ['"Stop scrolling if you post daily…"', '"Here\'s the 3-step format I use…"', '"Most people skip step two…"', '"Comment GUIDE and I\'ll send it."'];
+  function S_TOOL(t) {
+    const W = 940, URL = 'transcriptik.com', LINK = 'instagram.com/reel/Cx7…';
+    const tu = at('transcriptik.com.'), tl = at('paste'), tb = at('boom!'), tr = at('you#1');
+    const page = t >= tu + 0.62;
+    const H = page ? 500 : 200;
+    let c = titlebar('', W, titled(I.globe, page ? 'Transcriptik' : 'new tab'));
+    const url = typed(URL, t, tu, tu + 0.55);
+    c += d(`left:30px;top:88px;width:${W - 64}px;height:72px;border-radius:36px;background:#F4F2EE;border:2px solid #E2DFDA;display:flex;align-items:center;padding-left:28px;gap:14px;white-space:pre`,
+      `<span style="color:#A3A09A">${ic(I.mag, 30)}</span><span class="mono" style="font-size:32px;color:${url ? INK : '#A3A09A'}">${url || 'search or type a URL'}</span>${t < tu + 0.62 && (url || blink(t)) ? cursor(36) : ''}`);
+    if (page) {
+      const pp = popS(t, tu + 0.62, 0.2, 0.96);
+      c += d(`left:40px;top:196px;font:800 46px ${PJ};color:${INK};white-space:nowrap;${pp}`, 'Reel <span style="color:' + PEACH_LN + '">→</span> transcript');
+      const lk = typed(LINK, t, tl, tl + 0.4), pressed = t >= tb;
+      c += d(`left:40px;top:288px;width:600px;height:84px;border-radius:18px;border:${t >= tl - 0.1 && !pressed ? '3px solid #E8956E' : '2px solid #E2DFDA'};background:#FAF9F7;display:flex;align-items:center;gap:14px;padding-left:22px;white-space:pre;${pp}`,
+        `<span style="color:${PEACH_INK}">${ic(I.link, 30)}</span><span class="mono" style="font-size:28px;color:${lk ? INK : '#A3A09A'}">${lk || 'paste a Reel link…'}</span>${t >= tl - 0.1 && t < tb && (lk || blink(t)) ? cursor(32) : ''}`);
+      const press = pressed ? 1 - 0.08 * Math.sin(Math.PI * P(t, tb, tb + 0.16)) : 1;
+      c += d(`left:664px;top:288px;width:236px;height:84px;border-radius:18px;background:${PEACH};display:flex;align-items:center;justify-content:center;font:800 30px ${PJ};color:${INK};box-shadow:0 12px 26px -12px rgba(151,83,60,0.55);transform:scale(${press.toFixed(4)});${pp}`, 'Get transcript');
+      // real features (AlternativeTo listing, checked 2026-10-25): no account needed, 50+ languages
+      c += d(`left:40px;top:400px;display:flex;gap:14px;${popS(t, tu + 0.8, 0.2, 0.9)}`, chip('no account needed', { fs: 24, dot: GREEN }) + chip('50+ languages', { fs: 24, dot: PEACH }));
+    }
+    let s = card(70, 600, W, H, c, `transform-origin:50% 0;${popS(t, cut('and#2'), 0.18, 0.96)}`);
+    if (t >= tb) {
+      // "boom": burst of peach rays behind the transcript card
+      const bp = P(t, tb, tb + 0.4);
+      if (bp < 1) {
+        let rays = '';
+        for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6, r0 = 60 + 160 * eoc(bp), r1 = r0 + 70 * (1 - bp); rays += `<line x1="${540 + r0 * Math.cos(a)}" y1="${1320 + r0 * Math.sin(a)}" x2="${540 + r1 * Math.cos(a)}" y2="${1320 + r1 * Math.sin(a)}" stroke="${PEACH_LN}" stroke-width="8" stroke-linecap="round" opacity="${(1 - bp).toFixed(3)}"/>`; }
+        s += `<svg class="a" style="left:0;top:0" width="1080" height="1920">${rays}</svg>`;
+      }
+      let tc = titlebar('', 940, titled(I.doc, 'transcript.txt')) + EX();
+      tc += d(`left:30px;bottom:30px;${popS(t, tb + 0.1, 0.2, 0.9)}`, chip('EN · auto-detected', { fs: 24 }));
+      TRANS.forEach((ln, i) => {
+        const ta = i === 0 ? tb + 0.1 : [at('entire'), at('spoken'), at('transcript')][i - 1];
+        if (t < ta) return;
+        tc += d(`left:44px;top:${92 + i * 66}px;font:600 34px ${PJ};color:${INK};white-space:nowrap;transform-origin:0 50%;${popS(t, ta, 0.16, 0.9)}`, `<span class="mono" style="font-size:24px;color:#A3A09A;margin-right:16px">0:0${i * 3}</span>${esc(ln)}`);
+      });
+      if (t >= at('seconds.')) tc += d(`right:30px;bottom:22px;transform-origin:100% 100%;${popS(t, at('seconds.'), 0.2, 0.6)}`, peachPill(ic(I.check, 30, INK, 3) + 'done in seconds', 32));
+      s += card(70, 1140, 940, 460, tc, `transform-origin:50% 0;${popS(t, tb + 0.06, 0.2, 0.85)}`);
+    }
+    return s;
+  }
+
+  // S5: the secret: a lock that springs open on "secret"
+  function S_SECRET(t) {
+    const W = 700, H = 560, ts = at('secret.'), op = eob(P(t, ts, ts + 0.3));
+    let c = '';
+    const lift = 26 * op, rot = -28 * op;
+    c += `<svg class="a" style="left:${W / 2 - 110}px;top:70px" width="220" height="250" viewBox="0 0 220 250">
+      <g transform="translate(150 ${92 - lift}) rotate(${rot.toFixed(2)}) translate(-150 -92)"><path d="M58 112 V74 a52 52 0 0 1 104 0 V112" fill="none" stroke="${INK}" stroke-width="20" stroke-linecap="round"/></g>
+      <rect x="28" y="104" width="164" height="132" rx="26" fill="${PEACH}" stroke="${PEACH_LN}" stroke-width="5"/>
+      <circle cx="110" cy="160" r="15" fill="${INK}"/><rect x="104" y="166" width="12" height="34" rx="6" fill="${INK}"/></svg>`;
+    c += d(`left:0;right:0;top:370px;text-align:center;font:800 76px ${PJ};letter-spacing:-0.03em;color:${INK}`, 'the secret');
+    c += d(`left:0;right:0;top:470px;text-align:center;font-size:28px;color:${SUB}`, `<span class="mono">${t >= ts ? 'unlocked' : 'locked'}</span>`);
+    const glow = t >= ts ? `box-shadow:0 0 0 ${(14 * eoc(P(t, ts, ts + 0.3))).toFixed(1)}px rgba(244,168,132,0.25),0 34px 70px -24px rgba(70,58,46,0.30);` : '';
+    return card(190, 720, W, H, c, glow);
+  }
+
+  // S6: batch queue: links pop one per word, then all transcripts extract (counter ticks)
+  const QUEUE = [['Cx7…', 'cut', 0], ['Dk2…', 'batch', 2], ['Bq9…', 'multiple', 4], ['Fm4…', 'viral#2', 1], ['Ha1…', 'videos#2', 3]];
+  function S_BATCH(t) {
+    const W = 900, RH = 118, tc = cut('you#2');
+    let grow = 0; QUEUE.forEach(([, k]) => { if (k !== 'cut') grow += eoc(P(t, at(k), at(k) + 0.2)); });
+    const H = 220 + RH * (1 + grow);
+    let c = titlebar('', W, titled(I.layers, 'batch · multiple links'));
+    const cv = ctr('transcripts', t);
+    c += d(`left:40px;top:92px;display:flex;align-items:baseline;gap:14px;white-space:nowrap`,
+      `<span class="tn" style="display:inline-block;font:800 84px ${PJ};letter-spacing:-0.03em;color:${INK};line-height:1;transform:scale(${cv.bump.toFixed(4)});transform-origin:0 70%">${cv.v}</span><span style="font:700 36px ${PJ};color:${SUB}">transcripts</span>`);
+    c += d(`right:28px;top:104px`, chip('example data', { fs: 24 }));
+    QUEUE.forEach(([id, k, g], i) => {
+      const ta = k === 'cut' ? tc : at(k); if (t < ta) return;
+      const done = cv.v > i;
+      const y = 210 + i * RH;
+      let r = d(`left:16px;top:12px`, reel(52, 92, { g, init: false }));
+      r += d(`left:90px;top:30px;font-size:30px;color:${INK};white-space:nowrap`, `<span class="mono">instagram.com/reel/${id}</span>`);
+      r += d(`right:20px;top:24px`, done
+        ? `<div style="display:flex;align-items:center;gap:10px;${popS(t, CT.transcripts.steps[i][0], 0.16, 0.7)}">${greenCheck(36)}<span class="mono" style="font-size:26px;color:#1E7A36;font-weight:600">transcript</span></div>`
+        : `<span class="mono" style="font-size:26px;color:#A3A09A;line-height:48px">queued</span>`);
+      c += d(`left:28px;top:${y}px;width:${W - 60}px;height:${RH - 14}px;border-radius:16px;background:${done ? '#F6FBF7' : '#FAF9F7'};border:2px solid ${done ? '#CFEBD6' : '#EFECE7'};transform-origin:0 50%;${k === 'cut' ? '' : popS(t, ta, 0.18, 0.92)}`, r);
+    });
+    let s = card(90, 600, W, H, c);
+    s += d(`left:0;width:1080px;top:${600 + 220 + RH * 5 + 40}px;display:flex;justify-content:center;${popS(t, at('one'), 0.22, 0.6)}`, peachPill(ic(I.layers, 38, INK, 2.4) + 'all in one go', 46));
+    return s;
+  }
+
+  // S7: AI analysis: script timeline segments + one pattern row per spoken item
+  const PAT = [['hook formula', '"Stop doing X…"', 'hook', '#F4A884'], ['curiosity gap', '"Now here\'s the secret…"', 'curiosity', '#F7BC9F'],
+    ['story structure', 'problem → steps → proof', 'storytelling', '#E48F69'], ['payoff', 'result + one clear ask', 'payoffs,', '#97533C']];
+  const SEGW = [0.16, 0.18, 0.44, 0.22];
+  function S_ANALYZE(t) {
+    const W = 920;
+    let grow = 0; PAT.forEach(r => grow += eoc(P(t, at(r[2]), at(r[2]) + 0.2)));
+    const H = 360 + 112 * grow;
+    let c = titlebar('', W, titled(I.spark, 'AI analysis'));
+    const bump = t >= at('ai#2') ? 1 + 0.1 * Math.sin(Math.PI * P(t, at('ai#2'), at('ai#2') + 0.2)) : 1;
+    c += d(`left:40px;top:96px;display:flex;align-items:center;gap:18px;white-space:nowrap`,
+      `<div style="transform:scale(${bump.toFixed(4)})">${iconDot(I.doc, 64)}</div><span style="font:800 38px ${PJ};color:${INK}">5 transcripts</span><span class="mono" style="font-size:26px;color:${SUB}">${t < at('analyze') ? 'loaded' : t < at('identify') ? 'analyzing…' : 'analyzed'}</span>`);
+    c += d(`left:40px;top:186px;width:${W - 84}px;height:12px;border-radius:6px;background:#EFECE7;overflow:hidden`,
+      d(`left:0;top:0;bottom:0;width:${(100 * eio(P(t, at('analyze'), at('identify') - 0.1))).toFixed(2)}%;border-radius:6px;background:${PGRAD}`));
+    // script timeline: one segment per pattern, drawn on with its row
+    c += d(`left:40px;top:226px;font-size:24px;color:${SUB}`, '<span class="mono">script</span>');
+    let x = 0;
+    PAT.forEach(([, , k, col], i) => {
+      const SW = W - 230, p = eoc(P(t, at(k), at(k) + 0.3));
+      if (p > 0) c += d(`left:${150 + x * SW + 3}px;top:220px;width:${((SEGW[i] * SW - 6) * p).toFixed(1)}px;height:40px;border-radius:10px;background:${col}`);
+      if (p === 0) c += d(`left:${150 + x * SW + 3}px;top:220px;width:${(SEGW[i] * SW - 6).toFixed(1)}px;height:40px;border-radius:10px;border:2px dashed #E2DFDA`);
+      x += SEGW[i];
+    });
+    c += hr(296, 40, 40);
+    PAT.forEach(([lab, ex, k, col], i) => {
+      if (t < at(k)) return;
+      const y = 322 + i * 112;
+      let r = d(`left:20px;top:28px;width:20px;height:44px;border-radius:6px;background:${col}`);
+      r += d(`left:62px;top:14px;font:800 36px ${PJ};color:${INK};white-space:nowrap`, lab);
+      r += d(`left:62px;top:58px;font:500 26px ${PJ};color:${SUB};white-space:nowrap`, esc(ex));
+      c += d(`left:28px;top:${y}px;width:${W - 60}px;height:100px;border-radius:16px;background:#FAF9F7;border:2px solid #EFECE7;transform-origin:0 50%;${popS(t, at(k), 0.18, 0.92)}`, r);
+    });
+    c += d(`right:28px;top:${H - 66}px`, chip('example data', { fs: 24 }));
+    let s = card(80, 590, W, H, c);
+    s += d(`left:0;width:1080px;top:${590 + 360 + 112 * 4 + 40}px;display:flex;justify-content:center;${popS(t, at('engaging.'), 0.22, 0.6)}`, peachPill(ic(I.bulb, 40, INK, 2.4) + 'why it works', 46));
+    return s;
+  }
+
+  // S8: ask AI: prompt -> rewritten script -> fresh ideas (one chip per word)
+  const IDEAS = [['"I studied 50 viral reels…"', 'fresh'], ['"3 hooks that never fail"', 'content#3'], ['"Steal this format"', 'ideas']];
+  function S_REWRITE(t) {
+    const W = 920, PROMPT = 'Use these winning patterns to rewrite my script';
+    const tp = at('ask'), tr = at('rewrite'), tg = at('generate');
+    let grow = eoc(P(t, tr, tr + 0.2)) + eoc(P(t, tg, tg + 0.2)) * 1.6;
+    const H = 330 + 150 * grow;
+    let c = titlebar('', W, titled(I.chat, 'AI chat'));
+    c += EX();
+    // user bubble (typed from "ask")
+    const ty = typed(PROMPT, t, tp, at('patterns') + 0.3);
+    c += d(`right:30px;top:96px;max-width:700px;padding:22px 28px;border-radius:26px 26px 6px 26px;background:${t >= tp ? PEACH : '#F4F2EE'};font:700 32px ${PJ};color:${t >= tp ? INK : '#A3A09A'};line-height:1.3`,
+      (ty || 'Ask AI anything…') + (t < at('patterns') + 0.35 && (ty || blink(t)) ? cursor(34, INK) : ''));
+    const bub = (y, inner, t0) => d(`left:30px;top:${y}px;width:${W - 64}px;padding:20px 24px;border-radius:26px 26px 26px 6px;background:#FAF9F7;border:2px solid #EFECE7;transform-origin:0 0;${popS(t, t0, 0.18, 0.92)}`, inner);
+    if (t >= tr) c += bub(250, `<div style="display:flex;align-items:center;gap:12px;font:800 32px ${PJ};color:${INK}">${greenCheck(36)}your script, rewritten</div><div style="font:500 28px ${PJ};color:${SUB};margin-top:8px">Hook: "I copied the format, not the words…"</div>`, tr);
+    if (t >= tg) {
+      let chips = '';
+      IDEAS.forEach(([tx, k]) => { if (t >= at(k)) chips += `<div style="${popS(t, at(k), 0.18, 0.8)};transform-origin:0 50%">${chip(esc(tx), { fs: 26, bg: '#FFF7F2', bd: '#E8956E', tx: INK, fw: 600, dot: PEACH })}</div>`; });
+      c += bub(410, `<div style="display:flex;align-items:center;gap:12px;font:800 32px ${PJ};color:${INK}"><span style="color:${PEACH_INK}">${ic(I.bulb, 36)}</span>fresh ideas for your niche</div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:14px">${chips}</div>`, tg);
+    }
+    return card(80, 640, W, H, c);
+  }
+
+  // S9: guessing vs proven
+  function S_PROVEN(t) {
+    let s = '';
+    const W = 420, H = 560, Y = 700;
+    // left: guessing (from the cut; fades out on "works")
+    const fade = eoc(P(t, at('works,'), at('works,') + 0.3));
+    let l = d(`left:0;right:0;top:40px;text-align:center;font:800 150px ${PJ};color:#C9C5BE;line-height:1`, '?');
+    l += `<svg class="a" style="left:40px;top:250px" width="340" height="140"><path d="M0 90 L60 70 L110 110 L170 60 L220 100 L280 80 L340 105" fill="none" stroke="#D5D1CA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    l += d(`left:0;right:0;top:420px;text-align:center;font:800 44px ${PJ};color:#8A8780`, 'guessing');
+    l += d(`left:0;right:0;top:480px;text-align:center;font-size:26px;color:#A9A59E`, '<span class="mono">what works?</span>');
+    s += card(80, Y, W, H, l, `opacity:${(1 - 0.45 * fade).toFixed(3)};${popS(t, cut('so#2'), 0.18, 0.94)}`);
+    if (fade > 0) s += d(`left:${80 + W / 2 - 40}px;top:${Y + H / 2 - 40}px;${popS(t, at('works,'), 0.2, 0.5)}`, `<div style="width:80px;height:80px;border-radius:40px;background:#FFFFFF;border:2px solid #E2DFDA;display:flex;align-items:center;justify-content:center;color:#8A8780">${ic(I.x, 44, '#8A8780', 3)}</div>`);
+    s += d(`left:${80 + W + 10}px;top:${Y + H / 2 - 28}px;width:60px;text-align:center;font:800 34px ${PJ};color:#A9A59E`, 'vs');
+    // right: proven (on "learning"); chart draws until "proven"
+    if (t >= at('learning')) {
+      const p = eoc(P(t, at('learning'), at('proven') + 0.1));
+      let r = d(`left:30px;top:30px;font:800 40px ${PJ};color:${INK}`, 'proven');
+      r += d(`right:24px;top:28px`, chip('example data', { fs: 22 }));
+      const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 30; pts.push([20 + u * 320, 300 - 230 * Math.pow(u, 1.9) - 8 * Math.sin(u * 14) * (1 - u)]); }
+      r += `<svg class="a" style="left:20px;top:90px;overflow:visible" width="360" height="320"><path d="M${pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" pathLength="1" fill="none" stroke="url(#pg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${p.toFixed(4)} 2"/><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#F4A884"/><stop offset="1" stop-color="#97533C"/></linearGradient></defs></svg>`;
+      if (t >= at('proven')) r += d(`left:30px;top:420px;display:flex;align-items:center;gap:14px;transform-origin:0 50%;${popS(t, at('proven'), 0.2, 0.7)}`, greenCheck(48) + `<span style="font:800 40px ${PJ};color:${INK}">2.4M views</span>`);
+      s += card(80 + W + 80, Y, W, H, r, `border:3px solid #E8956E;transform-origin:50% 50%;${popS(t, at('learning'), 0.2, 0.9)}`);
+    }
+    s += d(`left:0;width:1080px;top:${Y + H + 60}px;display:flex;justify-content:center;${popS(t, at('perform.'), 0.22, 0.6)}`, peachPill(ic(I.check, 40, INK, 3) + 'learn from what works', 46));
+    return s;
+  }
+
+  // S10: end card: comment SCRIPT -> DM chip
+  function S_END(t) {
+    const KW = REEL.keyword, tk = at(KW + ','), tSlam = tk + 0.3, tPost = tk + 0.62, tLink = at('dm');
+    let s = '';
+    const mp = eio(P(t, tSlam - 0.26, tSlam + 0.02));
+    const PY = 790 + 200 * mp;
+    let c = d(`left:395px;top:14px;width:70px;height:7px;border-radius:4px;background:#E2DFDA`);
+    c += d(`left:36px;top:40px;display:flex;align-items:center;gap:14px`, `<span style="color:${INK}">${ic(I.chat, 34)}</span><span style="font:800 36px ${PJ};color:${INK}">Comments</span>`);
+    const ny = 108, posted = t >= tPost;
+    if (posted) {
+      let r = d(`left:0;top:0;width:6px;height:96px;border-radius:3px;background:#E8956E`);
+      r += d(`left:24px;top:20px`, initDot('you', 56, 20));
+      r += d(`left:96px;top:14px;font:700 26px ${PJ};color:${INK};white-space:nowrap`, '@you <span style="font-weight:500;color:#B5643F;margin-left:6px">now</span>');
+      r += d(`left:96px;top:46px;font:800 36px ${PJ};color:${INK}`, KW);
+      c += d(`left:24px;top:${ny}px;width:812px;height:96px;border-radius:16px;background:#FDF1EA;transform-origin:0 50%;${popS(t, tPost, 0.2, 0.85)}`, r);
+    }
+    c += d(`left:120px;top:${ny + 114}px;transform-origin:0 50%;${popS(t, tLink, 0.2, 0.6)}`,
+      `<div style="display:inline-flex;align-items:center;gap:12px;padding:8px 20px;border-radius:999px;background:#FDF1EA;border:2px solid #F2C7B2;color:#9A5A3E;font:700 26px ${PJ};white-space:nowrap">${ic(I.mail, 24, '#9A5A3E', 2.4)}DM sent ${ic(I.check, 24, '#2E9B47', 3.2)}<span style="font-weight:500;color:${SUB}">· tool + prompts</span></div>`);
+    const oy = 120 + 170 * eio(P(t, tPost - 0.1, tPost + 0.2));
+    [['RJ', 120], ['MO', 96]].forEach(([ini, bw], k) => {
+      const y = oy + k * 92;
+      c += d(`left:48px;top:${y}px;opacity:0.55`, initDot(ini, 52, 20));
+      c += d(`left:120px;top:${y + 2}px;width:${bw}px;height:14px;border-radius:7px;background:#E4E1DB`);
+      c += d(`left:120px;top:${y + 24}px;font:700 30px ${PJ};color:#A9A59E`, KW);
+    });
+    const tx = posted ? '' : typed(KW, t, tk, tk + 0.3);
+    const focus = t >= tk - 0.18 && !posted;
+    c += d(`left:24px;top:480px`, initDot('you', 60, 22));
+    c += d(`left:100px;top:474px;width:640px;height:72px;border-radius:36px;border:${focus ? '3px solid #E8956E' : '2px solid #E2DFDA'};background:#FAF9F7;${focus ? 'box-shadow:0 0 0 7px rgba(244,168,132,0.2);' : ''}`,
+      d(`left:28px;top:0;height:${focus ? 66 : 68}px;display:flex;align-items:center;white-space:pre;font:${tx ? `800 32px ${PJ}` : `500 28px ${PJ}`};color:${tx ? INK : '#A3A09A'}`, (tx || (focus ? '' : 'Add a comment…')) + (focus && (tx || blink(t)) ? cursor(38) : '')));
+    if (t >= tSlam + 0.12) {
+      const hot = t < tPost + 0.1;
+      c += d(`right:24px;top:474px;width:72px;height:72px;border-radius:36px;background:${hot ? PEACH : '#F1EFEB'};display:flex;align-items:center;justify-content:center;${popS(t, tSlam + 0.12, 0.2, 0.5)}`, ic(I.send, 32, hot ? INK : '#8A8780', 2.6));
+    }
+    s += d(`left:110px;top:${PY}px;width:860px;height:580px`, c, 'lc');
+    if (t >= tSlam) {
+      const W = 800, H = 250, fs = KW.length > 6 ? Math.round(200 * 6 / KW.length) : 200;
+      const hd = (x, y) => d(`left:${x - 9}px;top:${y - 9}px;width:18px;height:18px;border-radius:3px;background:${PEACH_LN}`);
+      let k = d(`left:0;top:0;width:${W}px;height:${H}px;border-radius:24px;background:${PEACH};border:4px solid ${PEACH_LN};box-shadow:0 30px 70px -20px rgba(151,83,60,0.5)`,
+        d(`left:0;right:0;top:0;height:${H - 8}px;display:flex;align-items:center;justify-content:center;font:800 ${fs}px ${PJ};letter-spacing:-0.02em;color:${INK};line-height:1`, KW));
+      k += hd(0, 0) + hd(W, 0) + hd(0, H) + hd(W, H);
+      s += d(`left:${540 - W / 2}px;top:${800 - H / 2}px;width:${W}px;height:${H}px;${slamS(t, tSlam, 1.6)}`, k);
+    }
+    return s;
+  }
+
+  const SHOTS = [
+    { s: 0, tag: 'FROM SCRATCH', st: [[0, 'stuck', PEACH]], f: S_HOOK, glow: [540, 980], ang: 180 },
+    { s: cut("here's"), v: 1, tag: 'THE METHOD', st: [[0, 'studying', PEACH]], f: S_IDEA, glow: [540, 1060], ang: 172 },
+    { s: cut('first,'), tag: 'STEP 1', st: [[0, 'finding', PEACH], [at('link,'), 'copied', GREEN]], f: S_FEED, glow: [540, 1100], ang: 186 },
+    { s: cut('and#2'), v: 1, tag: 'TRANSCRIPTIK.COM', st: [[0, 'transcribing', PEACH], [at('seconds.'), 'done', GREEN]], f: S_TOOL, glow: [540, 1060], ang: 174 },
+    { s: cut('now'), tag: 'THE SECRET', st: [[0, 'locked', PEACH], [at('secret.'), 'unlocked', PEACH]], f: S_SECRET, glow: [540, 1000], ang: 180 },
+    { s: cut('you#2'), v: 1, tag: 'BATCH', st: [[0, 'queued', PEACH], [at('extract'), 'extracting', PEACH], [at('go.'), 'done', GREEN]], f: S_BATCH, glow: [540, 1100], ang: 168 },
+    { s: cut('then'), tag: 'ANALYZE', st: [[0, 'analyzing', PEACH], [at('engaging.'), 'mapped', GREEN]], f: S_ANALYZE, glow: [540, 1060], ang: 184 },
+    { s: cut('you#3'), v: 1, tag: 'REWRITE', st: [[0, 'writing', PEACH]], f: S_REWRITE, glow: [540, 1000], ang: 174 },
+    { s: cut('so#2'), tag: 'PROVEN', st: [[0, 'learning', PEACH], [at('proven'), 'proven', GREEN]], f: S_PROVEN, glow: [540, 980], ang: 180 },
+    { s: cut('want'), v: 1, tag: 'COMMENT', st: [[0, 'DM ready', PEACH]], f: S_END, glow: [540, 1000], ang: 180 },
+  ];
+  SHOTS.forEach((sh, i) => sh.e = i + 1 < SHOTS.length ? SHOTS[i + 1].s : 99);
+  // camera shake: the "boom!" and the keyword slam
+  const SLAMS = [[at('boom!'), 4], [at(REEL.keyword + ',') + 0.3, 5]];
+
+  // ---------------- headline ----------------
+  const BLOCKS = REEL.blocks.map((src, bi) => {
+    const words = []; let g = -1, inK = false, red = false, pill = false;
+    for (let tok of src.split(' ')) {
+      if ('[{<'.includes(tok[0])) { red = tok[0] === '{'; pill = tok[0] === '<'; tok = tok.slice(1); inK = true; g++; }
+      let close = false; if (/[\]}>]$/.test(tok)) { tok = tok.slice(0, -1); close = true; }
+      const [w, ts] = tok.split('@');
+      const a = (bi === 0 && words.length === 0) ? -1 : +ts - 0.02;   // v9: land on the word onset
+      words.push({ w, a, key: inK ? g : -1, red: inK && red, pill: inK && pill });
+      if (close) inK = false;
+    }
+    return { t0: bi === 0 ? -1 : words[0].a, words };
+  });
+  BLOCKS.forEach((b, i) => b.t1 = i + 1 < BLOCKS.length ? BLOCKS[i + 1].t0 : 1e9);
+  const HX = 90, HW = 900, HY0 = 235, HY1 = 450;
+  function layoutBlock(b, fs) {
+    const m = $('meas');
+    m.style.fontSize = fs + 'px'; m.style.lineHeight = Math.round(fs * 1.12) + 'px';
+    let h = '', open = -1;
+    b.words.forEach((w, i) => {
+      if (w.key !== open) { if (open >= 0) h += '</span>'; if (w.key >= 0) h += '<span style="white-space:nowrap">'; open = w.key; }
+      h += `<span data-i="${i}" style="font-weight:${w.key >= 0 ? 800 : 600}">${esc(w.w)}</span>`;
+      if (i < b.words.length - 1) { if (open >= 0 && b.words[i + 1].key !== open) { h += '</span>'; open = -1; } h += ' '; }
+    });
+    if (open >= 0) h += '</span>';
+    m.innerHTML = h;
+    const tops = [], pos = [];
+    m.querySelectorAll('[data-i]').forEach(sp => { pos.push([+sp.dataset.i, sp.offsetLeft, sp.offsetTop, sp.offsetWidth]); if (!tops.includes(sp.offsetTop)) tops.push(sp.offsetTop); });
+    return { tops: tops.sort((a, c) => a - c), pos, fs, LH: Math.round(fs * 1.12) };
+  }
+  function measure() {
+    for (const b of BLOCKS) {
+      let L;
+      let ok = false;
+      for (let fs = 78; fs >= 58 && !ok; fs -= 2) { L = layoutBlock(b, fs); ok = L.tops.length <= 2 && L.tops.length * L.LH <= HY1 - HY0; }
+      for (let fs = 78; fs >= 58 && !ok; fs -= 2) { L = layoutBlock(b, fs); ok = L.tops.length <= 3 && L.tops.length * L.LH <= HY1 - HY0; }
+      b.fs = L.fs; b.LH = L.LH;
+      for (const [i, x, y, wd] of L.pos) { const w = b.words[i]; w.x = x; w.y = y; w.wd = wd; w.line = L.tops.indexOf(y); }
+      b.nl = L.tops.length;
+      b.segs = [];
+      const groups = [...new Set(b.words.filter(w => w.key >= 0).map(w => w.key))];
+      for (const g of groups) for (let k = 0; k < b.nl; k++) {
+        const ws = b.words.filter(w => w.key === g && w.line === k);
+        if (!ws.length) continue;
+        b.segs.push({ line: k, red: ws[0].red, pill: ws[0].pill, x0: Math.min(...ws.map(w => w.x)), x1: Math.max(...ws.map(w => w.x + w.wd)), bt: Math.max(...ws.map(w => w.a)) + 0.06, ws });
+      }
+    }
+    $('meas').innerHTML = '';
+  }
+  window.__blocks = () => BLOCKS.map(b => ({ t0: b.t0, fs: b.fs, nl: b.nl }));
+  function headline(t) {
+    const b = BLOCKS.find(b => t >= b.t0 && t < b.t1);
+    if (!b) return '';
+    const LH = b.LH, fs = b.fs, pad = Math.round(fs * 0.18);
+    const baseY = (HY0 + HY1) / 2 - (b.nl * LH) / 2;
+    const Y = k => baseY + k * LH;
+    const wst = w => { const p = w.a < 0 ? 1 : eoc(P(t, w.a, w.a + 0.12)); return { op: p, blur: 10 * (1 - p), ty: 8 * (1 - p) }; };   // v9: snappier (reference: ~0.1 s fade)
+    const wdiv = (wd, x, y, col, extra = '') => `<div class="w" style="left:${x}px;top:${y}px;font-size:${fs}px;line-height:${LH}px;font-weight:${wd.key >= 0 ? 800 : 600};color:${col};${extra}">${esc(wd.w)}</div>`;
+    let under = '', words = '', over = '';
+    const pillWords = new Set();
+    for (const sg of b.segs) {
+      if (t < sg.bt) continue;
+      const p = eoc(P(t, sg.bt, sg.bt + 0.14));
+      const x0 = HX + sg.x0 - pad, x1 = HX + sg.x1 + pad, y0 = Y(sg.line) + LH * 0.1, h = LH * 0.86, w = x1 - x0;
+      if (sg.pill) {
+        let c = '';
+        for (const wd of sg.ws) { pillWords.add(wd); const st = wst(wd); c += wdiv(wd, HX + wd.x - x0, Y(wd.line) - y0 + st.ty, INK, `opacity:${st.op.toFixed(3)};filter:blur(${st.blur.toFixed(2)}px)`); }
+        under += d(`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;border-radius:${Math.round(h * 0.22)}px;background:${PEACH};box-shadow:0 10px 24px -10px rgba(151,83,60,0.45);overflow:hidden;clip-path:inset(0 ${(1 - p) * 100}% 0 0 round ${Math.round(h * 0.22)}px)`, c);
+      } else {
+        const col = sg.red ? RED : PEACH_LN;
+        const fill = sg.red ? 'rgba(215,38,61,0.08)' : 'rgba(244,168,132,0.16)';
+        const hd = (x, y) => d(`left:${x - 5}px;top:${y - 5}px;width:10px;height:10px;border-radius:2px;background:${col}`);
+        under += d(`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;clip-path:inset(-10px ${(1 - p) * 100}% -10px -10px)`,
+          d(`left:0;top:0;width:${w}px;height:${h}px;border:3px solid ${col};background:${fill};border-radius:4px`));
+        over += hd(x0, y0) + hd(x0, y0 + h) + hd(x0 + w * p, y0) + hd(x0 + w * p, y0 + h);
+      }
+    }
+    for (const w of b.words) {
+      if (t < w.a) continue;
+      const s = wst(w); if (s.op <= 0.001) continue;
+      const inPill = pillWords.has(w);
+      const sg = inPill && b.segs.find(g => g.ws.includes(w));
+      if (inPill && t >= sg.bt + 0.2) continue;
+      const col = w.key >= 0 ? INK : '#8A8780';
+      words += wdiv(w, HX + w.x, Y(w.line) + s.ty, col, `opacity:${s.op.toFixed(3)};${s.blur > 0.05 ? `filter:blur(${s.blur.toFixed(2)}px);` : ''}`);
+    }
+    return under + words + over;
+  }
+
+  // ---------------- background + chrome ----------------
+  function bgHTML(sh) {
+    const alt = !!sh.v;
+    let s = `<div class="a" style="inset:0;background:linear-gradient(${sh.ang}deg,#E9E7E3 0%,#D9D6D0 100%)"></div>
+      <div class="a" style="inset:0;background-image:linear-gradient(rgba(20,20,22,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,22,0.06) 1px,transparent 1px);background-size:64px 64px;background-position:${alt ? '0 32px' : '28px 0'}"></div>`;
+    if (alt) s += `<div class="a" style="left:${sh.glow[0] - 700}px;top:${sh.glow[1] - 760}px;width:1400px;height:1520px;background:radial-gradient(closest-side,rgba(244,168,132,0.30),rgba(244,168,132,0.10) 55%,rgba(244,168,132,0))"></div>`;
+    else s += `<div class="a" style="left:${sh.glow[0] - 700}px;top:${sh.glow[1] - 800}px;width:1400px;height:1600px;background:radial-gradient(closest-side,rgba(255,255,255,0.55),rgba(255,255,255,0))"></div>`;
+    return s;
+  }
+  function chromeHTML(t, sh) {
+    let st = sh.st[0]; let stT = sh.s;
+    for (const x of sh.st) if (x[0] === 0 || t >= x[0]) { st = x; stT = x[0] === 0 ? sh.s : x[0]; }
+    const ps = stT > sh.s ? 1 + 0.12 * Math.sin(Math.PI * P(t, stT, stT + 0.2)) : 1;
+    const ROW = 494;
+    let s = '';
+    // brand header: reel.json "header" (default HANEEFBUILDS.AI; "" hides it)
+    if (REEL.header) s += d(`left:0;width:1080px;top:206px;transform:translateY(-50%);text-align:center;font:400 23px Inter;letter-spacing:0.45em;padding-left:0.45em;color:#8A8780;opacity:0.78;white-space:nowrap`, REEL.header);
+    s += d(`left:80px;top:${ROW}px;transform:translateY(-50%);display:flex;align-items:center;gap:14px;font-size:24px;letter-spacing:0.12em;color:${SUB};white-space:nowrap`,
+      `<span style="width:12px;height:12px;background:${PEACH};display:block"></span><span class="mono" style="font-weight:500">${sh.tag}</span>`);
+    s += d(`right:80px;top:${ROW}px;transform:translateY(-50%) scale(${ps});transform-origin:100% 50%;display:flex;align-items:center;gap:10px;padding:8px 18px 9px 16px;border-radius:999px;font-size:23px;white-space:nowrap;
+      background:#FFFFFF;border:2px solid #E2DFDA;color:${INK};box-shadow:0 4px 12px -6px rgba(70,58,46,0.25)`,
+      `<span style="width:11px;height:11px;border-radius:6px;background:${st[2]};display:block"></span><span class="mono">${st[1]}</span>`);
+    s += d(`left:0;width:1080px;top:1640px;transform:translateY(-50%);display:flex;justify-content:center;opacity:0.85`,
+      `<div class="mono" style="display:flex;align-items:center;gap:10px;font-size:23px;color:${SUB};white-space:nowrap"><span style="width:9px;height:9px;border-radius:5px;background:currentColor;display:block"></span>recreated demo</div>`);
+    return s;
+  }
+
+  let lastShot = -1;
+  function renderFrame(t) {
+    const si = SHOTS.findIndex(s => t >= s.s && t < s.e);
+    const sh = SHOTS[si < 0 ? SHOTS.length - 1 : si];
+    if (si !== lastShot) { $('bg').innerHTML = bgHTML(sh); lastShot = si; }
+    const k = P(t, sh.s, Math.min(sh.e, window.DURATION));
+    const sc = 1 + 0.018 * k;
+    $('stage').style.transform = `scale(${sc.toFixed(5)})`;
+    let dx = 0, dy = 0;
+    for (const [t0, amp] of SLAMS) {
+      if (t >= t0 && t < t0 + 0.12) {
+        const f = Math.round((t - t0) * 30); const pat = [[1, -0.7], [-0.8, 0.6], [0.5, -0.4], [-0.2, 0.2]][Math.min(3, f)];
+        const a = amp * (1 - (t - t0) / 0.12 * 0.5); dx = pat[0] * a; dy = pat[1] * a;
+      }
+    }
+    $('cam').style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`;
+    $('stage').innerHTML = sh.f(t);
+    $('head').innerHTML = headline(t);
+    $('chrome').innerHTML = chromeHTML(t, sh);
+  }
+  window.renderFrame = renderFrame;
+  window.__ready = (async () => {
+    await Promise.all([
+      document.fonts.load('600 78px "Plus Jakarta Sans"'), document.fonts.load('800 78px "Plus Jakarta Sans"'), document.fonts.load('500 32px "Plus Jakarta Sans"'), document.fonts.load('700 32px "Plus Jakarta Sans"'),
+      document.fonts.load('400 24px "Geist Mono"'), document.fonts.load('500 24px "Geist Mono"'), document.fonts.load('600 24px "Geist Mono"'),
+      document.fonts.load('400 22px Inter'), document.fonts.load('900 90px Inter'), document.fonts.load('500 28px Inter'), document.fonts.load('600 28px Inter'), document.fonts.load('700 28px Inter'),
+    ]);
+    await document.fonts.ready;
+    measure();
+    window.__isReady = true;
+    renderFrame(0);
+  })();
+  // HyperFrames: one paused root timeline. A dummy tween spans the whole film;
+  // onUpdate re-renders the frame for whatever time the renderer seeks to.
+  const hfTl = gsap.timeline({ paused: true });
+  hfTl.to({ p: 0 }, {
+    p: 1, duration: window.DURATION, ease: "none",
+    onUpdate() { if (window.__isReady) renderFrame(hfTl.time()); },
+  }, 0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = hfTl;
+  window.__ready.then(() => hfTl.seek(0, false));
+  window.__reelEngine = "imperative";
+
+})();
+</script>
+</body>
+</html>

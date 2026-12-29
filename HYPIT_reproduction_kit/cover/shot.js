@@ -1,0 +1,2 @@
+const p=require('puppeteer-core');(async()=>{const b=await p.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--force-color-profile=srgb']});const pg=await b.newPage();await pg.setViewport({width:1080,height:1920});
+for(const v of ['1','2','3']){await pg.goto('file://'+__dirname+'/cover.html?v='+v);await pg.evaluate(()=>document.fonts.ready);await pg.screenshot({path:`cover_v${v}.png`});}await b.close()})();

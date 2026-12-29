@@ -1,0 +1,47 @@
+{
+ "voice": {
+  "words": 141,
+  "spoken_s": 61.62,
+  "wpm": 137.3,
+  "pauses_gt_180ms": 29,
+  "mean_pause": 0.53,
+  "max_pause": 0.98,
+  "f0_median": 144.1,
+  "pitch_sd_st": 5.3,
+  "sentences": 28,
+  "words_per_sentence": 5.0
+ },
+ "palette": {
+  "colours": [
+   "#d2e5f6",
+   "#cde5f5",
+   "#d0e6f6",
+   "#cee1f3",
+   "#d0e5f5",
+   "#cfe5f5"
+  ],
+  "background": "#d2e5f6",
+  "look": "light paper",
+  "frames_sampled": 12
+ },
+ "duration": 67.0,
+ "fps": "30/1",
+ "resolution": [
+  720,
+  1280
+ ],
+ "cuts": [
+  9.633,
+  11.5,
+  12.833,
+  16.767,
+  19.2,
+  22.867,
+  26.033,
+  34.933,
+  39.367,
+  40.367,
+  58.2,
+  63.0
+ ]
+}

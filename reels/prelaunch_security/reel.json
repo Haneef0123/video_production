@@ -1,0 +1,28 @@
+{
+ "keyword": "VIBE",
+ "hold": 2.0,
+ "header": "HANEEFBUILDS.AI",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice": "iP95p4xoKVk53GoZ742B",
+  "model": "eleven_v4",
+  "tempo": 1.0
+ },
+ "music": {
+  "track": "Hazy After Hours",
+  "palette": "a"
+ },
+ "counters": {},
+ "reference": {
+  "duration": 67.0,
+  "cuts": 12,
+  "wpm": 137.3,
+  "look": "light paper",
+  "palette": [
+   "#d2e5f6",
+   "#cde5f5",
+   "#d0e6f6",
+   "#cee1f3"
+  ]
+ }
+}

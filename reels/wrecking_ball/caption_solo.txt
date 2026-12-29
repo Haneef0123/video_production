@@ -1,0 +1,15 @@
+DM "VIDEO" and I'll send you the exact build.
+
+No footage. No voiceover. No stock music. Every frame — the chain, the bricks, the counter, the blueprint, the impact — is drawn in code and rendered one frame at a time. 893 of them. The ball never lands for 22 seconds, and that's the whole joke: the reel's only job is to hold you, so holding you is the proof.
+
+Here's how it was built. An AI agent in Claude wrote all of it — the frame renderer, the easing curve that keeps the ball and the counter in lockstep, the sound design. It runs on skills: small instruction files that tell the agent how to build, score, render and QA a reel, so the next one takes hours instead of days.
+
+Two quick heads-ups. It's a template, not a promise — your script, your colours, my timing. And there's no library track here; every sound is synthesised, so there's nothing to license.
+
+Video for businesses, in any style. October 2026.
+
+Which should I break down next — the physics or the sound?
+
+Follow @haneefbuilds.ai for more AI-made video.
+
+#claude #aivideo #skills #videomarketing #aitools

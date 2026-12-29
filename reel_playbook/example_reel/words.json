@@ -1,0 +1,176 @@
+[
+{
+"w": "This",
+"start": 0.0,
+"end": 0.16,
+"phrase": 0
+},
+{
+"w": "repo",
+"start": 0.16,
+"end": 0.42,
+"phrase": 0
+},
+{
+"w": "hit",
+"start": 0.42,
+"end": 0.7,
+"phrase": 0
+},
+{
+"w": "12,000",
+"start": 0.7,
+"end": 1.44,
+"phrase": 0
+},
+{
+"w": "stars",
+"start": 1.44,
+"end": 1.7,
+"phrase": 0
+},
+{
+"w": "in",
+"start": 2.241,
+"end": 2.36,
+"phrase": 1
+},
+{
+"w": "one",
+"start": 2.36,
+"end": 2.52,
+"phrase": 1
+},
+{
+"w": "week.",
+"start": 2.52,
+"end": 2.86,
+"phrase": 1
+},
+{
+"w": "Install",
+"start": 3.44,
+"end": 3.74,
+"phrase": 2
+},
+{
+"w": "it",
+"start": 3.74,
+"end": 3.9,
+"phrase": 2
+},
+{
+"w": "with",
+"start": 3.9,
+"end": 4.0,
+"phrase": 2
+},
+{
+"w": "one",
+"start": 4.0,
+"end": 4.26,
+"phrase": 2
+},
+{
+"w": "command.",
+"start": 4.26,
+"end": 4.56,
+"phrase": 2
+},
+{
+"w": "It's",
+"start": 5.236,
+"end": 5.4,
+"phrase": 3
+},
+{
+"w": "free,",
+"start": 5.4,
+"end": 5.62,
+"phrase": 3
+},
+{
+"w": "with",
+"start": 6.067,
+"end": 6.2,
+"phrase": 4
+},
+{
+"w": "no",
+"start": 6.2,
+"end": 6.36,
+"phrase": 4
+},
+{
+"w": "sign-up",
+"start": 6.36,
+"end": 6.72,
+"phrase": 4
+},
+{
+"w": "and",
+"start": 6.72,
+"end": 6.96,
+"phrase": 4
+},
+{
+"w": "no",
+"start": 6.96,
+"end": 7.1,
+"phrase": 4
+},
+{
+"w": "limits.",
+"start": 7.1,
+"end": 7.38,
+"phrase": 4
+},
+{
+"w": "Comment",
+"start": 8.14,
+"end": 8.3,
+"phrase": 5
+},
+{
+"w": "DEMO,",
+"start": 8.877,
+"end": 9.32,
+"phrase": 6
+},
+{
+"w": "and",
+"start": 9.691,
+"end": 9.8,
+"phrase": 7
+},
+{
+"w": "I'll",
+"start": 9.8,
+"end": 9.92,
+"phrase": 7
+},
+{
+"w": "send",
+"start": 9.92,
+"end": 10.08,
+"phrase": 7
+},
+{
+"w": "you",
+"start": 10.08,
+"end": 10.2,
+"phrase": 7
+},
+{
+"w": "the",
+"start": 10.2,
+"end": 10.28,
+"phrase": 7
+},
+{
+"w": "link.",
+"start": 10.28,
+"end": 10.46,
+"phrase": 7
+}
+]

@@ -1,0 +1,11 @@
+Comment "SCRIPT" and I'll send you the Claude connector link.
+
+This Claude connector reads Instagram Reels for you. Paste a Reel link from a creator or a competitor and Claude pulls the transcript and the caption — so you can study the video instead of just watching it.
+
+Here's how I'd run it. Give Claude two or three Reels that already worked, ask it to break down each hook, the storytelling and the structure, then ask what all of them have in common. Turn that into ideas for your own niche.
+
+Two quick heads-ups: you need Claude with the connector added, and the transcript is only as clean as the Reel's audio.
+
+Follow @haneefbuilds.ai for more Claude workflows and AI dev tools.
+
+#claudeai #claudeconnector #claude #instagramreels #aitools

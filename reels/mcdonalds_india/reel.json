@@ -1,0 +1,12 @@
+{
+ "keyword": "",
+ "hold": 1.6,
+ "header": "HANEEFBUILDS.AI",
+ "voice": {
+  "voice": "ICL_en_male_captain",
+  "pace": "punchy",
+  "pauses": "tight"
+ },
+ "counters": {},
+ "renderer": "remotion"
+}
